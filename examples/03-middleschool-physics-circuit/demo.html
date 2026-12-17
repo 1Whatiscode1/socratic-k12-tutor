@@ -10,7 +10,7 @@
 
   /* Scope custom UI tokens onto .app-shell so we NEVER overwrite host :root tokens (Antigravity compliant) */
   .app-shell {
-    --ui-bg: var(--background, #f4f7fb);
+    --ui-bg: var(--background, #f3f6fb);
     --ui-surface: var(--card, #ffffff);
     --ui-surface-alt: var(--content, #f8fafc);
     --ui-border: var(--card-border, var(--border, #dbe3ef));
@@ -29,7 +29,7 @@
     background: var(--ui-bg);
     color: var(--ui-text);
     min-height: 100vh;
-    padding: 14px;
+    padding: 12px;
     transition: background 0.2s, color 0.2s;
   }
 
@@ -48,67 +48,100 @@
     --ui-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
   }
 
-  .container { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .container { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
 
-  /* Header */
+  /* 3-Step Quick-Start Guide Bar */
+  .quickstart-bar {
+    background: linear-gradient(90deg, rgba(37, 99, 235, 0.10), rgba(5, 150, 105, 0.09));
+    border: 1px solid rgba(37, 99, 235, 0.24);
+    border-radius: 12px;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .quickstart-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .qs-item {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 9px; border-radius: 999px; color: var(--ui-muted);
+    transition: all 0.2s;
+  }
+  .qs-item.active {
+    background: var(--ui-primary); color: #fff; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  }
+  .qs-arrow { color: var(--ui-muted); font-size: 12px; }
+  .qs-close {
+    border: none; background: transparent; color: var(--ui-muted);
+    cursor: pointer; font-size: 15px; line-height: 1; padding: 4px 6px; border-radius: 6px;
+  }
+  .qs-close:hover { background: rgba(148, 163, 184, 0.2); color: var(--ui-text); }
+
+  /* Clean Header */
   .header-card {
     background: var(--ui-surface);
     border: 1px solid var(--ui-border);
     border-radius: 14px;
-    padding: 14px 18px;
+    padding: 12px 16px;
     box-shadow: var(--ui-shadow);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-  .title-block { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
-  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .title-block { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; flex: 1; }
   .pill {
     display: inline-flex; align-items: center; gap: 4px;
     padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
     border: 1px solid var(--ui-border); background: var(--ui-surface-alt); color: var(--ui-text);
+    white-space: nowrap;
   }
   .pill-primary { background: rgba(37, 99, 235, 0.12); border-color: rgba(37, 99, 235, 0.3); color: var(--ui-primary); }
-  .pill-guard { background: rgba(217, 119, 6, 0.12); border-color: rgba(217, 119, 6, 0.35); color: var(--ui-warning); }
-  .pill-voice { background: rgba(5, 150, 105, 0.12); border-color: rgba(5, 150, 105, 0.3); color: var(--ui-success); }
-  h1.lesson-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .pill-free { background: rgba(5, 150, 105, 0.14); border-color: rgba(5, 150, 105, 0.35); color: var(--ui-success); }
+  h1.lesson-title { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
   .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 600;
     border: 1px solid var(--ui-border); background: var(--ui-surface-alt); color: var(--ui-text);
     cursor: pointer; transition: all 0.15s ease; user-select: none; white-space: nowrap;
   }
   .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--ui-primary); }
-  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn:disabled { opacity: 0.42; cursor: not-allowed; }
   .btn-primary { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-primary-fg); }
   .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
   .btn-accent { background: var(--ui-accent); border-color: var(--ui-accent); color: #fff; }
   .btn-success { background: var(--ui-success); border-color: var(--ui-success); color: #fff; }
   .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 7px; }
-  .btn-ghost { background: transparent; }
+  .btn-ghost { background: transparent; border-color: transparent; color: var(--ui-muted); }
+  .btn-ghost:hover:not(:disabled) { background: var(--ui-surface-alt); color: var(--ui-text); border-color: var(--ui-border); transform: none; }
+  .link-btn {
+    background: none; border: none; padding: 0; color: var(--ui-primary); font-size: 12.5px;
+    font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .link-btn:hover { opacity: 0.85; }
 
   .problem-box {
     background: var(--ui-surface-alt);
     border: 1px solid var(--ui-border);
     border-left: 4px solid var(--ui-primary);
     border-radius: 10px;
-    padding: 10px 14px;
+    padding: 9px 13px;
     font-size: 14px;
   }
-  .problem-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 12.5px; color: var(--ui-muted); }
+  .problem-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; font-size: 12.5px; color: var(--ui-muted); }
+  .header-subrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .guardrail-tip { font-size: 12px; color: var(--ui-muted); display: flex; align-items: center; gap: 6px; }
-
-  /* Progress Bar */
-  .progress-wrap { display: flex; align-items: center; gap: 10px; }
+  .progress-wrap { display: flex; align-items: center; gap: 8px; min-width: 190px; }
   .progress-track { flex: 1; height: 7px; background: var(--ui-surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--ui-border); }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--ui-primary), var(--ui-success)); border-radius: 999px; transition: width 0.35s ease; }
-  .progress-label { font-size: 12px; font-weight: 600; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+  .progress-label { font-size: 12px; font-weight: 600; color: var(--ui-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   /* Main Two-Column Grid */
-  .main-grid { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  .main-grid { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: 12px; align-items: start; }
   @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
 
   .panel {
@@ -120,67 +153,85 @@
     display: flex;
     flex-direction: column;
   }
-  .panel-header {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--ui-border);
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-    background: var(--ui-surface-alt);
-  }
-  .panel-title { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 
-  /* Interactive Stage */
+  /* Interactive Stage & Floating Controls */
   .stage-wrap { position: relative; width: 100%; background: var(--ui-canvas-bg); touch-action: none; }
-  canvas#boardCanvas { display: block; width: 100%; height: 420px; cursor: grab; }
+  canvas#boardCanvas { display: block; width: 100%; height: 430px; cursor: grab; }
   canvas#boardCanvas.dragging { cursor: grabbing; }
   canvas#boardCanvas.hover-point { cursor: pointer; }
+
   .stage-badge {
-    position: absolute; top: 10px; left: 10px;
-    background: rgba(15, 23, 42, 0.72); color: #fff;
-    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    position: absolute; top: 10px; left: 10px; max-width: calc(100% - 170px);
+    background: rgba(15, 23, 42, 0.78); color: #fff;
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
     pointer-events: none; backdrop-filter: blur(4px);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  .stage-demo-banner {
+    position: absolute; top: 44px; left: 10px; right: 10px;
+    background: rgba(37, 99, 235, 0.92); color: #fff;
+    padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    pointer-events: none; display: none;
+  }
+  .floating-toolbar {
+    position: absolute; top: 10px; right: 10px;
+    display: inline-flex; gap: 4px; align-items: center;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid var(--ui-border); border-radius: 999px;
+    padding: 3px 5px; backdrop-filter: blur(6px);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  }
+  .app-shell[data-theme="dark"] .floating-toolbar {
+    background: rgba(15, 23, 42, 0.86);
+  }
+  .float-btn {
+    border: none; background: transparent; color: var(--ui-text);
+    font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer;
+  }
+  .float-btn:hover { background: rgba(37, 99, 235, 0.14); color: var(--ui-primary); }
+
   .stage-hint {
-    position: absolute; bottom: 10px; right: 10px;
-    background: rgba(37, 99, 235, 0.9); color: #fff;
-    padding: 4px 10px; border-radius: 8px; font-size: 12px;
-    pointer-events: none;
+    position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+    background: rgba(249, 115, 22, 0.95); color: #fff;
+    padding: 5px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    pointer-events: none; box-shadow: 0 3px 12px rgba(249, 115, 22, 0.35);
+    transition: opacity 0.3s, transform 0.3s; white-space: nowrap;
+  }
+  .stage-hint.subtle {
+    background: rgba(15, 23, 42, 0.65); box-shadow: none; font-weight: 500;
+    left: auto; right: 10px; transform: none;
   }
 
   /* Controls & Live Measurements */
-  .controls-section { padding: 12px 14px; border-top: 1px solid var(--ui-border); display: flex; flex-direction: column; gap: 10px; }
-  .sliders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-  .slider-item { background: var(--ui-surface-alt); border: 1px solid var(--ui-border); border-radius: 10px; padding: 8px 10px; }
-  .slider-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+  .controls-section { padding: 10px 14px 12px; border-top: 1px solid var(--ui-border); display: flex; flex-direction: column; gap: 8px; }
+  .sliders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+  .slider-item { background: var(--ui-surface-alt); border: 1px solid var(--ui-border); border-radius: 10px; padding: 7px 10px; }
+  .slider-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 3px; }
   .slider-item input[type="range"] { width: 100%; accent-color: var(--ui-primary); cursor: pointer; }
 
-  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 7px; }
   .metric-card {
     background: var(--ui-surface-alt); border: 1px solid var(--ui-border); border-radius: 10px;
-    padding: 8px 10px; display: flex; flex-direction: column; gap: 2px;
+    padding: 7px 10px; display: flex; flex-direction: column; gap: 1px;
   }
   .metric-card.highlight { border-color: var(--ui-primary); background: rgba(37, 99, 235, 0.08); }
   .metric-label { font-size: 12px; color: var(--ui-muted); }
-  .metric-value { font-size: 16px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .metric-value { font-size: 15.5px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .extra-controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
 
-  /* Elementary / Chemistry Extra Control Bar */
-  .extra-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-  /* Voice Player */
+  /* Streamlined Voice Bar */
   .voice-bar {
-    padding: 12px 14px;
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(5, 150, 105, 0.08));
+    padding: 10px 14px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.07), rgba(5, 150, 105, 0.07));
     border-bottom: 1px solid var(--ui-border);
-    display: flex; flex-direction: column; gap: 8px;
+    display: flex; flex-direction: column; gap: 7px;
   }
-  .voice-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .voice-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
   .voice-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .speed-group { display: inline-flex; border: 1px solid var(--ui-border); border-radius: 8px; overflow: hidden; background: var(--ui-surface); }
-  .speed-btn { border: none; background: transparent; color: var(--ui-muted); padding: 4px 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
-  .speed-btn.active { background: var(--ui-primary); color: #fff; }
   .subtitle-box {
     background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 9px;
-    padding: 8px 11px; font-size: 13px; color: var(--ui-text); min-height: 44px;
+    padding: 7px 10px; font-size: 13px; color: var(--ui-text); min-height: 40px;
     display: flex; align-items: flex-start; gap: 8px;
   }
   .wave-dots { display: inline-flex; gap: 3px; align-items: center; height: 18px; margin-top: 2px; flex-shrink: 0; }
@@ -191,88 +242,106 @@
   @keyframes waveBounce { 0%,100% { height: 5px; } 50% { height: 16px; } }
   .subtitle-text .spoken-active { background: rgba(37, 99, 235, 0.18); border-radius: 4px; padding: 0 3px; font-weight: 600; }
 
-  /* Tabs inside Right Panel */
+  /* Mode Tabs */
   .tabs-bar { display: flex; border-bottom: 1px solid var(--ui-border); background: var(--ui-surface-alt); overflow-x: auto; }
   .tab-btn {
     flex: 1; border: none; background: transparent; color: var(--ui-muted);
-    padding: 10px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
-    border-bottom: 2.5px solid transparent; white-space: nowrap; transition: all 0.15s;
+    padding: 10px 10px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.15s;
   }
   .tab-btn.active { color: var(--ui-primary); border-bottom-color: var(--ui-primary); background: var(--ui-surface); }
-  .tab-btn.locked-tab { opacity: 0.65; }
+  .tab-btn.locked-tab { opacity: 0.68; }
 
-  .tab-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; max-height: 620px; overflow-y: auto; }
+  .tab-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 11px; min-height: 410px; }
 
-  /* Steps List */
-  .step-card {
-    border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface-alt);
-    overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s;
+  /* Horizontal Step Pill Bar (Single-Focus Step Card) */
+  .step-pills-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .step-pill {
+    padding: 5px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    border: 1.5px solid var(--ui-border); background: var(--ui-surface-alt); color: var(--ui-text);
+    cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 4px;
   }
-  .step-card.active { border-color: var(--ui-primary); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12); background: var(--ui-surface); }
-  .step-card.locked { opacity: 0.62; }
-  .step-head {
-    padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    cursor: pointer; user-select: none;
+  .step-pill.active { background: var(--ui-primary); border-color: var(--ui-primary); color: #fff; }
+  .step-pill.done { border-color: var(--ui-success); color: var(--ui-success); background: rgba(5, 150, 105, 0.08); }
+  .step-pill.done.active { background: var(--ui-primary); border-color: var(--ui-primary); color: #fff; }
+  .step-pill.locked { opacity: 0.52; cursor: not-allowed; }
+
+  .active-step-card {
+    border: 1.5px solid var(--ui-border); border-radius: 13px; background: var(--ui-surface-alt);
+    padding: 14px; display: flex; flex-direction: column; gap: 11px;
   }
-  .step-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .step-num {
-    width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-    font-size: 12px; font-weight: 700; flex-shrink: 0;
-    background: var(--ui-border); color: var(--ui-text);
-  }
-  .step-card.active .step-num { background: var(--ui-primary); color: #fff; }
-  .step-card.completed .step-num { background: var(--ui-success); color: #fff; }
-  .step-title { font-weight: 700; font-size: 13.5px; }
-  .step-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 9px; border-top: 1px solid var(--ui-border); padding-top: 10px; }
-  .prompt-box { background: rgba(37, 99, 235, 0.07); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; }
+  .active-step-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .prompt-box { font-size: 15px; line-height: 1.65; color: var(--ui-text); }
 
   /* Checkpoint Options */
-  .checkpoint-box { display: flex; flex-direction: column; gap: 6px; }
-  .checkpoint-q { font-size: 13px; font-weight: 700; }
+  .checkpoint-box { display: flex; flex-direction: column; gap: 7px; }
+  .checkpoint-q { font-size: 13.5px; font-weight: 700; color: var(--ui-text); }
   .opt-btn {
-    text-align: left; width: 100%; padding: 8px 10px; border-radius: 8px;
-    border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text);
-    cursor: pointer; font-size: 13px; transition: all 0.15s;
+    text-align: left; width: 100%; padding: 9px 12px; border-radius: 9px;
+    border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text);
+    cursor: pointer; font-size: 13.5px; transition: all 0.15s;
   }
   .opt-btn:hover { border-color: var(--ui-primary); }
   .opt-btn.correct { border-color: var(--ui-success); background: rgba(5, 150, 105, 0.12); font-weight: 600; }
   .opt-btn.wrong { border-color: var(--ui-danger); background: rgba(220, 38, 38, 0.10); }
-  .feedback-box { font-size: 12.5px; padding: 7px 10px; border-radius: 8px; display: none; }
+  .feedback-box { font-size: 13px; padding: 8px 11px; border-radius: 8px; display: none; }
   .feedback-box.show { display: block; }
   .feedback-box.ok { background: rgba(5, 150, 105, 0.12); color: var(--ui-success); border: 1px solid rgba(5, 150, 105, 0.3); }
   .feedback-box.err { background: rgba(217, 119, 6, 0.12); color: var(--ui-warning); border: 1px solid rgba(217, 119, 6, 0.3); }
 
-  .hint-box { font-size: 12.5px; padding: 8px 10px; border-radius: 8px; background: rgba(217, 119, 6, 0.1); border: 1px dashed rgba(217, 119, 6, 0.45); display: none; }
+  .hint-box { font-size: 13px; padding: 9px 11px; border-radius: 8px; background: rgba(217, 119, 6, 0.10); border: 1px dashed rgba(217, 119, 6, 0.45); display: none; }
   .hint-box.show { display: block; }
-  .reveal-box { font-size: 13px; padding: 9px 11px; border-radius: 8px; background: rgba(5, 150, 105, 0.08); border-left: 3px solid var(--ui-success); }
+  .reveal-box { font-size: 13.5px; padding: 10px 12px; border-radius: 9px; background: rgba(5, 150, 105, 0.09); border-left: 3.5px solid var(--ui-success); }
   .step-footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 2px; }
+  .direct-unlock-row { text-align: right; font-size: 12.5px; color: var(--ui-muted); padding-top: 2px; }
 
-  /* Methods Panel */
+  /* Methods Panel (Free-Paced Visual Step Demo) */
+  .free-pace-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 600;
+    background: rgba(5, 150, 105, 0.11); border: 1px solid rgba(5, 150, 105, 0.32); color: var(--ui-success);
+  }
   .method-selector { display: flex; flex-wrap: wrap; gap: 8px; }
   .method-pill {
-    flex: 1; min-width: 135px; padding: 9px 11px; border-radius: 10px;
+    flex: 1; min-width: 130px; padding: 9px 11px; border-radius: 10px;
     border: 1.5px solid var(--ui-border); background: var(--ui-surface-alt); color: var(--ui-text);
     cursor: pointer; text-align: left; transition: all 0.15s;
   }
-  .method-pill.active { border-color: var(--ui-primary); background: rgba(37, 99, 235, 0.09); }
+  .method-pill.active { border-color: var(--ui-primary); background: rgba(37, 99, 235, 0.09); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12); }
   .method-tag { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-bottom: 4px; }
   .tag-emerald { background: rgba(5, 150, 105, 0.15); color: #059669; }
   .tag-indigo { background: rgba(79, 70, 229, 0.15); color: #4f46e5; }
   .tag-amber { background: rgba(217, 119, 6, 0.15); color: #d97706; }
-  .method-card { border: 1px solid var(--ui-border); border-radius: 12px; padding: 12px; background: var(--ui-surface-alt); display: flex; flex-direction: column; gap: 8px; }
-  .method-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+
+  .method-demo-box {
+    border: 1.5px solid var(--ui-border); border-radius: 12px; padding: 13px;
+    background: var(--ui-surface-alt); display: flex; flex-direction: column; gap: 10px;
+  }
+  .method-step-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mstep-pill {
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    border: 1.5px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .mstep-pill.active { background: var(--ui-primary); border-color: var(--ui-primary); color: #fff; }
+  .mstep-content {
+    background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 10px;
+    padding: 12px; font-size: 14.5px; line-height: 1.65;
+  }
+  .mstep-nav-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; }
+  .method-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13.5px; }
   .compare-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  .compare-table th, .compare-table td { border: 1px solid var(--ui-border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .compare-table th, .compare-table td { border: 1px solid var(--ui-border); padding: 7px 8px; text-align: left; vertical-align: top; }
   .compare-table th { background: var(--ui-surface-alt); font-weight: 700; }
 
   /* Takeaway */
   .mantra-card {
-    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(249, 115, 22, 0.1));
-    border: 1px solid var(--ui-border); border-radius: 12px; padding: 12px; font-weight: 700; font-size: 14px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.10), rgba(249, 115, 22, 0.10));
+    border: 1px solid var(--ui-border); border-radius: 12px; padding: 12px; font-weight: 700; font-size: 14.5px;
   }
-  .pitfall-list { margin: 0; padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 5px; }
+  .pitfall-list { margin: 0; padding-left: 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 5px; }
   .lock-overlay {
-    text-align: center; padding: 24px 16px; border: 1px dashed var(--ui-border); border-radius: 12px;
+    text-align: center; padding: 26px 16px; border: 1px dashed var(--ui-border); border-radius: 12px;
     background: var(--ui-surface-alt); display: flex; flex-direction: column; align-items: center; gap: 10px;
   }
 
@@ -288,22 +357,34 @@
 <body>
 <div class="app-shell" id="appShell">
   <div class="container">
-    <!-- Header -->
+    <!-- 3-Step Quick-Start Guide Bar -->
+    <div class="quickstart-bar" id="quickstartBar">
+      <div class="quickstart-steps">
+        <strong>👋 三步上手：</strong>
+        <span class="qs-item active" id="qs1">① 先在左图拖一拖/点一点看变化</span>
+        <span class="qs-arrow">➜</span>
+        <span class="qs-item" id="qs2">② 右侧听讲解、答小问题闯关</span>
+        <span class="qs-arrow">➜</span>
+        <span class="qs-item" id="qs3">③ 通关后自由切换多种解法看动态演示！</span>
+      </div>
+      <button class="qs-close" id="btnCloseQuickstart" title="收起新手引导">✕</button>
+    </div>
+
+    <!-- Clean Header -->
     <header class="header-card">
       <div class="header-top">
-        <div class="title-block">
-          <div class="badge-row" id="badgeRow"></div>
-          <h1 class="lesson-title" id="lessonTitle"></h1>
-        </div>
+        <div class="title-block" id="titleBlock"></div>
         <div class="header-actions">
           <button class="btn btn-sm" id="btnTheme" title="切换深浅色主题">🌓 主题</button>
         </div>
       </div>
       <div class="problem-box" id="problemBox"></div>
-      <div class="guardrail-tip" id="guardrailTip"></div>
-      <div class="progress-wrap">
-        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 10%"></div></div>
-        <span class="progress-label" id="progressLabel">探索中</span>
+      <div class="header-subrow">
+        <div class="guardrail-tip" id="guardrailTip"></div>
+        <div class="progress-wrap">
+          <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 15%"></div></div>
+          <span class="progress-label" id="progressLabel">第 1 / 3 步</span>
+        </div>
       </div>
     </header>
 
@@ -311,14 +392,12 @@
     <main class="main-grid">
       <!-- Left Interactive Visual Stage -->
       <section class="panel">
-        <div class="panel-header">
-          <div class="panel-title" id="stageTitle">🧭 交互探索画板</div>
-          <div class="toolbar" id="stageToolbar"></div>
-        </div>
         <div class="stage-wrap" id="stageWrap">
           <canvas id="boardCanvas"></canvas>
-          <div class="stage-badge" id="stageStepBadge">Step 0 · 自由探索（防剧透）</div>
-          <div class="stage-hint" id="stageDragHint" style="display:none;">👆 可直接拖动高亮动点</div>
+          <div class="stage-badge" id="stageStepBadge">探索阶段 · 防剧透</div>
+          <div class="floating-toolbar" id="stageToolbar"></div>
+          <div class="stage-demo-banner" id="stageDemoBanner"></div>
+          <div class="stage-hint" id="stageDragHint" style="display:none;">👆 按住拖动橙色动点看变化</div>
         </div>
         <div class="controls-section" id="controlsSection">
           <div class="extra-controls" id="extraControls"></div>
@@ -327,36 +406,30 @@
         </div>
       </section>
 
-      <!-- Right Socratic Tutor & Voice Panel -->
+      <!-- Right Socratic Tutor & Free-Pace Method Demo Panel -->
       <aside class="panel">
-        <!-- Voice Controls -->
         <div class="voice-bar">
           <div class="voice-controls">
             <div class="voice-btns">
-              <button class="btn btn-primary btn-sm" id="btnSpeakCurrent">🔊 听老师讲这一步</button>
-              <button class="btn btn-sm" id="btnSpeakAll">▶ 连播已解锁</button>
-              <button class="btn btn-sm btn-ghost" id="btnStopVoice">⏹ 停止</button>
+              <button class="btn btn-primary btn-sm" id="btnSpeakCurrent">🔊 听本步讲解</button>
+              <button class="btn btn-sm" id="btnSpeakAll">▶ 连播</button>
+              <button class="btn btn-sm" id="btnSpeedCycle" title="点击切换语速">1.0x</button>
+              <button class="btn btn-sm btn-ghost" id="btnStopVoice" title="停止播放">⏹</button>
             </div>
-            <div class="speed-group" id="speedGroup" title="调节语速">
-              <button class="speed-btn" data-rate="0.85">0.85x</button>
-              <button class="speed-btn active" data-rate="1.0">1.0x</button>
-              <button class="speed-btn" data-rate="1.25">1.25x</button>
-            </div>
+            <span class="pill" id="voiceEnginePill" style="font-size:11.5px;"></span>
           </div>
           <div class="subtitle-box">
             <div class="wave-dots" id="waveDots"><span></span><span></span><span></span></div>
-            <div class="subtitle-text" id="subtitleText">点击「🔊 听老师讲这一步」，跟随语音一起思考吧！</div>
+            <div class="subtitle-text" id="subtitleText">点击「🔊 听本步讲解」，跟着语音节奏边看图边思考！</div>
           </div>
         </div>
 
-        <!-- Tabs -->
         <div class="tabs-bar" id="tabsBar">
-          <button class="tab-btn active" data-tab="steps">🪜 循序渐进引导</button>
-          <button class="tab-btn locked-tab" data-tab="methods" id="tabBtnMethods">⚖️ 多解法对比 🔒</button>
-          <button class="tab-btn locked-tab" data-tab="takeaway" id="tabBtnTakeaway">🎯 复盘与变式 🔒</button>
+          <button class="tab-btn active" data-tab="steps">① 闯关解题</button>
+          <button class="tab-btn locked-tab" data-tab="methods" id="tabBtnMethods">② 多解法演示 🔒</button>
+          <button class="tab-btn locked-tab" data-tab="takeaway" id="tabBtnTakeaway">③ 口诀与小测 🔒</button>
         </div>
 
-        <!-- Tab Bodies -->
         <div class="tab-body" id="tabSteps"></div>
         <div class="tab-body" id="tabMethods" style="display:none;"></div>
         <div class="tab-body" id="tabTakeaway" style="display:none;"></div>
@@ -365,7 +438,7 @@
   </div>
 </div>
 
-<script id="lesson-data-script" type="application/json">{"schemaVersion":"1.0","id":"middleschool-physics-circuit","title":"动态电路大闯关：拖动滑片 P，看透欧姆定律变化规律","mode":"problem","subject":"物理","grade":{"code":"middle_9","label":"初中九年级","guardrailNote":"初中物理电源电压视为恒定不变（不计电源内阻 r），严格运用串联电阻规律与部分电路欧姆定律 I = U / R 推理。"},"problem":{"statement":"如图所示串联电路，电源电压恒为 $U = 6\\text{V}$，定值电阻 $R_1 = 10\\Omega$，滑动变阻器 $R_2$ 的最大阻值为 $20\\Omega$。电压表 $V_1$ 测 $R_1$ 两端电压，$V_2$ 测 $R_2$ 两端电压。当滑片 $P$ 向右滑动时，电流表 $A$、电压表 $V_1$、$V_2$ 的示数分别如何变化？","given":["串联电路：$R_1 = 10\\Omega$ 与滑动变阻器 $R_2$（$0 \\sim 20\\Omega$）串联","电源电压 $U = 6\\text{V}$ 保持不变","滑片 $P$ 向右滑动时，接入电路的电阻丝变长，$R_2$ 增大"],"goal":"判断滑片 $P$ 右移时，$A$、$V_1$、$V_2$ 三个电表示数的变化趋势"},"voice":{"preferredVoice":"zh-CN-XiaoxiaoNeural","rate":"+0%"},"visual":{"engine":"physics_sim","config":{"scene":"dc_circuit","voltage":6,"rFixed":10,"rSliderMax":20,"sliderRatio":0.4}},"steps":[{"id":"step-0","phase":"explore","title":"亲手拖动滑片 P：先观察电流和电表指针怎么动！","prompt":"直接在左边电路图上按住橙色滑片 $P$ 往右拖动（或拖动下方滑块）！观察橙色电流点的流动速度、电流表 $A$ 和两个电压表 $V_1, V_2$ 的指针变化。","hint":"滑片向右移，紫色阴影变长，说明 $R_2$ 接入阻值变大；留心电流点是变快了还是变慢了？","checkpoint":{"question":"把滑片 P 往右拖动时，电路中的电流 I 怎么变化？为什么？","options":[{"label":"电流变小，因为 R₂ 变大导致总电阻 R₁ + R₂ 变大，而电源电压 U 不变","correct":true,"feedback":"精准！I = U / (R₁ + R₂)，分子 U 不变、分母变大，所以电流必然变小！"},{"label":"电流变大，因为电阻变大需要更多电流通过","correct":false,"feedback":"再拖动滑片观察橙色电荷点的速度哦！电阻是“阻碍”电流的，障碍越大，水流/电流反而越慢越小！"}]},"narration":"欢迎来到物理动态电路实验台！别急着背口诀，先用鼠标直接拖住电路图里橙色的滑片 P 往右移动。你看，紫色区域变长了，也就是 R 2 阻值变大，整个串联电路的总阻力变大了，所以流动的橙色电流点明显变慢，电流表 A 的示数在变小！","revealText":"滑片 $P$ 右移 $\\Rightarrow R_2 \\uparrow \\Rightarrow R_{\\text{总}} = R_1 + R_2 \\uparrow \\Rightarrow$ 电源电压 $U$ 不变，由 $I = \\frac{U}{R_{\\text{总}}}$ 得**电流表 $A$ 示数变小**。"},{"id":"step-1","phase":"guide","title":"先抓“定值电阻”：V₁ 的示数为什么超好判断？","prompt":"我们已经知道电流 $I$ 变小了！现在看定值电阻 $R_1$（阻值死死固定在 $10\\Omega$ 不变），根据 $U_1 = I R_1$，电压表 $V_1$ 的示数会怎么变？","hint":"因为 $R_1$ 是定值不变的，所以 $U_1$ 跟电流 $I$ 的变化方向完全同步！","checkpoint":{"question":"滑片右移电流变小，那测定值电阻 R₁ 的电压表 V₁ 示数如何变化？","options":[{"label":"V₁ 示数变小","correct":true,"feedback":"太稳了！U₁ = I · R₁，R₁ 不变，I 变小，所以 U₁ 一定跟着变小！"},{"label":"V₁ 示数不变","correct":false,"feedback":"电源总电压才不变哦，R₁ 两端分到的电压 U₁ = I·R₁，电流变小了它分到的电压也会变小！"}]},"narration":"做动态电路有个黄金法则：先算定值电阻！为什么呢？因为定值电阻 R 1 的阻值纹丝不动，根据 U 1 等于 I 乘 R 1，只要电流 I 变小，V 1 就肯定跟着变小，绝对不会出现一个变大、一个变小判断不出来的尴尬局面！","revealText":"对定值电阻 $R_1$ 应用 $U_1 = I R_1$：$R_1$ 不变、$I \\downarrow \\Rightarrow$ **$V_1$ 示数变小**。"},{"id":"step-2","phase":"conclude","title":"巧用总电压守恒：绝不掉进 U₂ = I R₂ 的坑！","prompt":"很多人看到 $U_2 = I R_2$ 会犯迷糊：“$I$ 变小了，但 $R_2$ 变大了，乘起来到底变大还是变小？”其实根本不用硬乘！想想串联电路里 $U_1 + U_2$ 等于谁？","hint":"看下方仪表盘里的 `电压之和 U₁ + U₂`，它永远等于电源电压 $6.00\\text{V}$！既然 $U_1$ 变小了，那 $U_2 = U - U_1$ 呢？","checkpoint":{"question":"既然 U₁ + U₂ = U = 6V 不变，且 U₁ 变小了，那么 V₂ 的示数如何变化？","options":[{"label":"V₂ 示数变大","correct":true,"feedback":"完全通关！U₂ = U - U₁，总蛋糕 6V 不变，R₁ 分得少了，R₂ 分得就一定变多！"},{"label":"V₂ 示数也变小","correct":false,"feedback":"如果 U₁ 和 U₂ 同时变小，那它们的和就会小于 6V，就违背串联总电压等于电源电压啦！"}]},"narration":"最关键的一步来了！千万不要直接拿 U 2 等于 I 乘 R 2 硬猜，因为 I 变小而 R 2 变大，一增一减看不出结果。换个思路：串联电路里 U 1 加 U 2 永远等于 6 伏电源电压！既然刚才已经确定 U 1 变小了，那剩下的 U 2 等于 6 伏减 U 1，就必然变大！这就是“先定值、后变阻”的必杀技！","revealText":"串联电路总电压不变：$U_2 = U - U_1$。因为 $U$ 不变、$U_1 \\downarrow$，所以 **$V_2$ 示数变大**。总结：滑片右移时，$A \\downarrow$、$V_1 \\downarrow$、$V_2 \\uparrow$。"}],"methods":[{"id":"intuitive","tag":"最易理解法","badgeColor":"emerald","title":"欧姆定律“先总后分、先定后变”链式推导","summary":"严格按照 $R_2 \\to R_{\\text{总}} \\to I \\to U_{\\text{定}} \\to U_{\\text{滑}}$ 五步链条步步推导，逻辑严密不靠死背。","pros":"每一步都有课本公式撑腰，大题写推导过程与选择题全适用，绝不出错","caution":"切忌直接对滑动变阻器用 $U_2 = I R_2$ 判断（$I \\downarrow, R_2 \\uparrow$ 无法直接判定）","bestFor":"所有动态电路计算题、简答题和初学建立物理逻辑","steps":["看滑片：$P$ 右移 $\\Rightarrow R_2 \\uparrow$。","看总阻：$R_{\\text{总}} = R_1 + R_2 \\uparrow$。","看电流：$I = \\frac{U}{R_{\\text{总}}} \\downarrow$（电流表 $A$ 示数变小）。","先看定值电阻：$U_1 = I R_1 \\downarrow$（电压表 $V_1$ 示数变小）。","再看变阻器：$U_2 = U - U_1 \\uparrow$（电压表 $V_2$ 示数变大）。"],"narration":"最稳妥最易理解的是五步链式推导：先看滑片阻值变大，推出总电阻变大，再由欧姆定律推出电流变小；接着先算定值电阻电压变小，最后用总电压减去定值电压，稳稳得出滑动变阻器电压变大！"},{"id":"optimal","tag":"考场最优解","badgeColor":"indigo","title":"串联正比分压秒判法（选填 5 秒出答案）","summary":"串联电路中各电阻分压与电阻成正比 $\\frac{U_1}{U_2} = \\frac{R_1}{R_2}$——电阻谁变大，谁抢走的电压就变大！","pros":"一眼看穿：总电压 6V 是固定蛋糕，谁的电阻份额涨了，谁分的电压就涨，另一个自然降","caution":"仅适用于**纯串联**电路！遇到并联支路或混联电路必须回到链式推导确认","bestFor":"中考选择题、填空题快速秒判及验证答案","steps":["确认 $R_1$ 与 $R_2$ 为纯串联电路，电压按电阻正比分配。","$R_2$ 变大 $\\Rightarrow$ 串联总阻变大 $\\Rightarrow$ 电流 $A \\downarrow$。","$R_2$ 占比增大 $\\Rightarrow R_2$ 分得电压 $V_2 \\uparrow$，剩下的 $R_1$ 分得电压 $V_1 \\downarrow$。"],"narration":"考场选填题想 5 秒秒杀，记住串联分压法：把电源电压想象成一块大蛋糕，串联电路里电阻越大，抢到的电压越多！滑片右移让 R 2 变大，所以 R 2 抢到的 V 2 变大，R 1 剩下的 V 1 变小，总阻变大让电流 A 变小，一秒全出！"}],"takeaway":{"mantra":"串联动态电路五字诀：先总后分流，先定后变阻；串联正比分压，谁大谁多拿！","pitfalls":["踩坑第一名：直接用 $U_2 = I R_2$ 判断滑动变阻器电压（$I$ 降 $R_2$ 升，无法直接比大小），必须绕道 $U_2 = U - U_1$！","审题漏看电压表接在谁两端：动手前先用笔圈出电压表两个接线柱夹着哪个用电器。"],"variantQuiz":{"question":"【举一反三】保持电路不变，若把滑片 P 往左端滑到最左边（$R_2 = 0\\Omega$），此时电流表 A 和电压表 V₁ 的示数分别是多少？","options":[{"label":"A 为 0.6A，V₁ 为 6V","correct":true,"feedback":"完全正确！R₂=0 时电路里只剩 R₁=10Ω，I = 6V / 10Ω = 0.6A，全部电源电压 6V 都加在 R₁ 两端！"},{"label":"A 为 0.2A，V₁ 为 2V","correct":false,"feedback":"0.2A 是滑片滑到最右边（R₂=20Ω，总阻 30Ω）时的电流哦，滑到最左边时 R₂ 接入阻值是 0！"},{"label":"A 为 0A，V₁ 为 0V","correct":false,"feedback":"R₂=0 只是滑动变阻器相当于一根导线，电路依然是通路，由定值电阻 R₁ 保护电路哦！"}]}}}</script>
+<script id="lesson-data-script" type="application/json">{"schemaVersion":"1.0","id":"middleschool-physics-circuit","title":"动态电路大闯关：拖动滑片 P，看透欧姆定律变化规律","mode":"problem","subject":"物理","grade":{"code":"middle_9","label":"初中九年级","guardrailNote":"初中物理电源电压视为恒定不变（不计电源内阻 r），严格运用串联电阻规律与部分电路欧姆定律 I = U / R 推理。"},"problem":{"statement":"如图所示串联电路，电源电压恒为 $U = 6\\text{V}$，定值电阻 $R_1 = 10\\Omega$，滑动变阻器 $R_2$ 的最大阻值为 $20\\Omega$。电压表 $V_1$ 测 $R_1$ 两端电压，$V_2$ 测 $R_2$ 两端电压。当滑片 $P$ 向右滑动时，电流表 $A$、电压表 $V_1$、$V_2$ 的示数分别如何变化？","given":["串联电路：$R_1 = 10\\Omega$ 与滑动变阻器 $R_2$（$0 \\sim 20\\Omega$）串联","电源电压 $U = 6\\text{V}$ 保持不变","滑片 $P$ 向右滑动时，接入电路的电阻丝变长，$R_2$ 增大"],"goal":"判断滑片 $P$ 右移时，$A$、$V_1$、$V_2$ 三个电表示数的变化趋势"},"voice":{"preferredVoice":"zh-CN-XiaoxiaoNeural","rate":"+0%"},"visual":{"engine":"physics_sim","config":{"scene":"dc_circuit","voltage":6,"rFixed":10,"rSliderMax":20,"sliderRatio":0.4}},"steps":[{"id":"step-0","phase":"explore","title":"亲手拖动滑片 P：先观察电流和电表指针怎么动！","prompt":"直接在左边电路图上按住橙色滑片 $P$ 往右拖动（或拖动下方滑块）！观察橙色电流点的流动速度、电流表 $A$ 和两个电压表 $V_1, V_2$ 的指针变化。","hint":"滑片向右移，紫色阴影变长，说明 $R_2$ 接入阻值变大；留心电流点是变快了还是变慢了？","checkpoint":{"question":"把滑片 P 往右拖动时，电路中的电流 I 怎么变化？为什么？","options":[{"label":"电流变小，因为 R₂ 变大导致总电阻 R₁ + R₂ 变大，而电源电压 U 不变","correct":true,"feedback":"精准！I = U / (R₁ + R₂)，分子 U 不变、分母变大，所以电流必然变小！"},{"label":"电流变大，因为电阻变大需要更多电流通过","correct":false,"feedback":"再拖动滑片观察橙色电荷点的速度哦！电阻是“阻碍”电流的，障碍越大，水流/电流反而越慢越小！"}]},"narration":"欢迎来到物理动态电路实验台！别急着背口诀，先用鼠标直接拖住电路图里橙色的滑片 P 往右移动。你看，紫色区域变长了，也就是 R 2 阻值变大，整个串联电路的总阻力变大了，所以流动的橙色电流点明显变慢，电流表 A 的示数在变小！","revealText":"滑片 $P$ 右移 $\\Rightarrow R_2 \\uparrow \\Rightarrow R_{\\text{总}} = R_1 + R_2 \\uparrow \\Rightarrow$ 电源电压 $U$ 不变，由 $I = \\frac{U}{R_{\\text{总}}}$ 得**电流表 $A$ 示数变小**。"},{"id":"step-1","phase":"guide","title":"先抓“定值电阻”：V₁ 的示数为什么超好判断？","prompt":"我们已经知道电流 $I$ 变小了！现在看定值电阻 $R_1$（阻值死死固定在 $10\\Omega$ 不变），根据 $U_1 = I R_1$，电压表 $V_1$ 的示数会怎么变？","hint":"因为 $R_1$ 是定值不变的，所以 $U_1$ 跟电流 $I$ 的变化方向完全同步！","checkpoint":{"question":"滑片右移电流变小，那测定值电阻 R₁ 的电压表 V₁ 示数如何变化？","options":[{"label":"V₁ 示数变小","correct":true,"feedback":"太稳了！U₁ = I · R₁，R₁ 不变，I 变小，所以 U₁ 一定跟着变小！"},{"label":"V₁ 示数不变","correct":false,"feedback":"电源总电压才不变哦，R₁ 两端分到的电压 U₁ = I·R₁，电流变小了它分到的电压也会变小！"}]},"narration":"做动态电路有个黄金法则：先算定值电阻！为什么呢？因为定值电阻 R 1 的阻值纹丝不动，根据 U 1 等于 I 乘 R 1，只要电流 I 变小，V 1 就肯定跟着变小，绝对不会出现一个变大、一个变小判断不出来的尴尬局面！","revealText":"对定值电阻 $R_1$ 应用 $U_1 = I R_1$：$R_1$ 不变、$I \\downarrow \\Rightarrow$ **$V_1$ 示数变小**。"},{"id":"step-2","phase":"conclude","title":"巧用总电压守恒：绝不掉进 U₂ = I R₂ 的坑！","prompt":"很多人看到 $U_2 = I R_2$ 会犯迷糊：“$I$ 变小了，但 $R_2$ 变大了，乘起来到底变大还是变小？”其实根本不用硬乘！想想串联电路里 $U_1 + U_2$ 等于谁？","hint":"看下方仪表盘里的 `电压之和 U₁ + U₂`，它永远等于电源电压 $6.00\\text{V}$！既然 $U_1$ 变小了，那 $U_2 = U - U_1$ 呢？","checkpoint":{"question":"既然 U₁ + U₂ = U = 6V 不变，且 U₁ 变小了，那么 V₂ 的示数如何变化？","options":[{"label":"V₂ 示数变大","correct":true,"feedback":"完全通关！U₂ = U - U₁，总蛋糕 6V 不变，R₁ 分得少了，R₂ 分得就一定变多！"},{"label":"V₂ 示数也变小","correct":false,"feedback":"如果 U₁ 和 U₂ 同时变小，那它们的和就会小于 6V，就违背串联总电压等于电源电压啦！"}]},"narration":"最关键的一步来了！千万不要直接拿 U 2 等于 I 乘 R 2 硬猜，因为 I 变小而 R 2 变大，一增一减看不出结果。换个思路：串联电路里 U 1 加 U 2 永远等于 6 伏电源电压！既然刚才已经确定 U 1 变小了，那剩下的 U 2 等于 6 伏减 U 1，就必然变大！这就是“先定值、后变阻”的必杀技！","revealText":"串联电路总电压不变：$U_2 = U - U_1$。因为 $U$ 不变、$U_1 \\downarrow$，所以 **$V_2$ 示数变大**。总结：滑片右移时，$A \\downarrow$、$V_1 \\downarrow$、$V_2 \\uparrow$。"}],"methods":[{"id":"intuitive","tag":"最易理解法","badgeColor":"emerald","title":"欧姆定律“先总后分、先定后变”链式推导","summary":"严格按照 $R_2 \\to R_{\\text{总}} \\to I \\to U_{\\text{定}} \\to U_{\\text{滑}}$ 五步链条步步推导，逻辑严密不靠死背。","pros":"每一步都有课本公式撑腰，大题写推导过程与选择题全适用，绝不出错","caution":"切忌直接对滑动变阻器用 $U_2 = I R_2$ 判断（$I \\downarrow, R_2 \\uparrow$ 无法直接判定）","bestFor":"所有动态电路计算题、简答题和初学建立物理逻辑","steps":[{"title":"滑片右移：R₂ 阻值与总电阻均增大","text":"滑片 $P$ 向右滑（如从 $4\\Omega$ 滑到 $16\\Omega$），接入电阻 $R_2 \\uparrow$，导致串联总电阻 $R_{\\text{总}} = R_1 + R_2 \\uparrow$。","narration":"第一步，看滑片向右滑，紫色阴影变长，R 2 阻值从 4 欧涨到 16 欧，总电阻变大。","canvasCaption":"滑片 P 自动右移 → 高亮 R₂ 阻值增大","simState":{"sliderRatio":0.8,"highlightComponent":"R2"}},{"title":"电流表 A 示数变小","text":"电源电压 $U=6\\text{V}$ 不变，由 $I = \\frac{U}{R_{\\text{总}}}$ 得电路电流 $I \\downarrow$（注意观察电流点明显变慢）。","narration":"第二步，电源电压 6 伏不变，总电阻变大，所以电流表 A 的示数变小，电荷点流动变慢。","canvasCaption":"高亮电流表 A：电流从 0.43A 下降至 0.23A","simState":{"sliderRatio":0.8,"highlightComponent":"A"}},{"title":"先算定值电阻：V₁ 示数变小","text":"对定值电阻 $R_1 = 10\\Omega$，因为 $U_1 = I R_1$ 且 $R_1$ 不变、$I \\downarrow$，所以 $V_1$ 示数必定变小。","narration":"第三步，先看定值电阻 R 1，因为 R 1 不变、电流变小，所以 V 1 示数一定跟着变小。","canvasCaption":"高亮定值电阻电压表 V₁：U₁ = I·R₁ 同步变小","simState":{"sliderRatio":0.8,"highlightComponent":"V1"}},{"title":"总压减法锁定：V₂ 示数变大","text":"串联总电压 $U_1 + U_2 = 6\\text{V}$ 不变，故 $U_2 = U - U_1 \\uparrow$，电压表 $V_2$ 示数变大！","narration":"第四步，总电压 6 伏不变，R 1 分得少了，剩下的 V 2 就一定变大！","canvasCaption":"高亮电压表 V₂：由 U₂ = U - U₁ 稳稳变大！","simState":{"sliderRatio":0.8,"highlightComponent":"V2"}}],"narration":"最稳妥最易理解的是五步链式推导：先看滑片阻值变大，推出总电阻变大，再由欧姆定律推出电流变小；接着先算定值电阻电压变小，最后用总电压减去定值电压，稳稳得出滑动变阻器电压变大！"},{"id":"optimal","tag":"考场最优解","badgeColor":"indigo","title":"串联正比分压秒判法（选填 5 秒出答案）","summary":"串联电路中各电阻分压与电阻成正比 $\\frac{U_1}{U_2} = \\frac{R_1}{R_2}$——电阻谁变大，谁抢走的电压就变大！","pros":"一眼看穿：总电压 6V 是固定蛋糕，谁的电阻份额涨了，谁分的电压就涨，另一个自然降","caution":"仅适用于**纯串联**电路！遇到并联支路或混联电路必须回到链式推导确认","bestFor":"中考选择题、填空题快速秒判及验证答案","steps":[{"title":"盯住纯串联总电阻看电流 A","text":"串联总阻 $R_1+R_2$ 随着 $R_2$ 变大而变大，电源电压 $U$ 不变 $\\Rightarrow$ 电流表 $A \\downarrow$。","narration":"第一步，R 2 变大让总电阻变大，一眼判定电流表 A 示数变小。","canvasCaption":"滑片右移 → 串联总阻变大 → 电流表 A 示数变小","simState":{"sliderRatio":0.85,"highlightComponent":"A"}},{"title":"按电阻比例“抢蛋糕”秒定 V₂ 与 V₁","text":"串联电路按电阻正比分压：$R_2$ 变大抢走了更多电压（$V_2 \\uparrow$），$R_1$ 分到的自然变少（$V_1 \\downarrow$）！","narration":"第二步，记住串联谁电阻大谁多抢电压！R 2 变大，所以 V 2 变大，剩下的 V 1 自然变小，5 秒出答案！","canvasCaption":"高亮 V₂：R₂ 占比变大抢走更多电压（V₂↑, V₁↓）","simState":{"sliderRatio":0.85,"highlightComponent":"V2"}}],"narration":"考场选填题想 5 秒秒杀，记住串联分压法：把电源电压想象成一块大蛋糕，串联电路里电阻越大，抢到的电压越多！滑片右移让 R 2 变大，所以 R 2 抢到的 V 2 变大，R 1 剩下的 V 1 变小，总阻变大让电流 A 变小，一秒全出！"}],"takeaway":{"mantra":"串联动态电路五字诀：先总后分流，先定后变阻；串联正比分压，谁大谁多拿！","pitfalls":["踩坑第一名：直接用 $U_2 = I R_2$ 判断滑动变阻器电压（$I$ 降 $R_2$ 升，无法直接比大小），必须绕道 $U_2 = U - U_1$！","审题漏看电压表接在谁两端：动手前先用笔圈出电压表两个接线柱夹着哪个用电器。"],"variantQuiz":{"question":"【举一反三】保持电路不变，若把滑片 P 往左端滑到最左边（$R_2 = 0\\Omega$），此时电流表 A 和电压表 V₁ 的示数分别是多少？","options":[{"label":"A 为 0.6A，V₁ 为 6V","correct":true,"feedback":"完全正确！R₂=0 时电路里只剩 R₁=10Ω，I = 6V / 10Ω = 0.6A，全部电源电压 6V 都加在 R₁ 两端！"},{"label":"A 为 0.2A，V₁ 为 2V","correct":false,"feedback":"0.2A 是滑片滑到最右边（R₂=20Ω，总阻 30Ω）时的电流哦，滑到最左边时 R₂ 接入阻值是 0！"},{"label":"A 为 0A，V₁ 为 0V","correct":false,"feedback":"R₂=0 只是滑动变阻器相当于一根导线，电路依然是通路，由定值电阻 R₁ 保护电路哦！"}]}}}</script>
 <script>
 (function () {
   "use strict";
@@ -381,28 +454,23 @@
 
   function formatLatexChunk(tex) {
     let out = escapeHtml(tex);
-    // Fractions \frac{a}{b} (non-nested)
     for (let i = 0; i < 3; i++) {
       out = out.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="math-frac"><span>$1</span><span>$2</span></span>');
     }
-    // Sqrt \sqrt{a}
     out = out.replace(/\\sqrt\{([^{}]+)\}/g, '<span class="math-sqrt">&radic;<span>$1</span></span>');
-    // Text \text{...}
     out = out.replace(/\\text\{([^{}]+)\}/g, '<span>$1</span>');
-    // Common symbols
     const map = [
       [/\\triangle/g, "△"], [/\\angle/g, "∠"], [/\\perp/g, "⊥"], [/\\parallel/g, "∥"],
       [/\\Rightarrow/g, "⇒"], [/\\rightarrow/g, "→"], [/\\to/g, "→"], [/\\rightleftharpoons/g, "⇌"],
       [/\\cdot/g, "·"], [/\\times/g, "×"], [/\\div/g, "÷"], [/\\pm/g, "±"],
       [/\\le/g, "≤"], [/\\ge/g, "≥"], [/\\ne/g, "≠"], [/\\approx/g, "≈"],
-      [/\\infty/g, "∞"], [/\\pi/g, "π"], [/\\theta/g, "θ"], [/\\alpha/g, "α"],
+      [/\\infty/g, "∞"], [/\\pi/g, "π"], [/\\theta/g, "θ"], [/\\varphi/g, "φ"], [/\\alpha/g, "α"],
       [/\\beta/g, "β"], [/\\gamma/g, "γ"], [/\\Delta/g, "Δ"], [/\\Omega/g, "Ω"],
       [/\\rho/g, "ρ"], [/\\mu/g, "μ"], [/\\degree|\\circ/g, "°"],
       [/\\sin/g, "sin"], [/\\cos/g, "cos"], [/\\tan/g, "tan"], [/\\max/g, "max"], [/\\min/g, "min"],
       [/\\quad/g, "&nbsp;&nbsp;"], [/\\,/g, "&nbsp;"]
     ];
     for (const [re, rep] of map) out = out.replace(re, rep);
-    // Braced sup/sub then single char sup/sub
     out = out.replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
     out = out.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>");
     out = out.replace(/\^([0-9a-zA-Z+\-])/g, "<sup>$1</sup>");
@@ -437,19 +505,77 @@
   document.getElementById("btnTheme").addEventListener("click", () => applyTheme(!isDark));
   window.addEventListener("themechange", () => applyTheme(detectInitialDark()));
 
-  /* ===================== 3. Global Pedagogical State ===================== */
+  /* ===================== 3. Pedagogical & Free-Pace State ===================== */
   const state = {
     unlockedStep: 0,
     activeStep: 0,
     activeTab: "steps",
     activeMethodId: (LESSON.methods && LESSON.methods[0]) ? LESSON.methods[0].id : null,
+    activeMethodStep: 0, // 0..N-1 for step demo, N for full overview
+    showCompareTable: false,
     solvedCheckpoints: {},
     hintsShown: {},
     methodsUnlocked: false,
+    hasInteracted: false,
     speechRate: 1.0
   };
-
   const totalSteps = (LESSON.steps || []).length;
+  const speedCycle = [1.0, 1.25, 0.85];
+  let speedIdx = 0;
+
+  function normalizeMethodSteps(method) {
+    if (!method || !Array.isArray(method.steps)) return [];
+    return method.steps.map((item, idx) => {
+      if (typeof item === "string") {
+        return {
+          title: `第 ${idx + 1} 步`,
+          text: item,
+          narration: item,
+          canvasCaption: item,
+          showElements: [],
+          highlightElements: [],
+          focusPoint: null,
+          simState: null,
+          audioDataUri: null
+        };
+      }
+      return {
+        title: item.title || `第 ${idx + 1} 步`,
+        text: item.text || "",
+        narration: item.narration || item.text || "",
+        canvasCaption: item.canvasCaption || item.title || item.text || "",
+        showElements: item.showElements || [],
+        highlightElements: item.highlightElements || [],
+        focusPoint: item.focusPoint || null,
+        simState: item.simState || null,
+        audioDataUri: item.audioDataUri || null
+      };
+    });
+  }
+
+  function getActiveMethod() {
+    const methods = LESSON.methods || [];
+    return methods.find(m => m.id === state.activeMethodId) || methods[0] || null;
+  }
+
+  function markInteracted() {
+    if (!state.hasInteracted) {
+      state.hasInteracted = true;
+      const hintEl = document.getElementById("stageDragHint");
+      if (hintEl) hintEl.classList.add("subtle");
+      updateQuickstartHighlight();
+    }
+  }
+
+  function updateQuickstartHighlight() {
+    const qs1 = document.getElementById("qs1");
+    const qs2 = document.getElementById("qs2");
+    const qs3 = document.getElementById("qs3");
+    if (!qs1) return;
+    qs1.classList.toggle("active", !state.hasInteracted && !state.methodsUnlocked && state.activeTab === "steps");
+    qs2.classList.toggle("active", (state.hasInteracted || state.activeStep > 0) && !state.methodsUnlocked && state.activeTab === "steps");
+    qs3.classList.toggle("active", state.methodsUnlocked || state.activeTab === "methods" || state.activeTab === "takeaway");
+  }
 
   /* ===================== 4. Hybrid Dual-Engine Voice Manager ===================== */
   const voiceEngine = (() => {
@@ -457,7 +583,9 @@
     let subtitleTimer = null;
     let queue = [];
     let isPlaying = false;
-    const hasEmbeddedAudio = (LESSON.steps || []).some(s => !!s.audioDataUri) || (LESSON.methods || []).some(m => !!m.audioDataUri);
+    const hasEmbeddedAudio =
+      (LESSON.steps || []).some(s => !!s.audioDataUri) ||
+      (LESSON.methods || []).some(m => !!m.audioDataUri || (m.steps || []).some(st => typeof st === "object" && !!st.audioDataUri));
     const hasWebSpeech = typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
     const engineMode = hasEmbeddedAudio ? "embedded" : (hasWebSpeech ? "webspeech" : "subtitle");
 
@@ -468,7 +596,7 @@
     function setPlayingUI(playing) {
       isPlaying = playing;
       waveDots.classList.toggle("playing", playing);
-      btnSpeakCurrent.textContent = playing ? "⏸ 暂停讲解" : "🔊 听老师讲这一步";
+      btnSpeakCurrent.textContent = playing ? "⏸ 暂停讲解" : "🔊 听本步讲解";
     }
 
     function stop() {
@@ -492,15 +620,13 @@
     function pickChineseVoice() {
       if (!hasWebSpeech) return null;
       const voices = window.speechSynthesis.getVoices() || [];
-      return voices.find(v => /zh-CN|cmn-Hans/i.test(v.lang) && /Xiaoxiao|Yunxi|Natural|Microsoft|Google/i.test(v.name))
+      return voices.find(v => /zh-CN|cmn-Hans/i.test(v.lang) && /Xiaoxiao|Xiaoyi|Yunxi|Natural|Microsoft|Google/i.test(v.name))
         || voices.find(v => /zh/i.test(v.lang)) || null;
     }
 
     function playItem(item, onDone) {
       const clauses = splitClauses(item.text);
       if (!clauses.length) { onDone(); return; }
-
-      // Engine 1: Embedded neural audio (edge-tts MP3 data URI)
       if (item.audioDataUri) {
         audioEl = new Audio(item.audioDataUri);
         audioEl.playbackRate = state.speechRate;
@@ -508,20 +634,14 @@
         audioEl.addEventListener("timeupdate", () => {
           if (!audioEl || !audioEl.duration) return;
           const ratio = Math.min(0.999, audioEl.currentTime / audioEl.duration);
-          const idx = Math.floor(ratio * clauses.length);
-          renderSubtitleClauses(clauses, idx);
+          renderSubtitleClauses(clauses, Math.floor(ratio * clauses.length));
         });
         audioEl.addEventListener("ended", () => { audioEl = null; onDone(); });
-        audioEl.addEventListener("error", () => {
-          audioEl = null;
-          playWebSpeechOrSubtitle(clauses, onDone);
-        });
+        audioEl.addEventListener("error", () => { audioEl = null; playWebSpeechOrSubtitle(clauses, onDone); });
         const p = audioEl.play();
-        if (p && p.catch) { p.catch(() => { audioEl = null; playWebSpeechOrSubtitle(clauses, onDone); }); }
+        if (p && p.catch) p.catch(() => { audioEl = null; playWebSpeechOrSubtitle(clauses, onDone); });
         return;
       }
-
-      // Engine 2 & 3: Web Speech API with clause-by-clause progression (prevents Chrome 15s cutoff) or Subtitle fallback
       playWebSpeechOrSubtitle(clauses, onDone);
     }
 
@@ -544,10 +664,7 @@
             speakNext();
           };
           u.onend = finishClause;
-          u.onerror = () => {
-            // Fallback to timed subtitle mode if sandbox blocks Web Speech
-            runSubtitleTicker(clauses, idx, onDone);
-          };
+          u.onerror = () => runSubtitleTicker(clauses, idx, onDone);
           try { window.speechSynthesis.speak(u); } catch (e) { runSubtitleTicker(clauses, idx, onDone); }
         }
         speakNext();
@@ -567,17 +684,20 @@
         } else {
           renderSubtitleClauses(clauses, idx);
         }
-      }, Math.max(1500, Math.round(2400 / state.speechRate)));
+      }, Math.max(1400, Math.round(2300 / state.speechRate)));
     }
 
-    function speakList(items) {
+    function speakList(items, onItemStart) {
       stop();
       if (!items.length) return;
       queue = items.slice();
+      let stepIndex = 0;
       setPlayingUI(true);
       function next() {
         if (!queue.length) { setPlayingUI(false); return; }
         const item = queue.shift();
+        if (onItemStart) onItemStart(stepIndex, item);
+        stepIndex++;
         playItem(item, next);
       }
       next();
@@ -612,8 +732,6 @@
         return Math.acos(cosv) * 180 / Math.PI;
       }
     };
-
-    // Tokenize expression cleanly
     const tokens = [];
     const re = /\s*(?:(\d+(?:\.\d+)?|\.\d+)|([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)|([+\-*/^(),]))/g;
     let m;
@@ -699,12 +817,7 @@
       }
       return NaN;
     }
-
-    try {
-      return parseAdd();
-    } catch (e) {
-      return NaN;
-    }
+    try { return parseAdd(); } catch (e) { return NaN; }
   }
 
   function resolveNum(val, scope) {
@@ -734,16 +847,49 @@
     return { w, h };
   }
 
+  function getMethodDemoContext() {
+    if (!state.methodsUnlocked || state.activeTab !== "methods") return null;
+    const activeM = getActiveMethod();
+    if (!activeM) return null;
+    const steps = normalizeMethodSteps(activeM);
+    const isOverview = state.activeMethodStep >= steps.length;
+    const curStep = isOverview ? null : steps[state.activeMethodStep];
+    const shownSet = new Set();
+    const maxIdx = isOverview ? steps.length - 1 : state.activeMethodStep;
+    for (let i = 0; i <= maxIdx; i++) {
+      (steps[i].showElements || []).forEach(id => shownSet.add(id));
+    }
+    const highlightSet = new Set(curStep ? (curStep.highlightElements || []) : []);
+    return { methodId: activeM.id, isOverview, stepIdx: state.activeMethodStep, curStep, shownSet, highlightSet };
+  }
+
   function isVisibleForCurrentState(obj) {
     const reqStep = obj.visibleFromStep == null ? 0 : obj.visibleFromStep;
+    const mCtx = getMethodDemoContext();
+    if (mCtx) {
+      // Method demonstration mode: progressive step reveal per method, or full overview
+      if (obj.methodIds && obj.methodIds.length > 0 && !obj.methodIds.includes(mCtx.methodId)) {
+        return false;
+      }
+      if (obj.id && mCtx.shownSet.has(obj.id)) return true;
+      if (mCtx.isOverview) return true;
+      if (obj.methodStepFrom != null) return mCtx.stepIdx >= obj.methodStepFrom;
+      if (obj.methodIds && obj.methodIds.includes(mCtx.methodId)) {
+        // Only show method-specific auxiliary elements when explicitly listed or in overview
+        return !obj.id;
+      }
+      return reqStep === 0;
+    }
+
     if (state.unlockedStep < reqStep) return false;
-    if (obj.methodIds && obj.methodIds.length > 0 && state.methodsUnlocked && state.activeTab === "methods") {
-      return obj.methodIds.includes(state.activeMethodId);
-    }
-    if (obj.onlyInMethods && (!state.methodsUnlocked || state.activeTab !== "methods")) {
-      return false;
-    }
+    if (obj.onlyInMethods) return false;
     return true;
+  }
+
+  function isHighlightedForCurrentState(obj) {
+    const mCtx = getMethodDemoContext();
+    if (!mCtx || !obj.id) return false;
+    return mCtx.highlightSet.has(obj.id);
   }
 
   function getPalette() {
@@ -763,10 +909,10 @@
     const sliderVals = {};
     (cfg.sliders || []).forEach(s => { sliderVals[s.id] = s.value; });
 
-    // Maintain mutable interactive point state
     const pointStates = {};
     const traces = {};
     let traceEnabled = true;
+    let tweenRaf = null;
     (cfg.points || []).forEach(p => {
       pointStates[p.id] = {
         x: p.x != null ? p.x : 0,
@@ -778,33 +924,33 @@
       if (p.trace) traces[p.id] = [];
     });
 
-    const hasDraggable = (cfg.points || []).some(p => p.draggable);
-    if (hasDraggable) {
-      document.getElementById("stageDragHint").style.display = "block";
+    if ((cfg.points || []).some(p => p.draggable)) {
+      const hintEl = document.getElementById("stageDragHint");
+      hintEl.style.display = "block";
+      hintEl.textContent = "👆 按住橙色动点拖动，实时观察数字变化";
     }
 
-    // Toolbar
+    // Floating compact toolbar
     const tb = document.getElementById("stageToolbar");
     tb.innerHTML = "";
-    const addTbBtn = (txt, fn) => {
+    const addTbBtn = (txt, title, fn) => {
       const b = document.createElement("button");
-      b.className = "btn btn-sm";
-      b.textContent = txt;
+      b.className = "float-btn"; b.textContent = txt; b.title = title;
       b.addEventListener("click", fn);
       tb.appendChild(b);
       return b;
     };
-    addTbBtn("＋ 放大", () => zoom(0.82));
-    addTbBtn("－ 缩小", () => zoom(1.22));
-    addTbBtn("↺ 重置", () => {
+    addTbBtn("＋", "放大画板", () => zoom(0.82));
+    addTbBtn("－", "缩小画板", () => zoom(1.22));
+    addTbBtn("↺", "重置视角", () => {
       view = Object.assign({}, initialView);
       Object.keys(traces).forEach(k => { traces[k] = []; });
       render();
     });
     if (Object.keys(traces).length > 0) {
-      const btnTr = addTbBtn("✨ 轨迹: 开", () => {
+      const btnTr = addTbBtn("✨轨迹", "开关中点轨迹", () => {
         traceEnabled = !traceEnabled;
-        btnTr.textContent = traceEnabled ? "✨ 轨迹: 开" : "✨ 轨迹: 关";
+        btnTr.style.opacity = traceEnabled ? "1" : "0.45";
         if (!traceEnabled) Object.keys(traces).forEach(k => { traces[k] = []; });
         render();
       });
@@ -820,6 +966,7 @@
         <input type="range" min="${s.min}" max="${s.max}" step="${s.step || 0.1}" value="${s.value}" />`;
       const inp = wrap.querySelector("input");
       inp.addEventListener("input", () => {
+        markInteracted();
         sliderVals[s.id] = parseFloat(inp.value);
         wrap.querySelector(`#sval_${s.id}`).textContent = sliderVals[s.id].toFixed((String(s.step || 0.1).split(".")[1] || "").length);
         Object.keys(traces).forEach(k => { traces[k] = []; });
@@ -829,21 +976,15 @@
     });
 
     function zoom(factor) {
-      const cx = (view.xMin + view.xMax) / 2;
-      const cy = (view.yMin + view.yMax) / 2;
-      const hw = ((view.xMax - view.xMin) / 2) * factor;
-      const hh = ((view.yMax - view.yMin) / 2) * factor;
+      const cx = (view.xMin + view.xMax) / 2, cy = (view.yMin + view.yMax) / 2;
+      const hw = ((view.xMax - view.xMin) / 2) * factor, hh = ((view.yMax - view.yMin) / 2) * factor;
       view = { xMin: cx - hw, xMax: cx + hw, yMin: cy - hh, yMax: cy + hh };
       render();
     }
 
     function makeTransforms(w, h) {
-      // Keep aspect ratio 1:1 so circles & conics are never distorted!
-      const xSpan = view.xMax - view.xMin;
-      const ySpan = view.yMax - view.yMin;
-      const scale = Math.min(w / xSpan, h / ySpan);
-      const cx = (view.xMin + view.xMax) / 2;
-      const cy = (view.yMin + view.yMax) / 2;
+      const scale = Math.min(w / (view.xMax - view.xMin), h / (view.yMax - view.yMin));
+      const cx = (view.xMin + view.xMax) / 2, cy = (view.yMin + view.yMax) / 2;
       return {
         scale,
         toPx: (x, y) => ({ px: w / 2 + (x - cx) * scale, py: h / 2 - (y - cy) * scale }),
@@ -860,37 +1001,30 @@
         if (p.type === "on_ellipse") {
           const cx = resolveNum(p.cx || 0, scope), cy = resolveNum(p.cy || 0, scope);
           const a = resolveNum(p.a, scope), b = resolveNum(p.b, scope);
-          x = cx + a * Math.cos(st.theta);
-          y = cy + b * Math.sin(st.theta);
+          x = cx + a * Math.cos(st.theta); y = cy + b * Math.sin(st.theta);
         } else if (p.type === "on_circle") {
           const cx = resolveNum(p.cx || 0, scope), cy = resolveNum(p.cy || 0, scope);
           const r = resolveNum(p.r, scope);
-          x = cx + r * Math.cos(st.theta);
-          y = cy + r * Math.sin(st.theta);
+          x = cx + r * Math.cos(st.theta); y = cy + r * Math.sin(st.theta);
         } else if (p.type === "on_parabola") {
           const pv = resolveNum(p.p || 2, scope);
           if ((p.axis || "x") === "x") { y = st.t; x = (y * y) / (2 * pv); }
           else { x = st.t; y = (x * x) / (2 * pv); }
         } else if (p.type === "on_hyperbola") {
           const a = resolveNum(p.a, scope), b = resolveNum(p.b, scope);
-          x = st.branch * a * Math.cosh(st.t);
-          y = b * Math.sinh(st.t);
+          x = st.branch * a * Math.cosh(st.t); y = b * Math.sinh(st.t);
         } else if (p.type === "on_function") {
-          x = st.x;
-          y = evalExpr(p.expr, Object.assign({}, scope, { x }));
+          x = st.x; y = evalExpr(p.expr, Object.assign({}, scope, { x }));
         } else if (p.type === "computed") {
           x = evalExpr(p.xExpr, Object.assign({}, scope, pts));
           y = evalExpr(p.yExpr, Object.assign({}, scope, pts));
         } else if (p.type === "foot_x") {
-          const src = pts[p.from];
-          x = src ? src.x : 0; y = 0;
+          const src = pts[p.from]; x = src ? src.x : 0; y = 0;
         } else if (p.type === "foot_y") {
-          const src = pts[p.from];
-          x = 0; y = src ? src.y : 0;
+          const src = pts[p.from]; x = 0; y = src ? src.y : 0;
         } else if (p.type === "midpoint") {
           const A = pts[p.a], B = pts[p.b];
-          x = (A && B) ? (A.x + B.x) / 2 : 0;
-          y = (A && B) ? (A.y + B.y) / 2 : 0;
+          x = (A && B) ? (A.x + B.x) / 2 : 0; y = (A && B) ? (A.y + B.y) / 2 : 0;
         }
         pts[p.id] = { x, y, def: p };
         scope[p.id] = { x, y };
@@ -906,6 +1040,34 @@
       return { pts, scope };
     }
 
+    function applyMethodStep(stepObj) {
+      if (!stepObj || !stepObj.focusPoint) { render(); return; }
+      const fp = stepObj.focusPoint;
+      const st = pointStates[fp.id];
+      if (!st) { render(); return; }
+      if (tweenRaf) cancelAnimationFrame(tweenRaf);
+      const startTheta = st.theta, startX = st.x, startY = st.y, startT = st.t;
+      const t0 = performance.now();
+      const dur = 350;
+      function animate(now) {
+        const raw = Math.min(1, (now - t0) / dur);
+        const ease = 1 - Math.pow(1 - raw, 3);
+        if (fp.theta != null) {
+          let diff = fp.theta - startTheta;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          st.theta = startTheta + diff * ease;
+        }
+        if (fp.x != null) st.x = startX + (fp.x - startX) * ease;
+        if (fp.y != null) st.y = startY + (fp.y - startY) * ease;
+        if (fp.t != null) st.t = startT + (fp.t - startT) * ease;
+        render();
+        if (raw < 1) tweenRaf = requestAnimationFrame(animate);
+        else tweenRaf = null;
+      }
+      tweenRaf = requestAnimationFrame(animate);
+    }
+
     function render() {
       const { w, h } = resizeCanvas();
       const pal = getPalette();
@@ -913,42 +1075,26 @@
       const { pts, scope } = computePoints();
 
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = pal.bg;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
 
-      // Grid & Axes
       const xStart = Math.floor(view.xMin - 4), xEnd = Math.ceil(view.xMax + 4);
       const yStart = Math.floor(view.yMin - 4), yEnd = Math.ceil(view.yMax + 4);
       const step = scale < 28 ? 2 : 1;
 
       if (cfg.showGrid !== false) {
-        ctx.strokeStyle = pal.grid;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        for (let gx = xStart; gx <= xEnd; gx += step) {
-          const p = toPx(gx, 0).px;
-          ctx.moveTo(p, 0); ctx.lineTo(p, h);
-        }
-        for (let gy = yStart; gy <= yEnd; gy += step) {
-          const p = toPx(0, gy).py;
-          ctx.moveTo(0, p); ctx.lineTo(w, p);
-        }
+        ctx.strokeStyle = pal.grid; ctx.lineWidth = 1; ctx.beginPath();
+        for (let gx = xStart; gx <= xEnd; gx += step) { const p = toPx(gx, 0).px; ctx.moveTo(p, 0); ctx.lineTo(p, h); }
+        for (let gy = yStart; gy <= yEnd; gy += step) { const p = toPx(0, gy).py; ctx.moveTo(0, p); ctx.lineTo(w, p); }
         ctx.stroke();
       }
 
       if (cfg.showAxes !== false) {
         const origin = toPx(0, 0);
-        ctx.strokeStyle = pal.axis;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.4; ctx.beginPath();
         ctx.moveTo(0, origin.py); ctx.lineTo(w, origin.py);
         ctx.moveTo(origin.px, 0); ctx.lineTo(origin.px, h);
         ctx.stroke();
-
-        // Ticks & axis labels
-        ctx.fillStyle = pal.muted;
-        ctx.font = "11px sans-serif";
-        ctx.textAlign = "center";
+        ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
         for (let gx = xStart; gx <= xEnd; gx += step) {
           if (gx === 0) continue;
           const p = toPx(gx, 0);
@@ -960,8 +1106,7 @@
           const p = toPx(0, gy);
           if (p.py > 14 && p.py < h - 14) ctx.fillText(String(gy), origin.px - 6, p.py + 4);
         }
-        ctx.textAlign = "left";
-        ctx.font = "bold 12px sans-serif";
+        ctx.textAlign = "left"; ctx.font = "bold 12px sans-serif";
         ctx.fillText("x", w - 16, origin.py - 6);
         ctx.fillText("y", origin.px + 8, 16);
         ctx.fillText("O", origin.px + 5, origin.py + 14);
@@ -974,25 +1119,17 @@
         ctx.strokeStyle = c.color || pal.primary;
         ctx.lineWidth = c.width || 2.4;
         if (c.dashed) ctx.setLineDash([6, 5]);
-
         if (c.type === "ellipse") {
-          const cx = resolveNum(c.cx || 0, scope), cy = resolveNum(c.cy || 0, scope);
-          const a = resolveNum(c.a, scope), b = resolveNum(c.b, scope);
-          const ctr = toPx(cx, cy);
+          const ctr = toPx(resolveNum(c.cx || 0, scope), resolveNum(c.cy || 0, scope));
           ctx.beginPath();
-          ctx.ellipse(ctr.px, ctr.py, Math.abs(a * scale), Math.abs(b * scale), 0, 0, Math.PI * 2);
+          ctx.ellipse(ctr.px, ctr.py, Math.abs(resolveNum(c.a, scope) * scale), Math.abs(resolveNum(c.b, scope) * scale), 0, 0, Math.PI * 2);
           ctx.stroke();
         } else if (c.type === "circle") {
-          const cx = resolveNum(c.cx || 0, scope), cy = resolveNum(c.cy || 0, scope);
-          const r = resolveNum(c.r, scope);
-          const ctr = toPx(cx, cy);
-          ctx.beginPath();
-          ctx.arc(ctr.px, ctr.py, Math.abs(r * scale), 0, Math.PI * 2);
-          ctx.stroke();
+          const ctr = toPx(resolveNum(c.cx || 0, scope), resolveNum(c.cy || 0, scope));
+          ctx.beginPath(); ctx.arc(ctr.px, ctr.py, Math.abs(resolveNum(c.r, scope) * scale), 0, Math.PI * 2); ctx.stroke();
         } else if (c.type === "parabola") {
           const pv = resolveNum(c.p || 2, scope);
-          ctx.beginPath();
-          let started = false;
+          ctx.beginPath(); let started = false;
           for (let t = -12; t <= 12; t += 0.08) {
             const mx = (c.axis || "x") === "x" ? (t * t) / (2 * pv) : t;
             const my = (c.axis || "x") === "x" ? t : (t * t) / (2 * pv);
@@ -1011,8 +1148,7 @@
             ctx.stroke();
           });
         } else if (c.type === "function") {
-          ctx.beginPath();
-          let started = false;
+          ctx.beginPath(); let started = false;
           for (let px = 0; px <= w; px += 2) {
             const mx = view.xMin + (px / w) * (view.xMax - view.xMin);
             const my = evalExpr(c.expr, Object.assign({}, scope, { x: mx }));
@@ -1029,109 +1165,80 @@
       Object.keys(traces).forEach(pid => {
         const arr = traces[pid];
         if (!arr || arr.length < 2) return;
-        ctx.save();
-        ctx.strokeStyle = "rgba(168, 85, 247, 0.7)";
-        ctx.lineWidth = 2;
-        ctx.setLineDash([4, 3]);
+        ctx.save(); ctx.strokeStyle = "rgba(168, 85, 247, 0.72)"; ctx.lineWidth = 2; ctx.setLineDash([4, 3]);
         ctx.beginPath();
-        arr.forEach((pt, idx) => {
-          const px = toPx(pt.x, pt.y);
-          if (idx === 0) ctx.moveTo(px.px, px.py); else ctx.lineTo(px.px, px.py);
-        });
-        ctx.stroke();
-        ctx.restore();
+        arr.forEach((pt, idx) => { const px = toPx(pt.x, pt.y); if (idx === 0) ctx.moveTo(px.px, px.py); else ctx.lineTo(px.px, px.py); });
+        ctx.stroke(); ctx.restore();
       });
 
-      // Draw Geometric Elements (polygons, segments, tangents, angle arcs, labels)
+      // Draw Geometric Elements
       (cfg.elements || []).forEach(el => {
         if (!isVisibleForCurrentState(el)) return;
+        const hi = isHighlightedForCurrentState(el);
         ctx.save();
+        if (hi) { ctx.shadowColor = el.color || pal.accent; ctx.shadowBlur = 10; }
         if (el.type === "polygon") {
           const verts = (el.points || []).map(id => pts[id]).filter(Boolean);
           if (verts.length >= 3) {
-            ctx.fillStyle = el.fill || "rgba(37, 99, 235, 0.14)";
-            ctx.strokeStyle = el.stroke || "rgba(37, 99, 235, 0.5)";
-            ctx.lineWidth = 1.5;
+            ctx.fillStyle = hi ? "rgba(249, 115, 22, 0.22)" : (el.fill || "rgba(37, 99, 235, 0.13)");
+            ctx.strokeStyle = hi ? pal.accent : (el.stroke || "rgba(37, 99, 235, 0.5)");
+            ctx.lineWidth = hi ? 2.8 : 1.5;
             ctx.beginPath();
-            verts.forEach((v, idx) => {
-              const p = toPx(v.x, v.y);
-              if (idx === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
-            });
-            ctx.closePath();
-            ctx.fill();
-            if (el.stroke) ctx.stroke();
+            verts.forEach((v, idx) => { const p = toPx(v.x, v.y); if (idx === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py); });
+            ctx.closePath(); ctx.fill(); if (el.stroke || hi) ctx.stroke();
           }
         } else if (el.type === "segment" || el.type === "dashed_segment") {
           const A = pts[el.from], B = pts[el.to];
           if (A && B) {
             const pA = toPx(A.x, A.y), pB = toPx(B.x, B.y);
             ctx.strokeStyle = el.color || pal.primary;
-            ctx.lineWidth = el.width || 2;
+            ctx.lineWidth = (el.width || 2) + (hi ? 2.2 : 0);
             if (el.type === "dashed_segment" || el.dashed) ctx.setLineDash([6, 4]);
-            ctx.beginPath();
-            ctx.moveTo(pA.px, pA.py); ctx.lineTo(pB.px, pB.py);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(pA.px, pA.py); ctx.lineTo(pB.px, pB.py); ctx.stroke();
             if (el.label) {
-              ctx.setLineDash([]);
-              ctx.fillStyle = el.color || pal.text;
-              ctx.font = "bold 12px sans-serif";
+              ctx.setLineDash([]); ctx.shadowBlur = 0;
+              ctx.fillStyle = el.color || pal.text; ctx.font = "bold 12px sans-serif";
               ctx.fillText(el.label, (pA.px + pB.px) / 2 + 6, (pA.py + pB.py) / 2 - 6);
             }
           }
         } else if (el.type === "line") {
           const A = pts[el.from], B = pts[el.to];
           if (A && B) {
-            const dx = B.x - A.x, dy = B.y - A.y;
-            const len = Math.hypot(dx, dy) || 1;
+            const dx = B.x - A.x, dy = B.y - A.y, len = Math.hypot(dx, dy) || 1;
             const p1 = toPx(A.x - (dx / len) * 30, A.y - (dy / len) * 30);
             const p2 = toPx(A.x + (dx / len) * 30, A.y + (dy / len) * 30);
             ctx.strokeStyle = el.color || pal.accent;
-            ctx.lineWidth = el.width || 1.8;
+            ctx.lineWidth = (el.width || 1.8) + (hi ? 1.8 : 0);
             if (el.dashed) ctx.setLineDash([6, 4]);
             ctx.beginPath(); ctx.moveTo(p1.px, p1.py); ctx.lineTo(p2.px, p2.py); ctx.stroke();
           }
         } else if (el.type === "tangent_ellipse") {
-          const P = pts[el.point];
-          const a = resolveNum(el.a, scope), b = resolveNum(el.b, scope);
+          const P = pts[el.point], a = resolveNum(el.a, scope), b = resolveNum(el.b, scope);
           if (P && a && b) {
-            // Tangent: (P.x/a^2)x + (P.y/b^2)y = 1 => dir = (-P.y/b^2, P.x/a^2)
-            const dx = -P.y / (b * b), dy = P.x / (a * a);
-            const len = Math.hypot(dx, dy) || 1;
+            const dx = -P.y / (b * b), dy = P.x / (a * a), len = Math.hypot(dx, dy) || 1;
             const p1 = toPx(P.x - (dx / len) * 18, P.y - (dy / len) * 18);
             const p2 = toPx(P.x + (dx / len) * 18, P.y + (dy / len) * 18);
-            ctx.strokeStyle = el.color || "#9333ea";
-            ctx.lineWidth = 2;
-            ctx.setLineDash([7, 4]);
+            ctx.strokeStyle = el.color || "#9333ea"; ctx.lineWidth = hi ? 3.2 : 2; ctx.setLineDash([7, 4]);
             ctx.beginPath(); ctx.moveTo(p1.px, p1.py); ctx.lineTo(p2.px, p2.py); ctx.stroke();
           }
         } else if (el.type === "right_angle") {
           const P = pts[el.vertex];
           if (P) {
-            const pv = toPx(P.x, P.y);
-            const sz = 10;
-            ctx.strokeStyle = el.color || pal.success;
-            ctx.lineWidth = 1.6;
+            const pv = toPx(P.x, P.y), sz = 10;
+            ctx.strokeStyle = el.color || pal.success; ctx.lineWidth = hi ? 2.6 : 1.6;
             const signY = (pts[el.ref] && pts[el.ref].y < 0) ? 1 : -1;
-            ctx.beginPath();
-            ctx.moveTo(pv.px + sz, pv.py);
-            ctx.lineTo(pv.px + sz, pv.py + signY * sz);
-            ctx.lineTo(pv.px, pv.py + signY * sz);
-            ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(pv.px + sz, pv.py); ctx.lineTo(pv.px + sz, pv.py + signY * sz); ctx.lineTo(pv.px, pv.py + signY * sz); ctx.stroke();
           }
         } else if (el.type === "angle_arc") {
           const A = pts[el.a], B = pts[el.vertex], C = pts[el.c];
           if (A && B && C) {
             const pA = toPx(A.x, A.y), pB = toPx(B.x, B.y), pC = toPx(C.x, C.y);
-            let a1 = Math.atan2(pA.py - pB.py, pA.px - pB.px);
-            let a2 = Math.atan2(pC.py - pB.py, pC.px - pB.px);
+            let a1 = Math.atan2(pA.py - pB.py, pA.px - pB.px), a2 = Math.atan2(pC.py - pB.py, pC.px - pB.px);
             let diff = a2 - a1;
             while (diff > Math.PI) diff -= Math.PI * 2;
             while (diff < -Math.PI) diff += Math.PI * 2;
-            ctx.strokeStyle = el.color || pal.accent;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(pB.px, pB.py, 22, a1, a1 + diff, diff < 0);
-            ctx.stroke();
+            ctx.strokeStyle = el.color || pal.accent; ctx.lineWidth = hi ? 3.5 : 2;
+            ctx.beginPath(); ctx.arc(pB.px, pB.py, 22, a1, a1 + diff, diff < 0); ctx.stroke();
           }
         }
         ctx.restore();
@@ -1142,20 +1249,18 @@
         if (!isVisibleForCurrentState(p)) return;
         const pos = pts[p.id];
         const px = toPx(pos.x, pos.y);
+        const hi = isHighlightedForCurrentState(p);
         ctx.save();
-        if (p.draggable) {
+        if (p.draggable || hi) {
           ctx.beginPath();
-          ctx.arc(px.px, px.py, 13, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(249, 115, 22, 0.22)";
+          ctx.arc(px.px, px.py, hi ? 17 : (state.hasInteracted ? 12 : 16), 0, Math.PI * 2);
+          ctx.fillStyle = hi ? "rgba(37, 99, 235, 0.25)" : "rgba(249, 115, 22, 0.24)";
           ctx.fill();
         }
         ctx.beginPath();
-        ctx.arc(px.px, px.py, p.draggable ? 7 : 5, 0, Math.PI * 2);
+        ctx.arc(px.px, px.py, p.draggable ? 7.5 : 5, 0, Math.PI * 2);
         ctx.fillStyle = p.color || (p.draggable ? pal.accent : pal.primary);
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "#ffffff";
-        ctx.stroke();
+        ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#ffffff"; ctx.stroke();
 
         ctx.fillStyle = pal.text;
         ctx.font = p.draggable ? "bold 13px sans-serif" : "600 12px sans-serif";
@@ -1164,7 +1269,6 @@
         ctx.restore();
       });
 
-      // Update Live Measurements
       updateMeasurements(scope);
     }
 
@@ -1182,17 +1286,13 @@
       });
     }
 
-    // Mouse / Touch Drag Handling
-    let dragTarget = null;
-    let panStart = null;
-
+    let dragTarget = null, panStart = null;
     function getPointerPos(evt) {
       const rect = canvas.getBoundingClientRect();
       const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
       const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
       return { px: clientX - rect.left, py: clientY - rect.top };
     }
-
     function findDraggablePoint(px, py) {
       const rect = canvas.getBoundingClientRect();
       const { toPx } = makeTransforms(rect.width, rect.height);
@@ -1204,67 +1304,46 @@
       }
       return null;
     }
-
     function onDown(evt) {
       const { px, py } = getPointerPos(evt);
       const hit = findDraggablePoint(px, py);
       if (hit) {
-        dragTarget = hit;
-        canvas.classList.add("dragging");
-        evt.preventDefault();
+        dragTarget = hit; canvas.classList.add("dragging"); markInteracted(); evt.preventDefault();
       } else {
-        panStart = { px, py, view: Object.assign({}, view) };
-        canvas.classList.add("dragging");
+        panStart = { px, py, view: Object.assign({}, view) }; canvas.classList.add("dragging");
       }
     }
-
     function onMove(evt) {
       const rect = canvas.getBoundingClientRect();
       const { px, py } = getPointerPos(evt);
       const { toMath, scale } = makeTransforms(rect.width, rect.height);
-
       if (dragTarget) {
         evt.preventDefault();
-        const m = toMath(px, py);
-        const st = pointStates[dragTarget.id];
-        const scope = Object.assign({}, sliderVals);
+        const m = toMath(px, py), st = pointStates[dragTarget.id], scope = Object.assign({}, sliderVals);
         if (dragTarget.type === "on_ellipse") {
           const cx = resolveNum(dragTarget.cx || 0, scope), cy = resolveNum(dragTarget.cy || 0, scope);
           const a = resolveNum(dragTarget.a, scope), b = resolveNum(dragTarget.b, scope);
           st.theta = Math.atan2((m.y - cy) / (b || 1), (m.x - cx) / (a || 1));
         } else if (dragTarget.type === "on_circle") {
-          const cx = resolveNum(dragTarget.cx || 0, scope), cy = resolveNum(dragTarget.cy || 0, scope);
-          st.theta = Math.atan2(m.y - cy, m.x - cx);
+          st.theta = Math.atan2(m.y - resolveNum(dragTarget.cy || 0, scope), m.x - resolveNum(dragTarget.cx || 0, scope));
         } else if (dragTarget.type === "on_parabola") {
           st.t = Math.max(-8, Math.min(8, (dragTarget.axis || "x") === "x" ? m.y : m.x));
         } else if (dragTarget.type === "on_hyperbola") {
           const b = resolveNum(dragTarget.b, scope) || 1;
-          st.branch = m.x >= 0 ? 1 : -1;
-          st.t = Math.asinh(Math.max(-6, Math.min(6, m.y / b)));
+          st.branch = m.x >= 0 ? 1 : -1; st.t = Math.asinh(Math.max(-6, Math.min(6, m.y / b)));
         } else if (dragTarget.type === "on_function") {
           st.x = Math.max(view.xMin + 0.3, Math.min(view.xMax - 0.3, m.x));
-        } else {
-          st.x = m.x; st.y = m.y;
-        }
+        } else { st.x = m.x; st.y = m.y; }
         render();
       } else if (panStart) {
-        const dx = (px - panStart.px) / scale;
-        const dy = -(py - panStart.py) / scale;
-        view = {
-          xMin: panStart.view.xMin - dx, xMax: panStart.view.xMax - dx,
-          yMin: panStart.view.yMin - dy, yMax: panStart.view.yMax - dy
-        };
+        const dx = (px - panStart.px) / scale, dy = -(py - panStart.py) / scale;
+        view = { xMin: panStart.view.xMin - dx, xMax: panStart.view.xMax - dx, yMin: panStart.view.yMin - dy, yMax: panStart.view.yMax - dy };
         render();
       } else {
-        const hit = findDraggablePoint(px, py);
-        canvas.classList.toggle("hover-point", !!hit);
+        canvas.classList.toggle("hover-point", !!findDraggablePoint(px, py));
       }
     }
-
-    function onUp() {
-      dragTarget = null; panStart = null;
-      canvas.classList.remove("dragging");
-    }
+    function onUp() { dragTarget = null; panStart = null; canvas.classList.remove("dragging"); }
 
     canvas.addEventListener("mousedown", onDown);
     window.addEventListener("mousemove", onMove);
@@ -1272,12 +1351,9 @@
     canvas.addEventListener("touchstart", onDown, { passive: false });
     window.addEventListener("touchmove", onMove, { passive: false });
     window.addEventListener("touchend", onUp);
-    canvas.addEventListener("wheel", (e) => {
-      e.preventDefault();
-      zoom(e.deltaY > 0 ? 1.12 : 0.89);
-    }, { passive: false });
+    canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.12 : 0.89); }, { passive: false });
 
-    return { render };
+    return { render, applyMethodStep };
   }
 
   /* ---------- Engine B: Elementary Manipulative (小学数形结合学具) ---------- */
@@ -1286,36 +1362,27 @@
     const totalHeads = cfg.totalHeads || 8;
     const targetLegs = cfg.totalLegs || 26;
     let rabbits = cfg.initialRabbits || 0;
+    let guessUnit = cfg.initialUnitValue || 6;
+    let denom = cfg.denominator || 6;
+    let numer = cfg.numerator || 2;
 
-    document.getElementById("stageDragHint").style.display = "block";
-    document.getElementById("stageDragHint").textContent = "👆 点击下方按钮或拖动滑块，亲自把小鸡换成小兔！";
-
+    const hintEl = document.getElementById("stageDragHint");
+    hintEl.style.display = "block";
     const extra = document.getElementById("extraControls");
     const sliders = document.getElementById("slidersGrid");
-    extra.innerHTML = "";
-    sliders.innerHTML = "";
+    extra.innerHTML = ""; sliders.innerHTML = "";
 
     if (scene === "bar_model") {
-      // Interactive bar model (线段图：和差倍/比例)
-      const unitA = cfg.unitsA || 1;
-      const unitB = cfg.unitsB || 3;
-      const totalVal = cfg.totalValue || 48;
-      let guessUnit = cfg.initialUnitValue || 6;
-      document.getElementById("stageDragHint").textContent = "👆 拖动滑块调整「每 1 份」的大小，看看总和什么时候正好等于目标值！";
-      const sWrap = document.createElement("div");
-      sWrap.className = "slider-item";
-      sWrap.innerHTML = `<div class="slider-top"><span>📏 假设「1 份」的值</span><span id="elBarVal">${guessUnit}</span></div>
-        <input id="elBarSlider" type="range" min="1" max="${Math.max(20, Math.ceil(totalVal / Math.max(1, unitA)))}" step="1" value="${guessUnit}" />`;
-      sWrap.querySelector("input").addEventListener("input", (e) => {
-        guessUnit = parseInt(e.target.value, 10);
-        document.getElementById("elBarVal").textContent = guessUnit;
-        renderBar();
+      const unitA = cfg.unitsA || 1, unitB = cfg.unitsB || 3, totalVal = cfg.totalValue || 48;
+      hintEl.textContent = "👆 拖动滑块调整「每 1 份」的大小，看看总和什么时候等于目标值";
+      sliders.innerHTML = `<div class="slider-item"><div class="slider-top"><span>📏 假设「1 份」的值</span><span id="elBarVal">${guessUnit}</span></div>
+        <input id="elBarSlider" type="range" min="1" max="${Math.max(20, Math.ceil(totalVal / Math.max(1, unitA)))}" step="1" value="${guessUnit}" /></div>`;
+      sliders.querySelector("#elBarSlider").addEventListener("input", (e) => {
+        markInteracted(); guessUnit = parseInt(e.target.value, 10);
+        document.getElementById("elBarVal").textContent = guessUnit; renderBar();
       });
-      sliders.appendChild(sWrap);
-
       function renderBar() {
-        const { w, h } = resizeCanvas();
-        const pal = getPalette();
+        const { w, h } = resizeCanvas(); const pal = getPalette();
         ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
         const unitW = Math.min(90, (w - 130) / Math.max(unitA, unitB, 1));
         const drawRow = (y, label, count, color) => {
@@ -1331,26 +1398,33 @@
           ctx.fillStyle = pal.muted; ctx.textAlign = "left";
           ctx.fillText(`= ${count * guessUnit}`, 96 + count * (unitW + 6), y + 26);
         };
-        drawRow(90, cfg.labelA || "甲 (A)", unitA, "#2563eb");
-        drawRow(165, cfg.labelB || "乙 (B)", unitB, "#f97316");
+        drawRow(95, cfg.labelA || "甲 (A)", unitA, "#2563eb");
+        drawRow(170, cfg.labelB || "乙 (B)", unitB, "#f97316");
         const curSum = (unitA + unitB) * guessUnit;
         ctx.fillStyle = curSum === totalVal ? pal.success : pal.text;
         ctx.font = "bold 15px sans-serif"; ctx.textAlign = "left";
-        ctx.fillText(`一共 ${unitA + unitB} 份，当前总和 = ${curSum}（目标：${totalVal}）`, 24, 255);
+        ctx.fillText(`一共 ${unitA + unitB} 份，当前总和 = ${curSum}（目标：${totalVal}）`, 24, 260);
         document.getElementById("metricsGrid").innerHTML = `
           <div class="metric-card"><span class="metric-label">总份数</span><span class="metric-value">${unitA + unitB} 份</span></div>
           <div class="metric-card highlight"><span class="metric-label">当前总和</span><span class="metric-value">${curSum} / ${totalVal}</span></div>
           <div class="metric-card"><span class="metric-label">${escapeHtml(cfg.labelA || "甲")}</span><span class="metric-value">${unitA * guessUnit}</span></div>
-          <div class="metric-card"><span class="metric-label">${escapeHtml(cfg.labelB || "乙")}</span><span class="metric-value">${unitB * guessUnit}</span></div>
-        `;
+          <div class="metric-card"><span class="metric-label">${escapeHtml(cfg.labelB || "乙")}</span><span class="metric-value">${unitB * guessUnit}</span></div>`;
       }
-      return { render: renderBar };
+      return {
+        render: renderBar,
+        applyMethodStep: (st) => {
+          if (st && st.simState && st.simState.guessUnit != null) {
+            guessUnit = st.simState.guessUnit;
+            const sl = document.getElementById("elBarSlider"), vl = document.getElementById("elBarVal");
+            if (sl) sl.value = guessUnit; if (vl) vl.textContent = guessUnit;
+          }
+          renderBar();
+        }
+      };
     }
 
     if (scene === "fraction_blocks") {
-      let denom = cfg.denominator || 6;
-      let numer = cfg.numerator || 2;
-      document.getElementById("stageDragHint").textContent = "🍕 拖动滑块改变分母和分子，直观感受分数的大小！";
+      hintEl.textContent = "🍕 拖动滑块改变分母和分子，直观感受分数大小";
       sliders.innerHTML = `
         <div class="slider-item"><div class="slider-top"><span>切分总份数（分母）</span><span id="frDen">${denom}</span></div>
           <input id="frDenIn" type="range" min="2" max="12" step="1" value="${denom}" /></div>
@@ -1358,31 +1432,23 @@
           <input id="frNumIn" type="range" min="0" max="${denom}" step="1" value="${numer}" /></div>`;
       const denIn = sliders.querySelector("#frDenIn"), numIn = sliders.querySelector("#frNumIn");
       denIn.addEventListener("input", () => {
-        denom = parseInt(denIn.value, 10);
-        numIn.max = denom;
+        markInteracted(); denom = parseInt(denIn.value, 10); numIn.max = denom;
         if (numer > denom) { numer = denom; numIn.value = numer; }
-        sliders.querySelector("#frDen").textContent = denom;
-        sliders.querySelector("#frNum").textContent = numer;
-        renderFrac();
+        sliders.querySelector("#frDen").textContent = denom; sliders.querySelector("#frNum").textContent = numer; renderFrac();
       });
       numIn.addEventListener("input", () => {
-        numer = parseInt(numIn.value, 10);
-        sliders.querySelector("#frNum").textContent = numer;
-        renderFrac();
+        markInteracted(); numer = parseInt(numIn.value, 10);
+        sliders.querySelector("#frNum").textContent = numer; renderFrac();
       });
       function renderFrac() {
-        const { w, h } = resizeCanvas();
-        const pal = getPalette();
+        const { w, h } = resizeCanvas(); const pal = getPalette();
         ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
         const cx = w * 0.34, cy = h * 0.52, r = Math.min(w * 0.24, h * 0.36);
         for (let i = 0; i < denom; i++) {
-          const a0 = -Math.PI / 2 + (i / denom) * Math.PI * 2;
-          const a1 = -Math.PI / 2 + ((i + 1) / denom) * Math.PI * 2;
+          const a0 = -Math.PI / 2 + (i / denom) * Math.PI * 2, a1 = -Math.PI / 2 + ((i + 1) / denom) * Math.PI * 2;
           ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
-          ctx.fillStyle = i < numer ? "rgba(37,99,235,0.75)" : pal.panel;
-          ctx.fill(); ctx.strokeStyle = pal.axis; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = i < numer ? "rgba(37,99,235,0.75)" : pal.panel; ctx.fill(); ctx.strokeStyle = pal.axis; ctx.lineWidth = 2; ctx.stroke();
         }
-        // Rectangular bar comparison on right
         const bx = w * 0.62, by = h * 0.38, bw = w * 0.32, bh = 54;
         for (let i = 0; i < denom; i++) {
           ctx.fillStyle = i < numer ? "rgba(249,115,22,0.8)" : pal.panel;
@@ -1394,41 +1460,35 @@
         document.getElementById("metricsGrid").innerHTML = `
           <div class="metric-card highlight"><span class="metric-label">分数表示</span><span class="metric-value">${numer} / ${denom}</span></div>
           <div class="metric-card"><span class="metric-label">对应小数</span><span class="metric-value">${(numer / denom).toFixed(3)}</span></div>
-          <div class="metric-card"><span class="metric-label">对应百分比</span><span class="metric-value">${((numer / denom) * 100).toFixed(1)}%</span></div>
-        `;
+          <div class="metric-card"><span class="metric-label">对应百分比</span><span class="metric-value">${((numer / denom) * 100).toFixed(1)}%</span></div>`;
       }
-      return { render: renderFrac };
+      return { render: renderFrac, applyMethodStep: () => renderFrac() };
     }
 
-    if (scene === "chicken_rabbit") {
-      const btnAllC = document.createElement("button");
-      btnAllC.className = "btn btn-sm"; btnAllC.textContent = "🐥 先假设全是鸡";
-      btnAllC.onclick = () => { rabbits = 0; syncUI(); };
+    // Chicken-Rabbit Interactive Scene
+    hintEl.textContent = "👆 点击下方按钮或拖动滑块，亲自把小鸡换成小兔";
+    const btnAllC = document.createElement("button");
+    btnAllC.className = "btn btn-sm"; btnAllC.textContent = "🐥 先假设全是鸡";
+    btnAllC.onclick = () => { markInteracted(); rabbits = 0; syncUI(); };
+    const btnAddR = document.createElement("button");
+    btnAddR.className = "btn btn-sm btn-primary"; btnAddR.textContent = "➕ 把 1 只鸡换成兔子（脚 +2）";
+    btnAddR.onclick = () => { markInteracted(); if (rabbits < totalHeads) { rabbits++; syncUI(); } };
+    const btnSubR = document.createElement("button");
+    btnSubR.className = "btn btn-sm"; btnSubR.textContent = "➖ 换回 1 只鸡（脚 -2）";
+    btnSubR.onclick = () => { markInteracted(); if (rabbits > 0) { rabbits--; syncUI(); } };
+    extra.append(btnAllC, btnAddR, btnSubR);
 
-      const btnAddR = document.createElement("button");
-      btnAddR.className = "btn btn-sm btn-primary"; btnAddR.textContent = "➕ 把 1 只鸡换成兔子（脚 +2）";
-      btnAddR.onclick = () => { if (rabbits < totalHeads) { rabbits++; syncUI(); } };
-
-      const btnSubR = document.createElement("button");
-      btnSubR.className = "btn btn-sm"; btnSubR.textContent = "➖ 换回 1 只鸡（脚 -2）";
-      btnSubR.onclick = () => { if (rabbits > 0) { rabbits--; syncUI(); } };
-
-      extra.append(btnAllC, btnAddR, btnSubR);
-
-      const sWrap = document.createElement("div");
-      sWrap.className = "slider-item";
-      sWrap.innerHTML = `<div class="slider-top"><span>🐇 兔子数量（把鸡一只只换成兔）</span><span id="elRabVal">${rabbits} 只</span></div>
-        <input id="elRabSlider" type="range" min="0" max="${totalHeads}" step="1" value="${rabbits}" />`;
-      sWrap.querySelector("input").addEventListener("input", (e) => {
-        rabbits = parseInt(e.target.value, 10);
-        syncUI();
-      });
-      sliders.appendChild(sWrap);
-    }
+    const sWrap = document.createElement("div");
+    sWrap.className = "slider-item";
+    sWrap.innerHTML = `<div class="slider-top"><span>🐇 兔子数量（把鸡一只只换成兔）</span><span id="elRabVal">${rabbits} 只</span></div>
+      <input id="elRabSlider" type="range" min="0" max="${totalHeads}" step="1" value="${rabbits}" />`;
+    sWrap.querySelector("input").addEventListener("input", (e) => {
+      markInteracted(); rabbits = parseInt(e.target.value, 10); syncUI();
+    });
+    sliders.appendChild(sWrap);
 
     function syncUI() {
-      const sl = document.getElementById("elRabSlider");
-      const vl = document.getElementById("elRabVal");
+      const sl = document.getElementById("elRabSlider"), vl = document.getElementById("elRabVal");
       if (sl) sl.value = rabbits;
       if (vl) vl.textContent = rabbits + " 只";
       render();
@@ -1437,124 +1497,91 @@
     function drawAnimalCard(x, y, cardW, cardH, isRabbit, index, pal) {
       ctx.save();
       ctx.fillStyle = isRabbit ? (isDark ? "#312e81" : "#eef2ff") : (isDark ? "#3b2f13" : "#fefce8");
-      ctx.strokeStyle = isRabbit ? "#6366f1" : "#eab308";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(x, y, cardW, cardH, 12);
-      ctx.fill(); ctx.stroke();
-
-      ctx.font = "28px sans-serif";
-      ctx.textAlign = "center";
+      ctx.strokeStyle = isRabbit ? "#6366f1" : "#eab308"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(x, y, cardW, cardH, 12); ctx.fill(); ctx.stroke();
+      ctx.font = "28px sans-serif"; ctx.textAlign = "center";
       ctx.fillText(isRabbit ? "🐇" : "🐥", x + cardW / 2, y + 38);
-
-      ctx.fillStyle = pal.text;
-      ctx.font = "bold 12px sans-serif";
+      ctx.fillStyle = pal.text; ctx.font = "bold 12px sans-serif";
       ctx.fillText(`第 ${index + 1} 只 · ${isRabbit ? "兔子" : "小鸡"}`, x + cardW / 2, y + 58);
-
-      // Draw visual legs clearly!
-      const legs = isRabbit ? 4 : 2;
-      const gap = cardW / (legs + 1);
-      ctx.strokeStyle = isRabbit ? "#6366f1" : "#d97706";
-      ctx.lineWidth = 3;
-      ctx.lineCap = "round";
-      for (let l = 1; l <= legs; l++) {
-        const lx = x + gap * l;
-        ctx.beginPath(); ctx.moveTo(lx, y + 66); ctx.lineTo(lx, y + 82); ctx.stroke();
-      }
-      ctx.fillStyle = pal.muted;
-      ctx.font = "11px sans-serif";
+      const legs = isRabbit ? 4 : 2, gap = cardW / (legs + 1);
+      ctx.strokeStyle = isRabbit ? "#6366f1" : "#d97706"; ctx.lineWidth = 3; ctx.lineCap = "round";
+      for (let l = 1; l <= legs; l++) { const lx = x + gap * l; ctx.beginPath(); ctx.moveTo(lx, y + 66); ctx.lineTo(lx, y + 82); ctx.stroke(); }
+      ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif";
       ctx.fillText(`${legs} 只脚`, x + cardW / 2, y + 96);
       ctx.restore();
     }
 
     function render() {
-      const { w, h } = resizeCanvas();
-      const pal = getPalette();
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = pal.bg;
-      ctx.fillRect(0, 0, w, h);
+      const { w, h } = resizeCanvas(); const pal = getPalette();
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+      const chickens = totalHeads - rabbits, currentLegs = chickens * 2 + rabbits * 4, diff = targetLegs - currentLegs;
+      const mCtx = getMethodDemoContext();
+      const topOffset = (mCtx && mCtx.curStep) ? 46 : 0;
 
-      const chickens = totalHeads - rabbits;
-      const currentLegs = chickens * 2 + rabbits * 4;
-      const diff = targetLegs - currentLegs;
-
-      // Top visual legs progress bar
-      const barX = 24, barY = 20, barW = w - 48, barH = 26;
+      const barX = 24, barY = 38 + topOffset, barW = w - 48, barH = 24;
       const maxLegs = Math.max(targetLegs, totalHeads * 4);
-      ctx.fillStyle = pal.panel;
-      ctx.strokeStyle = pal.axis;
-      ctx.lineWidth = 1;
+      ctx.fillStyle = pal.panel; ctx.strokeStyle = pal.axis; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect(barX, barY, barW, barH, 8); ctx.fill(); ctx.stroke();
-
       const fillW = Math.min(barW, (currentLegs / maxLegs) * barW);
       ctx.fillStyle = diff === 0 ? pal.success : (diff > 0 ? pal.primary : pal.danger);
       ctx.beginPath(); ctx.roundRect(barX, barY, fillW, barH, 8); ctx.fill();
 
-      // Target marker line
       const targetX = barX + (targetLegs / maxLegs) * barW;
-      ctx.strokeStyle = pal.danger;
-      ctx.lineWidth = 2.5;
-      ctx.setLineDash([4, 3]);
-      ctx.beginPath(); ctx.moveTo(targetX, barY - 6); ctx.lineTo(targetX, barY + barH + 6); ctx.stroke();
+      ctx.strokeStyle = pal.danger; ctx.lineWidth = 2.5; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(targetX, barY - 5); ctx.lineTo(targetX, barY + barH + 5); ctx.stroke();
       ctx.setLineDash([]);
 
-      ctx.fillStyle = pal.text;
-      ctx.font = "bold 12px sans-serif";
-      ctx.textAlign = "left";
-      ctx.fillText(`当前总脚数：${currentLegs} 只`, barX, barY + barH + 22);
-      ctx.textAlign = "right";
-      ctx.fillStyle = diff === 0 ? pal.success : pal.danger;
+      ctx.fillStyle = pal.text; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "left";
+      ctx.fillText(`当前总脚数：${currentLegs} 只`, barX, barY + barH + 20);
+      ctx.textAlign = "right"; ctx.fillStyle = diff === 0 ? pal.success : pal.danger;
       ctx.fillText(
         diff === 0 ? `🎉 刚好等于目标 ${targetLegs} 只脚！` :
         (diff > 0 ? `🎯 目标 ${targetLegs} 只脚（还少 ${diff} 只脚）` : `🎯 目标 ${targetLegs} 只脚（多了 ${-diff} 只脚）`),
-        barX + barW, barY + barH + 22
+        barX + barW, barY + barH + 20
       );
 
-      // Draw animal cards grid
       const cols = Math.min(4, Math.max(2, Math.floor((w - 32) / 128)));
-      const cardW = Math.min(136, (w - 32 - (cols - 1) * 12) / cols);
-      const cardH = 104;
-      const startX = (w - (cols * cardW + (cols - 1) * 12)) / 2;
-      const startY = 82;
+      const cardW = Math.min(136, (w - 32 - (cols - 1) * 12) / cols), cardH = 102;
+      const startX = (w - (cols * cardW + (cols - 1) * 12)) / 2, startY = barY + 56;
       for (let i = 0; i < totalHeads; i++) {
         const col = i % cols, row = Math.floor(i / cols);
-        const isRabbit = i < rabbits;
-        drawAnimalCard(startX + col * (cardW + 12), startY + row * (cardH + 12), cardW, cardH, isRabbit, i, pal);
+        drawAnimalCard(startX + col * (cardW + 12), startY + row * (cardH + 10), cardW, cardH, i < rabbits, i, pal);
       }
 
-      // Live Metrics
-      const grid = document.getElementById("metricsGrid");
-      grid.innerHTML = `
+      document.getElementById("metricsGrid").innerHTML = `
         <div class="metric-card"><span class="metric-label">🐥 小鸡数量</span><span class="metric-value">${chickens} 只</span></div>
         <div class="metric-card"><span class="metric-label">🐇 兔子数量</span><span class="metric-value">${rabbits} 只</span></div>
         <div class="metric-card highlight"><span class="metric-label">🐾 当前总脚数</span><span class="metric-value">${currentLegs} / ${targetLegs}</span></div>
-        <div class="metric-card"><span class="metric-label">🔍 与目标脚数相差</span><span class="metric-value">${diff === 0 ? "0 (匹配!)" : (diff > 0 ? "少 " + diff + " 只" : "多 " + (-diff) + " 只")}</span></div>
-      `;
+        <div class="metric-card"><span class="metric-label">🔍 与目标相差</span><span class="metric-value">${diff === 0 ? "0 (刚好!)" : (diff > 0 ? "少 " + diff + " 只" : "多 " + (-diff) + " 只")}</span></div>`;
     }
 
-    return { render };
+    function applyMethodStep(st) {
+      if (st && st.simState && st.simState.rabbits != null) {
+        rabbits = Math.max(0, Math.min(totalHeads, st.simState.rabbits));
+      }
+      syncUI();
+    }
+    return { render, applyMethodStep };
   }
 
   /* ---------- Engine C: Physics Simulation (动态电路 / 斜面受力 / 凸透镜成像) ---------- */
   function createPhysicsEngine(cfg) {
     const scene = cfg.scene || "dc_circuit";
+    let highlightComp = null;
 
     if (scene === "inclined_plane") {
       let deg = cfg.angleDeg != null ? cfg.angleDeg : 30;
-      const mass = cfg.mass || 2;
-      const g = cfg.g || 10;
-      document.getElementById("stageDragHint").style.display = "block";
-      document.getElementById("stageDragHint").textContent = "📐 拖动斜面倾角滑块，观察重力沿斜面与垂直斜面的分力变化！";
+      const mass = cfg.mass || 2, g = cfg.g || 10;
+      const hintEl = document.getElementById("stageDragHint");
+      hintEl.style.display = "block"; hintEl.textContent = "📐 拖动斜面倾角滑块，观察重力两个分力的变化";
       const sliders = document.getElementById("slidersGrid");
       sliders.innerHTML = `<div class="slider-item"><div class="slider-top"><span>斜面倾角 θ</span><span id="incAngVal">${deg}°</span></div>
         <input id="incAngIn" type="range" min="10" max="60" step="1" value="${deg}" /></div>`;
       sliders.querySelector("#incAngIn").addEventListener("input", (e) => {
-        deg = parseFloat(e.target.value);
-        document.getElementById("incAngVal").textContent = deg + "°";
-        renderInc();
+        markInteracted(); deg = parseFloat(e.target.value);
+        document.getElementById("incAngVal").textContent = deg + "°"; renderInc();
       });
       function drawArrow(x1, y1, x2, y2, color, label) {
-        const pal = getPalette();
         ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.6;
         ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
         const a = Math.atan2(y2 - y1, x2 - x1);
@@ -1566,27 +1593,20 @@
         ctx.restore();
       }
       function renderInc() {
-        const { w, h } = resizeCanvas();
-        const pal = getPalette();
+        const { w, h } = resizeCanvas(); const pal = getPalette();
         ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
-        const rad = deg * Math.PI / 180;
-        const baseL = Math.min(w * 0.65, 360), x0 = w * 0.18, y0 = h - 55;
+        const rad = deg * Math.PI / 180, baseL = Math.min(w * 0.65, 360), x0 = w * 0.18, y0 = h - 55;
         const x1 = x0 + baseL, y1 = y0 - baseL * Math.tan(rad);
         ctx.fillStyle = pal.panel; ctx.strokeStyle = pal.axis; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, Math.max(45, y1)); ctx.closePath();
-        ctx.fill(); ctx.stroke();
-
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, Math.max(45, y1)); ctx.closePath(); ctx.fill(); ctx.stroke();
         const bx = (x0 + x1) * 0.52, by = y0 - (bx - x0) * Math.tan(rad);
         ctx.save(); ctx.translate(bx, by); ctx.rotate(-rad);
         ctx.fillStyle = "rgba(37,99,235,0.22)"; ctx.strokeStyle = pal.primary; ctx.lineWidth = 2;
-        ctx.fillRect(-22, -32, 44, 32); ctx.strokeRect(-22, -32, 44, 32);
-        ctx.restore();
-
+        ctx.fillRect(-22, -32, 44, 32); ctx.strokeRect(-22, -32, 44, 32); ctx.restore();
         const cx = bx - 16 * Math.sin(rad), cy = by - 16 * Math.cos(rad);
-        const G = mass * g, G1 = G * Math.sin(rad), G2 = G * Math.cos(rad);
-        const sc = 4.2;
+        const G = mass * g, G1 = G * Math.sin(rad), G2 = G * Math.cos(rad), sc = 4.2;
         drawArrow(cx, cy, cx, cy + G * sc, "#dc2626", `G=${G.toFixed(1)}N`);
-        if (state.unlockedStep >= 1) {
+        if (state.unlockedStep >= 1 || state.methodsUnlocked) {
           drawArrow(cx, cy, cx - G1 * sc * Math.cos(rad), cy + G1 * sc * Math.sin(rad), "#f97316", `G₁=${G1.toFixed(1)}N`);
           drawArrow(cx, cy, cx + G2 * sc * Math.sin(rad), cy + G2 * sc * Math.cos(rad), "#059669", `G₂=${G2.toFixed(1)}N`);
           drawArrow(cx, cy, cx - G2 * sc * Math.sin(rad), cy - G2 * sc * Math.cos(rad), "#2563eb", `N=${G2.toFixed(1)}N`);
@@ -1594,90 +1614,90 @@
         document.getElementById("metricsGrid").innerHTML = `
           <div class="metric-card"><span class="metric-label">重力 G = mg</span><span class="metric-value">${G.toFixed(1)} N</span></div>
           <div class="metric-card highlight"><span class="metric-label">下滑分力 G₁ = mg·sinθ</span><span class="metric-value">${G1.toFixed(2)} N</span></div>
-          <div class="metric-card"><span class="metric-label">压斜面分力 G₂ = mg·cosθ</span><span class="metric-value">${G2.toFixed(2)} N</span></div>
-        `;
+          <div class="metric-card"><span class="metric-label">压斜面分力 G₂ = mg·cosθ</span><span class="metric-value">${G2.toFixed(2)} N</span></div>`;
       }
-      return { render: renderInc };
+      return {
+        render: renderInc,
+        applyMethodStep: (st) => {
+          if (st && st.simState && st.simState.angleDeg != null) {
+            deg = st.simState.angleDeg;
+            document.getElementById("incAngIn").value = deg;
+            document.getElementById("incAngVal").textContent = deg + "°";
+          }
+          renderInc();
+        }
+      };
     }
 
     if (scene === "convex_lens") {
       const f = cfg.focalLength || 10;
       let u = cfg.objectDistance || 24;
-      document.getElementById("stageDragHint").style.display = "block";
-      document.getElementById("stageDragHint").textContent = "🕯️ 拖动滑块改变物距 u，实时观察实像/虚像与放大缩小规律！";
+      const hintEl = document.getElementById("stageDragHint");
+      hintEl.style.display = "block"; hintEl.textContent = "🕯️ 拖动滑块改变物距 u，实时观察实像/虚像规律";
       const sliders = document.getElementById("slidersGrid");
       sliders.innerHTML = `<div class="slider-item"><div class="slider-top"><span>物距 u（焦距 f = ${f}cm）</span><span id="lensUVal">${u} cm</span></div>
         <input id="lensUIn" type="range" min="3" max="35" step="0.5" value="${u}" /></div>`;
       sliders.querySelector("#lensUIn").addEventListener("input", (e) => {
-        u = parseFloat(e.target.value);
-        document.getElementById("lensUVal").textContent = u + " cm";
-        renderLens();
+        markInteracted(); u = parseFloat(e.target.value);
+        document.getElementById("lensUVal").textContent = u + " cm"; renderLens();
       });
       function renderLens() {
-        const { w, h } = resizeCanvas();
-        const pal = getPalette();
+        const { w, h } = resizeCanvas(); const pal = getPalette();
         ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
         const cx = w / 2, cy = h / 2, sc = Math.min(w / 76, 8);
-        // Principal axis & Lens
-        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(12, cy); ctx.lineTo(w - 12, cy); ctx.stroke();
-        ctx.strokeStyle = pal.primary; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(cx, cy - 110); ctx.lineTo(cx, cy + 110); ctx.stroke();
-        // F & 2F marks
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(12, cy); ctx.lineTo(w - 12, cy); ctx.stroke();
+        ctx.strokeStyle = pal.primary; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx, cy - 110); ctx.lineTo(cx, cy + 110); ctx.stroke();
         [-2, -1, 1, 2].forEach(k => {
           const x = cx + k * f * sc;
           ctx.fillStyle = pal.danger; ctx.beginPath(); ctx.arc(x, cy, 3.5, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
           ctx.fillText((Math.abs(k) === 2 ? "2F" : "F"), x, cy + 16);
         });
-        // Object candle
         const objH = 54, ox = cx - u * sc, oy = cy - objH;
-        ctx.strokeStyle = "#f97316"; ctx.lineWidth = 3.5;
-        ctx.beginPath(); ctx.moveTo(ox, cy); ctx.lineTo(ox, oy); ctx.stroke();
-        // Image calculation
+        ctx.strokeStyle = "#f97316"; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(ox, cy); ctx.lineTo(ox, oy); ctx.stroke();
         const atFocus = Math.abs(u - f) < 0.25;
-        let desc = "平行光不成像";
-        let vStr = "∞", magStr = "—";
+        let desc = "平行光不成像", vStr = "∞", magStr = "—";
         if (!atFocus) {
-          const v = (u * f) / (u - f);
-          const mag = -v / u;
-          vStr = v.toFixed(1) + " cm";
-          magStr = Math.abs(mag).toFixed(2) + "x";
+          const v = (u * f) / (u - f), mag = -v / u;
+          vStr = v.toFixed(1) + " cm"; magStr = Math.abs(mag).toFixed(2) + "x";
           const ix = cx + v * sc, iy = cy - objH * mag;
-          // Ray 1: parallel -> through F
           ctx.strokeStyle = "rgba(37,99,235,0.75)"; ctx.lineWidth = 1.6;
           ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, oy); ctx.lineTo(ix, iy); ctx.stroke();
-          // Ray 2: through optical center
           ctx.strokeStyle = "rgba(5,150,105,0.75)";
           ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, cy); ctx.lineTo(ix, iy); ctx.stroke();
-          // Image arrow
           ctx.strokeStyle = v > 0 ? "#059669" : "#9333ea"; ctx.lineWidth = 3;
           if (v < 0) ctx.setLineDash([5, 4]);
-          ctx.beginPath(); ctx.moveTo(ix, cy); ctx.lineTo(ix, iy); ctx.stroke();
-          ctx.setLineDash([]);
+          ctx.beginPath(); ctx.moveTo(ix, cy); ctx.lineTo(ix, iy); ctx.stroke(); ctx.setLineDash([]);
           desc = v < 0 ? "正立、放大、虚像（放大镜）" : (Math.abs(mag) > 1.03 ? "倒立、放大、实像（投影仪）" : (Math.abs(mag) < 0.97 ? "倒立、缩小、实像（照相机）" : "倒立、等大、实像"));
         }
         document.getElementById("metricsGrid").innerHTML = `
           <div class="metric-card"><span class="metric-label">物距 u / 焦距 f</span><span class="metric-value">${u} / ${f} cm</span></div>
           <div class="metric-card"><span class="metric-label">像距 v</span><span class="metric-value">${vStr}</span></div>
           <div class="metric-card"><span class="metric-label">放大倍数</span><span class="metric-value">${magStr}</span></div>
-          <div class="metric-card highlight"><span class="metric-label">成像性质</span><span class="metric-value" style="font-size:12px;font-family:inherit;">${desc}</span></div>
-        `;
+          <div class="metric-card highlight"><span class="metric-label">成像性质</span><span class="metric-value" style="font-size:12px;font-family:inherit;">${desc}</span></div>`;
       }
-      return { render: renderLens };
+      return {
+        render: renderLens,
+        applyMethodStep: (st) => {
+          if (st && st.simState && st.simState.objectDistance != null) {
+            u = st.simState.objectDistance;
+            document.getElementById("lensUIn").value = u;
+            document.getElementById("lensUVal").textContent = u + " cm";
+          }
+          renderLens();
+        }
+      };
     }
 
-    const U = cfg.voltage || 6;
-    const R1 = cfg.rFixed || 10;
-    const R2Max = cfg.rSliderMax || 20;
-    let ratio = cfg.sliderRatio != null ? cfg.sliderRatio : 0.5;
-    let animPhase = 0;
-    let draggingSlider = false;
-    let lastMetricsSig = "";
+    // Default DC Circuit Interactive Scene
+    const U = cfg.voltage || 6, R1 = cfg.rFixed || 10, R2Max = cfg.rSliderMax || 20;
+    let ratio = cfg.sliderRatio != null ? cfg.sliderRatio : 0.4;
+    let animPhase = 0, draggingSlider = false, lastMetricsSig = "", ratioTweenRaf = null;
     let rheostatBox = { x: 0, y: 0, w: 180, h: 32 };
 
-    document.getElementById("stageDragHint").style.display = "block";
-    document.getElementById("stageDragHint").textContent = "👆 直接在电路图上左右拖动滑片 P，观察电流表和电压表示数！";
+    const hintEl = document.getElementById("stageDragHint");
+    hintEl.style.display = "block";
+    hintEl.textContent = "👆 左右拖动橙色滑片 P，观察电流表和电压表示数";
 
     const sliders = document.getElementById("slidersGrid");
     sliders.innerHTML = `<div class="slider-item">
@@ -1686,20 +1706,27 @@
     </div>`;
     const sl = sliders.querySelector("#phySlider");
     sl.addEventListener("input", () => {
-      ratio = parseFloat(sl.value);
+      markInteracted(); ratio = parseFloat(sl.value);
       document.getElementById("phyR2Val").textContent = (ratio * R2Max).toFixed(1) + " Ω";
       render();
     });
 
-    function drawMeter(cx, cy, label, valueText, fraction, color, pal) {
+    function drawHighlightRing(cx, cy, r) {
       ctx.save();
+      const pulse = 0.55 + 0.45 * Math.sin(performance.now() * 0.008);
+      ctx.strokeStyle = `rgba(249, 115, 22, ${pulse.toFixed(2)})`;
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawMeter(cx, cy, label, valueText, fraction, color, pal, isHi) {
+      ctx.save();
+      if (isHi) drawHighlightRing(cx, cy, 33);
       ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2);
-      ctx.fillStyle = pal.bg; ctx.fill();
-      ctx.strokeStyle = color; ctx.lineWidth = 2.4; ctx.stroke();
-      // Dial arc
+      ctx.fillStyle = pal.bg; ctx.fill(); ctx.strokeStyle = color; ctx.lineWidth = isHi ? 3.2 : 2.4; ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy + 4, 17, Math.PI * 1.15, Math.PI * 1.85);
       ctx.strokeStyle = pal.muted; ctx.lineWidth = 1.5; ctx.stroke();
-      // Needle
       const ang = Math.PI * 1.15 + Math.max(0, Math.min(1, fraction)) * Math.PI * 0.7;
       ctx.beginPath(); ctx.moveTo(cx, cy + 4); ctx.lineTo(cx + Math.cos(ang) * 16, cy + 4 + Math.sin(ang) * 16);
       ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.stroke();
@@ -1711,46 +1738,32 @@
     }
 
     function render() {
-      const { w, h } = resizeCanvas();
-      const pal = getPalette();
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+      const { w, h } = resizeCanvas(); const pal = getPalette();
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
 
-      const R2 = Math.max(0.01, ratio * R2Max);
-      const Rtot = R1 + R2;
-      const I = U / Rtot;
-      const U1 = I * R1;
-      const U2 = I * R2;
+      const R2 = Math.max(0.01, ratio * R2Max), Rtot = R1 + R2, I = U / Rtot, U1 = I * R1, U2 = I * R2;
+      const mCtx = getMethodDemoContext();
+      const activeHi = mCtx ? highlightComp : null;
 
       const left = Math.max(55, w * 0.14), right = Math.min(w - 55, w * 0.86);
-      const top = 115, bottom = h - 75;
+      const top = (mCtx && mCtx.curStep) ? 148 : 118;
+      const bottom = h - 72;
 
-      // Main circuit loop wires
       ctx.strokeStyle = pal.axis; ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(left, bottom); ctx.lineTo(left, top);
-      ctx.lineTo(right, top); ctx.lineTo(right, bottom);
-      ctx.lineTo(left, bottom); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(left, bottom); ctx.lineTo(left, top);
+      ctx.lineTo(right, top); ctx.lineTo(right, bottom); ctx.lineTo(left, bottom); ctx.stroke();
 
-      // Animated current dots along main loop
-      const speed = I * 1.8;
-      animPhase = (animPhase + speed * 0.012) % 1;
-      const perimPts = [
-        { x: left, y: bottom }, { x: left, y: top }, { x: right, y: top }, { x: right, y: bottom }
-      ];
+      animPhase = (animPhase + I * 1.8 * 0.012) % 1;
+      const perimPts = [{ x: left, y: bottom }, { x: left, y: top }, { x: right, y: top }, { x: right, y: bottom }];
       ctx.fillStyle = "#f97316";
       for (let d = 0; d < 12; d++) {
-        const u = (d / 12 + animPhase) % 1;
-        const seg = Math.floor(u * 4);
-        const f = (u * 4) - seg;
+        const u = (d / 12 + animPhase) % 1, seg = Math.floor(u * 4), f = (u * 4) - seg;
         const pA = perimPts[seg], pB = perimPts[(seg + 1) % 4];
-        ctx.beginPath();
-        ctx.arc(pA.x + (pB.x - pA.x) * f, pA.y + (pB.y - pA.y) * f, 4, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(pA.x + (pB.x - pA.x) * f, pA.y + (pB.y - pA.y) * f, 4, 0, Math.PI * 2); ctx.fill();
       }
 
-      // Battery at bottom center
       const bx = (left + right) / 2;
+      if (activeHi === "U") drawHighlightRing(bx, bottom, 32);
       ctx.fillStyle = pal.bg; ctx.fillRect(bx - 22, bottom - 16, 44, 32);
       ctx.strokeStyle = pal.danger; ctx.lineWidth = 3.5;
       ctx.beginPath(); ctx.moveTo(bx - 7, bottom - 16); ctx.lineTo(bx - 7, bottom + 16); ctx.stroke();
@@ -1759,78 +1772,82 @@
       ctx.fillStyle = pal.text; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
       ctx.fillText(`电源 U = ${U}V`, bx, bottom + 34);
 
-      // Fixed Resistor R1 on top-left
-      const r1x = left + (right - left) * 0.14;
-      const r1w = Math.min(100, (right - left) * 0.24);
-      ctx.fillStyle = pal.panel; ctx.strokeStyle = pal.primary; ctx.lineWidth = 2.5;
+      const r1x = left + (right - left) * 0.14, r1w = Math.min(100, (right - left) * 0.24);
+      if (activeHi === "R1") drawHighlightRing(r1x + r1w / 2, top, 36);
+      ctx.fillStyle = pal.panel; ctx.strokeStyle = pal.primary; ctx.lineWidth = activeHi === "R1" ? 3.5 : 2.5;
       ctx.beginPath(); ctx.roundRect(r1x, top - 16, r1w, 32, 6); ctx.fill(); ctx.stroke();
       ctx.fillStyle = pal.text; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
       ctx.fillText(`R₁ = ${R1}Ω`, r1x + r1w / 2, top + 5);
 
-      // Voltmeter V1 across R1 (always or step-controlled)
-      const v1y = top - 56;
+      const v1y = top - 52;
       ctx.strokeStyle = "#059669"; ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]);
-      ctx.beginPath();
-      ctx.moveTo(r1x - 10, top); ctx.lineTo(r1x - 10, v1y); ctx.lineTo(r1x + r1w + 10, v1y); ctx.lineTo(r1x + r1w + 10, top);
+      ctx.beginPath(); ctx.moveTo(r1x - 10, top); ctx.lineTo(r1x - 10, v1y); ctx.lineTo(r1x + r1w + 10, v1y); ctx.lineTo(r1x + r1w + 10, top);
       ctx.stroke(); ctx.setLineDash([]);
-      drawMeter(r1x + r1w / 2, v1y, "V₁", U1.toFixed(2) + "V", U1 / U, "#059669", pal);
+      drawMeter(r1x + r1w / 2, v1y, "V₁", U1.toFixed(2) + "V", U1 / U, "#059669", pal, activeHi === "V1");
 
-      // Sliding Rheostat R2 on top-right
-      const r2x = left + (right - left) * 0.54;
-      const r2w = Math.min(170, (right - left) * 0.36);
+      const r2x = left + (right - left) * 0.54, r2w = Math.min(170, (right - left) * 0.36);
       rheostatBox = { x: r2x, y: top - 16, w: r2w, h: 32 };
-      ctx.fillStyle = pal.panel; ctx.strokeStyle = "#9333ea"; ctx.lineWidth = 2.5;
+      if (activeHi === "R2") drawHighlightRing(r2x + r2w / 2, top, 40);
+      ctx.fillStyle = pal.panel; ctx.strokeStyle = "#9333ea"; ctx.lineWidth = activeHi === "R2" ? 3.5 : 2.5;
       ctx.beginPath(); ctx.roundRect(r2x, top - 16, r2w, 32, 6); ctx.fill(); ctx.stroke();
-      // Active resistance portion shading
       ctx.fillStyle = "rgba(147, 51, 234, 0.24)";
       ctx.fillRect(r2x + 2, top - 14, Math.max(4, ratio * (r2w - 4)), 28);
       ctx.fillStyle = pal.text; ctx.font = "bold 12px sans-serif";
       ctx.fillText(`R₂ = ${(ratio * R2Max).toFixed(1)}Ω`, r2x + r2w / 2, top + 34);
 
-      // Draggable slider knob P
       const px = r2x + ratio * r2w;
       ctx.strokeStyle = "#f97316"; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(px, top - 36); ctx.lineTo(px, top - 16); ctx.stroke();
-      ctx.beginPath(); ctx.arc(px, top - 38, 11, 0, Math.PI * 2);
-      ctx.fillStyle = "#f97316"; ctx.fill();
-      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif";
-      ctx.fillText("P", px, top - 34);
+      ctx.beginPath(); ctx.moveTo(px, top - 34); ctx.lineTo(px, top - 16); ctx.stroke();
+      ctx.beginPath(); ctx.arc(px, top - 36, 11, 0, Math.PI * 2);
+      ctx.fillStyle = "#f97316"; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif"; ctx.fillText("P", px, top - 32);
 
-      // Voltmeter V2 across R2
-      const v2y = top + 76;
+      const v2y = top + 74;
       ctx.strokeStyle = "#9333ea"; ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]);
-      ctx.beginPath();
-      ctx.moveTo(r2x - 8, top); ctx.lineTo(r2x - 8, v2y); ctx.lineTo(r2x + r2w + 8, v2y); ctx.lineTo(r2x + r2w + 8, top);
+      ctx.beginPath(); ctx.moveTo(r2x - 8, top); ctx.lineTo(r2x - 8, v2y); ctx.lineTo(r2x + r2w + 8, v2y); ctx.lineTo(r2x + r2w + 8, top);
       ctx.stroke(); ctx.setLineDash([]);
-      drawMeter(r2x + r2w / 2, v2y, "V₂", U2.toFixed(2) + "V", U2 / U, "#9333ea", pal);
+      drawMeter(r2x + r2w / 2, v2y, "V₂", U2.toFixed(2) + "V", U2 / U, "#9333ea", pal, activeHi === "V2");
 
-      // Ammeter A on left vertical wire
-      drawMeter(left, (top + bottom) / 2, "A", I.toFixed(2) + "A", I / (U / R1), pal.primary, pal);
+      drawMeter(left, (top + bottom) / 2, "A", I.toFixed(2) + "A", I / (U / R1), pal.primary, pal, activeHi === "A");
 
-      // Live Metrics (throttled update to avoid 60fps DOM thrash)
-      const sig = `${(ratio * R2Max).toFixed(1)}|${state.unlockedStep}`;
+      const sig = `${(ratio * R2Max).toFixed(1)}|${state.unlockedStep}|${state.methodsUnlocked}`;
       if (sig !== lastMetricsSig) {
         lastMetricsSig = sig;
-        const grid = document.getElementById("metricsGrid");
-        const showFormulaHint = state.unlockedStep >= 1;
-        grid.innerHTML = `
+        const showFormulaHint = state.unlockedStep >= 1 || state.methodsUnlocked;
+        document.getElementById("metricsGrid").innerHTML = `
           <div class="metric-card"><span class="metric-label">接入阻值 R₂</span><span class="metric-value">${(ratio * R2Max).toFixed(1)} Ω</span></div>
           <div class="metric-card highlight"><span class="metric-label">电流表示数 I</span><span class="metric-value">${I.toFixed(2)} A</span></div>
           <div class="metric-card"><span class="metric-label">V₁ (R₁ 两端电压)</span><span class="metric-value">${U1.toFixed(2)} V</span></div>
           <div class="metric-card"><span class="metric-label">V₂ (R₂ 两端电压)</span><span class="metric-value">${U2.toFixed(2)} V</span></div>
           ${showFormulaHint ? `<div class="metric-card"><span class="metric-label">总电阻 R₁ + R₂</span><span class="metric-value">${Rtot.toFixed(1)} Ω</span></div>
-          <div class="metric-card"><span class="metric-label">电压之和 U₁ + U₂</span><span class="metric-value">${(U1 + U2).toFixed(2)} V</span></div>` : ""}
-        `;
+          <div class="metric-card"><span class="metric-label">电压之和 U₁ + U₂</span><span class="metric-value">${(U1 + U2).toFixed(2)} V</span></div>` : ""}`;
       }
     }
 
-    // Direct canvas drag for slider knob P
+    function applyMethodStep(st) {
+      highlightComp = (st && st.simState && st.simState.highlightComponent) || null;
+      if (st && st.simState && st.simState.sliderRatio != null) {
+        const target = Math.max(0, Math.min(1, st.simState.sliderRatio));
+        const start = ratio, t0 = performance.now(), dur = 380;
+        if (ratioTweenRaf) cancelAnimationFrame(ratioTweenRaf);
+        function stepAnim(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          ratio = start + (target - start) * ease;
+          sl.value = ratio;
+          document.getElementById("phyR2Val").textContent = (ratio * R2Max).toFixed(1) + " Ω";
+          if (p < 1) ratioTweenRaf = requestAnimationFrame(stepAnim);
+          else ratioTweenRaf = null;
+        }
+        ratioTweenRaf = requestAnimationFrame(stepAnim);
+      }
+    }
+
     function handleDrag(evt) {
+      markInteracted();
       const rect = canvas.getBoundingClientRect();
       const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-      const x = clientX - rect.left;
-      ratio = Math.max(0, Math.min(1, (x - rheostatBox.x) / (rheostatBox.w || 1)));
+      ratio = Math.max(0, Math.min(1, ((clientX - rect.left) - rheostatBox.x) / (rheostatBox.w || 1)));
       sl.value = ratio;
       document.getElementById("phyR2Val").textContent = (ratio * R2Max).toFixed(1) + " Ω";
       render();
@@ -1842,115 +1859,102 @@
     window.addEventListener("touchmove", (e) => { if (draggingSlider) handleDrag(e); }, { passive: false });
     window.addEventListener("touchend", () => { draggingSlider = false; });
 
-    // Gentle animation loop for current flow dots
-    function tick() {
-      render();
-      requestAnimationFrame(tick);
-    }
+    function tick() { render(); requestAnimationFrame(tick); }
     requestAnimationFrame(tick);
-    return { render };
+    return { render, applyMethodStep };
   }
 
   /* ---------- Engine D: Chemistry Equilibrium & Rate Simulator ---------- */
   function createChemistryEngine(cfg) {
-    // Reversible reaction: N2 + 3H2 <-> 2NH3 (exothermic ΔH < 0) or custom A + B <-> C
-    let concReactant = 1.0; // concentration factor
-    let temp = 450;         // Kelvin-like scale 300..650
-    let pressure = 1.0;     // 0.5..2.5
-    let catalyst = false;
-    let vFwd = 0.52, vRev = 0.52;
-    let targetEq = 0.52;
-    const historyFwd = Array(110).fill(0.52);
-    const historyRev = Array(110).fill(0.52);
+    let concReactant = 1.0, temp = 450, pressure = 1.0, catalyst = false;
+    let vFwd = 0.52, vRev = 0.52, targetEq = 0.52, chemFrame = 0;
+    const historyFwd = Array(110).fill(0.52), historyRev = Array(110).fill(0.52);
     let lastEvent = "初始平衡态：v(正) = v(逆) > 0";
-    let chemFrame = 0;
 
-    // Particles in vessel
     const particles = [];
     for (let i = 0; i < 36; i++) {
       particles.push({
-        x: 20 + Math.random() * 200,
-        y: 60 + Math.random() * 250,
-        vx: (Math.random() - 0.5) * 2.2,
-        vy: (Math.random() - 0.5) * 2.2,
+        x: 20 + Math.random() * 200, y: 80 + Math.random() * 220,
+        vx: (Math.random() - 0.5) * 2.2, vy: (Math.random() - 0.5) * 2.2,
         kind: i < 20 ? "reactant" : "product"
       });
     }
 
-    document.getElementById("stageDragHint").style.display = "block";
-    document.getElementById("stageDragHint").textContent = "🧪 点击下方实验扰动按钮，观察 v(正) 与 v(逆) 曲线如何突变再重新平衡！";
+    const hintEl = document.getElementById("stageDragHint");
+    hintEl.style.display = "block";
+    hintEl.textContent = "🧪 点击下方实验按钮，观察速率曲线如何突变再平衡";
+
+    function triggerAction(action) {
+      if (action === "conc_up") {
+        concReactant = Math.min(2.0, concReactant + 0.35);
+        vFwd = Math.min(0.95, vFwd + 0.32);
+        targetEq = Math.min(0.92, (vFwd + vRev) * 0.55);
+        lastEvent = "增大反应物浓度：v(正) 突增、v(逆) 原点连续 → 正向移动";
+      } else if (action === "temp_up") {
+        temp = Math.min(650, temp + 70);
+        vFwd = Math.min(0.92, vFwd + 0.14);
+        vRev = Math.min(0.97, vRev + 0.28);
+        targetEq = Math.min(0.94, (vFwd + vRev) * 0.52);
+        lastEvent = "升高温度：v(正)、v(逆) 均突增，吸热方向 v(逆) 增幅更大 → 逆向移动";
+      } else if (action === "pressure_up") {
+        pressure = Math.min(2.2, pressure + 0.4);
+        vFwd = Math.min(0.96, vFwd + 0.26);
+        vRev = Math.min(0.90, vRev + 0.14);
+        targetEq = Math.min(0.92, (vFwd + vRev) * 0.54);
+        lastEvent = "增大压强：气体体积减小方向 v(正) 增幅更大 → 正向移动";
+      } else if (action === "catalyst") {
+        catalyst = !catalyst;
+        const boost = catalyst ? 0.22 : -0.18;
+        vFwd = Math.max(0.2, Math.min(0.95, vFwd + boost));
+        vRev = Math.max(0.2, Math.min(0.95, vRev + boost));
+        targetEq = vFwd;
+        lastEvent = catalyst ? "加入催化剂：v(正) 与 v(逆) 同倍数增大 → 平衡不移动" : "移除催化剂：速率回落，平衡不移动";
+      } else if (action === "reset") {
+        concReactant = 1.0; temp = 450; pressure = 1.0; catalyst = false;
+        vFwd = 0.52; vRev = 0.52; targetEq = 0.52;
+        historyFwd.fill(0.52); historyRev.fill(0.52);
+        lastEvent = "初始动态平衡态：v(正) = v(逆) > 0";
+      }
+    }
 
     const extra = document.getElementById("extraControls");
     extra.innerHTML = "";
-    const addChemBtn = (label, cls, fn) => {
+    const addChemBtn = (label, cls, action) => {
       const b = document.createElement("button");
-      b.className = "btn btn-sm " + cls;
-      b.textContent = label;
-      b.onclick = fn;
+      b.className = "btn btn-sm " + cls; b.textContent = label;
+      b.onclick = () => { markInteracted(); triggerAction(action); };
       extra.appendChild(b);
     };
-    addChemBtn("💧 增大反应物浓度", "btn-primary", () => {
-      concReactant = Math.min(2.0, concReactant + 0.35);
-      vFwd = Math.min(0.95, vFwd + 0.32); // Instant jump in vFwd, vRev continuous!
-      targetEq = Math.min(0.92, (vFwd + vRev) * 0.55);
-      lastEvent = "增大反应物浓度：v(正) 突然增大、v(逆) 原点连续 → 平衡正向移动！";
-    });
-    addChemBtn("🔥 升高温度 (放热反应)", "btn-accent", () => {
-      temp = Math.min(650, temp + 70);
-      vFwd = Math.min(0.92, vFwd + 0.14);
-      vRev = Math.min(0.97, vRev + 0.28); // Exothermic: reverse increases more!
-      targetEq = Math.min(0.94, (vFwd + vRev) * 0.52);
-      lastEvent = "升高温度：v(正)、v(逆) 均突增，但吸热方向 v(逆) 增幅更大 → 平衡逆向移动！";
-    });
-    addChemBtn("🗜️ 增大压强", "", () => {
-      pressure = Math.min(2.2, pressure + 0.4);
-      vFwd = Math.min(0.96, vFwd + 0.26); // Fewer gas moles on product side
-      vRev = Math.min(0.90, vRev + 0.14);
-      targetEq = Math.min(0.92, (vFwd + vRev) * 0.54);
-      lastEvent = "增大压强：两速率均突增，气体体积减小方向 v(正) 增幅更大 → 平衡正向移动！";
-    });
-    addChemBtn("⚡ 加入催化剂", "btn-success", () => {
-      catalyst = !catalyst;
-      const boost = catalyst ? 0.22 : -0.18;
-      vFwd = Math.max(0.2, Math.min(0.95, vFwd + boost));
-      vRev = Math.max(0.2, Math.min(0.95, vRev + boost));
-      targetEq = vFwd;
-      lastEvent = catalyst ? "加入催化剂：v(正) 与 v(逆) 同倍数增大，始终相等 → 平衡不移动！" : "移除催化剂：速率同倍数回落，平衡不移动。";
-    });
-    addChemBtn("↺ 重置平衡", "", () => {
-      concReactant = 1.0; temp = 450; pressure = 1.0; catalyst = false;
-      vFwd = 0.52; vRev = 0.52; targetEq = 0.52;
-      historyFwd.fill(0.52); historyRev.fill(0.52);
-      lastEvent = "已重置到初始动态平衡态：v(正) = v(逆)";
-    });
+    addChemBtn("💧 增大反应物浓度", "btn-primary", "conc_up");
+    addChemBtn("🔥 升高温度(放热)", "btn-accent", "temp_up");
+    addChemBtn("🗜️ 增大压强", "", "pressure_up");
+    addChemBtn("⚡ 加入催化剂", "btn-success", "catalyst");
+    addChemBtn("↺ 重置平衡", "", "reset");
 
     function render() {
-      const { w, h } = resizeCanvas();
-      const pal = getPalette();
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+      const { w, h } = resizeCanvas(); const pal = getPalette();
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
 
-      // Gradually relax vFwd & vRev toward new equilibrium
       vFwd += (targetEq - vFwd) * 0.025;
       vRev += (targetEq - vRev) * 0.025;
       historyFwd.push(vFwd); historyFwd.shift();
       historyRev.push(vRev); historyRev.shift();
 
-      // Left Vessel
-      const vX = 18, vY = 52, vW = Math.max(150, w * 0.36), vH = h - 76;
+      const mCtx = getMethodDemoContext();
+      const topPad = (mCtx && mCtx.curStep) ? 94 : 56;
+      const vX = 18, vY = topPad, vW = Math.max(150, w * 0.36), vH = h - topPad - 24;
       ctx.fillStyle = pal.panel; ctx.strokeStyle = pal.axis; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.roundRect(vX, vY, vW, vH, 12); ctx.fill(); ctx.stroke();
       ctx.fillStyle = pal.text; ctx.font = "bold 12.5px sans-serif"; ctx.textAlign = "left";
-      ctx.fillText("🔬 微观密闭容器（动态平衡）", vX, vY - 10);
+      ctx.fillText("🔬 微观密闭容器", vX, vY - 8);
 
       const speedMult = (temp / 450) * (catalyst ? 1.35 : 1.0);
       const targetProdRatio = Math.max(0.2, Math.min(0.8, 0.45 + (concReactant - 1) * 0.2 + (pressure - 1) * 0.18 - (temp - 450) / 700));
       const desiredProducts = Math.round(particles.length * targetProdRatio);
       let currentProducts = particles.filter(p => p.kind === "product").length;
 
-      particles.forEach((p, idx) => {
-        p.x += p.vx * speedMult;
-        p.y += p.vy * speedMult;
+      particles.forEach(p => {
+        p.x += p.vx * speedMult; p.y += p.vy * speedMult;
         if (p.x < vX + 12) { p.x = vX + 12; p.vx *= -1; }
         if (p.x > vX + vW - 12) { p.x = vX + vW - 12; p.vx *= -1; }
         if (p.y < vY + 12) { p.y = vY + 12; p.vy *= -1; }
@@ -1959,342 +1963,345 @@
           if (currentProducts < desiredProducts && p.kind === "reactant") { p.kind = "product"; currentProducts++; }
           else if (currentProducts > desiredProducts && p.kind === "product") { p.kind = "reactant"; currentProducts--; }
         }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.kind === "product" ? 7 : 5.5, 0, Math.PI * 2);
-        ctx.fillStyle = p.kind === "product" ? "#f97316" : "#2563eb";
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.kind === "product" ? 7 : 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = p.kind === "product" ? "#f97316" : "#2563eb"; ctx.fill();
       });
-
-      // Legend inside vessel bottom
       ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif";
-      ctx.fillText("● 蓝: 反应物   ● 橙: 生成物", vX + 10, vY + vH - 10);
+      ctx.fillText("● 蓝: 反应物  ● 橙: 生成物", vX + 10, vY + vH - 10);
 
-      // Right v-t Graph
-      const gX = vX + vW + 34, gY = 52, gW = w - gX - 20, gH = h - 76;
-      ctx.fillStyle = pal.panel; ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
-      ctx.fillRect(gX, gY, gW, gH);
-      // Axes
+      const gX = vX + vW + 30, gY = topPad, gW = w - gX - 20, gH = vH;
+      ctx.fillStyle = pal.panel; ctx.fillRect(gX, gY, gW, gH);
       ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.moveTo(gX, gY); ctx.lineTo(gX, gY + gH); ctx.lineTo(gX + gW, gY + gH); ctx.stroke();
       ctx.fillStyle = pal.text; ctx.font = "bold 12.5px sans-serif";
-      ctx.fillText("📈 速率-时间图像 (v - t)", gX, gY - 10);
+      ctx.fillText("📈 速率-时间图像 (v - t)", gX, gY - 8);
       ctx.font = "11px sans-serif"; ctx.fillStyle = pal.muted;
-      ctx.fillText("速率 v", gX + 6, gY + 14);
-      ctx.fillText("时间 t →", gX + gW - 50, gY + gH - 8);
+      ctx.fillText("速率 v", gX + 6, gY + 14); ctx.fillText("时间 t →", gX + gW - 50, gY + gH - 8);
 
       const drawCurve = (arr, color) => {
-        ctx.strokeStyle = color; ctx.lineWidth = 2.6;
-        ctx.beginPath();
+        ctx.strokeStyle = color; ctx.lineWidth = 2.6; ctx.beginPath();
         arr.forEach((val, i) => {
-          const px = gX + (i / (arr.length - 1)) * gW;
-          const py = gY + gH - val * (gH - 22) - 10;
+          const px = gX + (i / (arr.length - 1)) * gW, py = gY + gH - val * (gH - 22) - 10;
           if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
         });
         ctx.stroke();
       };
       drawCurve(historyFwd, "#2563eb");
       drawCurve(historyRev, "#f97316");
+      ctx.fillStyle = "#2563eb"; ctx.font = "bold 12px sans-serif"; ctx.fillText("— v(正)", gX + gW - 120, gY + 18);
+      ctx.fillStyle = "#f97316"; ctx.fillText("— v(逆)", gX + gW - 58, gY + 18);
 
-      // Curve labels
-      ctx.fillStyle = "#2563eb"; ctx.font = "bold 12px sans-serif";
-      ctx.fillText("— v(正)", gX + gW - 120, gY + 18);
-      ctx.fillStyle = "#f97316";
-      ctx.fillText("— v(逆)", gX + gW - 58, gY + 18);
-
-      // Metrics (throttled every 10 frames to keep DOM smooth)
       chemFrame++;
       if (chemFrame === 1 || chemFrame % 10 === 0) {
         const status = Math.abs(vFwd - vRev) < 0.015 ? "⚖️ 动态平衡" : (vFwd > vRev ? "➡️ 正向移动" : "⬅️ 逆向移动");
-        const grid = document.getElementById("metricsGrid");
-        grid.innerHTML = `
+        document.getElementById("metricsGrid").innerHTML = `
           <div class="metric-card highlight"><span class="metric-label">当前状态</span><span class="metric-value" style="font-size:14px;">${status}</span></div>
           <div class="metric-card"><span class="metric-label">正反应速率 v(正)</span><span class="metric-value">${(vFwd * 100).toFixed(0)}</span></div>
           <div class="metric-card"><span class="metric-label">逆反应速率 v(逆)</span><span class="metric-value">${(vRev * 100).toFixed(0)}</span></div>
-          <div class="metric-card"><span class="metric-label">实验观察</span><span class="metric-value" style="font-size:11.5px;font-family:inherit;">${escapeHtml(lastEvent)}</span></div>
-        `;
+          <div class="metric-card"><span class="metric-label">实验观察</span><span class="metric-value" style="font-size:11.5px;font-family:inherit;">${escapeHtml(lastEvent)}</span></div>`;
       }
     }
 
+    function applyMethodStep(st) {
+      if (st && st.simState && st.simState.action) {
+        triggerAction(st.simState.action);
+        chemFrame = 0;
+      }
+    }
     function tick() { render(); requestAnimationFrame(tick); }
     requestAnimationFrame(tick);
-    return { render };
+    return { render, applyMethodStep };
   }
 
   /* ---------- Engine E: Concept Map ---------- */
   function createConceptMapEngine(cfg) {
     let selectedId = (cfg.nodes && cfg.nodes[0]) ? cfg.nodes[0].id : null;
-    document.getElementById("stageDragHint").style.display = "block";
-    document.getElementById("stageDragHint").textContent = "👆 点击概念节点查看详解与关联";
+    const hintEl = document.getElementById("stageDragHint");
+    hintEl.style.display = "block"; hintEl.textContent = "👆 点击概念节点查看详解";
 
     function render() {
-      const { w, h } = resizeCanvas();
-      const pal = getPalette();
-      ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
-
+      const { w, h } = resizeCanvas(); const pal = getPalette();
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
       const nodePos = {};
-      (cfg.nodes || []).forEach(n => {
-        nodePos[n.id] = { x: (n.x || 0.5) * w, y: (n.y || 0.5) * h, n };
-      });
-
-      // Edges
+      (cfg.nodes || []).forEach(n => { nodePos[n.id] = { x: (n.x || 0.5) * w, y: (n.y || 0.5) * h, n }; });
       (cfg.edges || []).forEach(e => {
         const A = nodePos[e.from], B = nodePos[e.to];
         if (!A || !B || !isVisibleForCurrentState(A.n) || !isVisibleForCurrentState(B.n)) return;
-        ctx.strokeStyle = pal.axis; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
-        if (e.label) {
-          ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
-          ctx.fillText(e.label, (A.x + B.x) / 2, (A.y + B.y) / 2 - 6);
-        }
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+        if (e.label) { ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif"; ctx.textAlign = "center"; ctx.fillText(e.label, (A.x + B.x) / 2, (A.y + B.y) / 2 - 6); }
       });
-
-      // Nodes
       (cfg.nodes || []).forEach(n => {
         if (!isVisibleForCurrentState(n)) return;
-        const pos = nodePos[n.id];
-        const isSel = n.id === selectedId;
-        const nw = 132, nh = 44;
-        ctx.fillStyle = isSel ? pal.primary : pal.panel;
-        ctx.strokeStyle = isSel ? pal.primary : pal.axis;
-        ctx.lineWidth = isSel ? 2.5 : 1.5;
+        const pos = nodePos[n.id], isSel = n.id === selectedId, nw = 132, nh = 44;
+        ctx.fillStyle = isSel ? pal.primary : pal.panel; ctx.strokeStyle = isSel ? pal.primary : pal.axis; ctx.lineWidth = isSel ? 2.5 : 1.5;
         ctx.beginPath(); ctx.roundRect(pos.x - nw / 2, pos.y - nh / 2, nw, nh, 10); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = isSel ? "#ffffff" : pal.text;
-        ctx.font = "bold 12.5px sans-serif"; ctx.textAlign = "center";
+        ctx.fillStyle = isSel ? "#ffffff" : pal.text; ctx.font = "bold 12.5px sans-serif"; ctx.textAlign = "center";
         ctx.fillText(n.label, pos.x, pos.y + 5);
       });
-
-      // Selected detail card in metrics area
       const selNode = (cfg.nodes || []).find(n => n.id === selectedId);
-      const grid = document.getElementById("metricsGrid");
       if (selNode) {
-        grid.innerHTML = `<div class="metric-card highlight" style="grid-column: 1 / -1;">
+        document.getElementById("metricsGrid").innerHTML = `<div class="metric-card highlight" style="grid-column: 1 / -1;">
           <span class="metric-label">📌 当前聚焦知识点：${escapeHtml(selNode.label)}</span>
-          <div style="font-size:13.5px;margin-top:4px;">${renderMath(selNode.detail || selNode.summary || "")}</div>
-        </div>`;
+          <div style="font-size:13.5px;margin-top:4px;">${renderMath(selNode.detail || selNode.summary || "")}</div></div>`;
       }
     }
 
     canvas.addEventListener("click", (evt) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = evt.clientX - rect.left, y = evt.clientY - rect.top;
+      markInteracted();
+      const rect = canvas.getBoundingClientRect(), x = evt.clientX - rect.left, y = evt.clientY - rect.top;
       for (const n of (cfg.nodes || [])) {
         if (!isVisibleForCurrentState(n)) continue;
         const nx = (n.x || 0.5) * rect.width, ny = (n.y || 0.5) * rect.height;
         if (Math.abs(x - nx) <= 68 && Math.abs(y - ny) <= 24) {
-          selectedId = n.id;
-          render();
+          selectedId = n.id; render();
           if (n.narration) voiceEngine.speakText(n.narration, n.audioDataUri);
           break;
         }
       }
     });
 
-    return { render };
+    return {
+      render,
+      applyMethodStep: (st) => {
+        if (st && st.simState && st.simState.selectedNode) selectedId = st.simState.selectedNode;
+        render();
+      }
+    };
   }
 
-  /* ===================== 7. Render Pedagogical UI ===================== */
+  /* ===================== 7. Render Clean UI & Free-Pace Method Demo ===================== */
   function renderHeader() {
-    document.getElementById("lessonTitle").textContent = LESSON.title || "苏格拉底交互助学画板";
-    const modeLabel = LESSON.mode === "concept" ? "💡 知识点交互探索" : "🎯 循序渐进解题";
-    const voiceBadge = voiceEngine.engineMode === "embedded"
-      ? "🎙️ AI 拟真老师语音"
-      : (voiceEngine.engineMode === "webspeech" ? "🔊 浏览器语音讲解" : "📝 同步字幕引导");
-    document.getElementById("badgeRow").innerHTML = `
-      <span class="pill pill-primary">${modeLabel}</span>
-      <span class="pill">📚 ${escapeHtml(LESSON.subject || "全科")} · ${escapeHtml((LESSON.grade && LESSON.grade.label) || "K12")}</span>
-      <span class="pill pill-guard">🛡️ 防超纲保护</span>
-      <span class="pill pill-voice">${voiceBadge}</span>
+    const modeLabel = LESSON.mode === "concept" ? "💡 知识点" : "🎯 解题";
+    document.getElementById("titleBlock").innerHTML = `
+      <span class="pill pill-primary">${modeLabel} · ${escapeHtml(LESSON.subject || "全科")} · ${escapeHtml((LESSON.grade && LESSON.grade.label) || "K12")}</span>
+      <h1 class="lesson-title">${escapeHtml(LESSON.title || "苏格拉底交互助学画板")}</h1>
     `;
+    const voiceBadge = voiceEngine.engineMode === "embedded"
+      ? "🎙️ AI 老师语音"
+      : (voiceEngine.engineMode === "webspeech" ? "🔊 浏览器语音" : "📝 同步字幕");
+    document.getElementById("voiceEnginePill").textContent = voiceBadge;
 
     const prob = LESSON.problem || {};
-    let probHtml = `<div><strong>${LESSON.mode === "concept" ? "核心主题" : "题目"}：</strong>${renderMath(prob.statement || "")}</div>`;
+    let probHtml = `<div><strong>${LESSON.mode === "concept" ? "主题" : "题目"}：</strong>${renderMath(prob.statement || "")}</div>`;
     if ((prob.given && prob.given.length) || prob.goal) {
       probHtml += `<div class="problem-meta">`;
-      if (prob.given && prob.given.length) {
-        probHtml += `<span><strong>已知：</strong>${prob.given.map(renderMath).join("；")}</span>`;
-      }
-      if (prob.goal) {
-        probHtml += `<span><strong>目标：</strong>${renderMath(prob.goal)}</span>`;
-      }
+      if (prob.given && prob.given.length) probHtml += `<span><strong>已知：</strong>${prob.given.map(renderMath).join("；")}</span>`;
+      if (prob.goal) probHtml += `<span><strong>目标：</strong>${renderMath(prob.goal)}</span>`;
       probHtml += `</div>`;
     }
     document.getElementById("problemBox").innerHTML = probHtml;
     document.getElementById("guardrailTip").innerHTML =
-      `<span>🛡️ <strong>当前学段红线：</strong>${escapeHtml((LESSON.grade && LESSON.grade.guardrailNote) || "严格匹配当前年级课标方法，绝不超纲。")}</span>`;
+      `<span>🛡️ <strong>防超纲红线：</strong>${escapeHtml((LESSON.grade && LESSON.grade.guardrailNote) || "严格匹配当前年级课标方法")}</span>`;
+  }
+
+  function updateStageOverlays() {
+    const badgeEl = document.getElementById("stageStepBadge");
+    const demoBanner = document.getElementById("stageDemoBanner");
+    const mCtx = getMethodDemoContext();
+    if (mCtx) {
+      const activeM = getActiveMethod();
+      const steps = normalizeMethodSteps(activeM);
+      badgeEl.textContent = `🔓 自由演示 · ${activeM ? activeM.tag : "多解法"}`;
+      if (mCtx.isOverview) {
+        demoBanner.style.display = "block";
+        demoBanner.textContent = `🎬 【${activeM.tag} · 全图总览】 已展示完整思路与辅助图形，可自由拖动探索`;
+      } else {
+        demoBanner.style.display = "block";
+        demoBanner.textContent = `🎬 【${activeM.tag} · 第 ${mCtx.stepIdx + 1}/${steps.length} 步】 ${mCtx.curStep.canvasCaption}`;
+      }
+    } else {
+      demoBanner.style.display = "none";
+      const stepObj = (LESSON.steps || [])[state.activeStep];
+      badgeEl.textContent = state.methodsUnlocked
+        ? `🔓 已通关 · 第 ${state.activeStep + 1} 步（自由浏览）`
+        : `第 ${state.activeStep + 1}/${totalSteps} 步 · ${stepObj ? stepObj.title : "探索中"}`;
+    }
   }
 
   function updateProgressUI() {
     const pct = totalSteps ? Math.round(((state.unlockedStep + 1) / totalSteps) * 100) : 100;
     document.getElementById("progressFill").style.width = pct + "%";
-    document.getElementById("progressLabel").textContent = `已解锁 ${state.unlockedStep + 1} / ${totalSteps} 步`;
+    document.getElementById("progressLabel").textContent = state.methodsUnlocked
+      ? "🎉 已全部解锁（自由节奏）"
+      : `第 ${state.unlockedStep + 1} / ${totalSteps} 步`;
 
-    const stepObj = (LESSON.steps || [])[state.activeStep];
-    document.getElementById("stageStepBadge").textContent =
-      `Step ${state.activeStep} · ${stepObj ? stepObj.title : "探索中"}${state.unlockedStep < totalSteps - 1 ? "（防剧透）" : "（全部解锁）"}`;
-
-    if (state.unlockedStep >= totalSteps - 1) {
-      state.methodsUnlocked = true;
-    }
+    if (state.unlockedStep >= totalSteps - 1) state.methodsUnlocked = true;
     const mBtn = document.getElementById("tabBtnMethods");
     const tBtn = document.getElementById("tabBtnTakeaway");
-    mBtn.textContent = state.methodsUnlocked ? "⚖️ 多解法对比 ✨" : "⚖️ 多解法对比 🔒";
+    mBtn.textContent = state.methodsUnlocked ? "② 多解法演示 ✨" : "② 多解法演示 🔒";
     mBtn.classList.toggle("locked-tab", !state.methodsUnlocked);
-    tBtn.textContent = state.methodsUnlocked ? "🎯 复盘与变式 ✨" : "🎯 复盘与变式 🔒";
+    tBtn.textContent = state.methodsUnlocked ? "③ 口诀与小测 ✨" : "③ 口诀与小测 🔒";
     tBtn.classList.toggle("locked-tab", !state.methodsUnlocked);
+
+    updateStageOverlays();
+    updateQuickstartHighlight();
+  }
+
+  function unlockAllFreePace(targetTab) {
+    state.unlockedStep = Math.max(0, totalSteps - 1);
+    state.methodsUnlocked = true;
+    state.activeMethodStep = 0;
+    updateProgressUI();
+    renderStepsTab();
+    renderMethodsTab();
+    renderTakeawayTab();
+    if (targetTab) switchTab(targetTab);
+    else if (engineInstance) engineInstance.render();
   }
 
   function renderStepsTab() {
     const container = document.getElementById("tabSteps");
     container.innerHTML = "";
-    (LESSON.steps || []).forEach((step, idx) => {
-      const unlocked = idx <= state.unlockedStep;
-      const isActive = idx === state.activeStep;
-      const isDone = idx < state.unlockedStep || state.solvedCheckpoints[step.id];
 
-      const card = document.createElement("div");
-      card.className = "step-card" + (isActive ? " active" : "") + (!unlocked ? " locked" : "") + (isDone ? " completed" : "");
+    if (state.methodsUnlocked) {
+      const fb = document.createElement("div");
+      fb.className = "free-pace-banner";
+      fb.innerHTML = `<span>🔓 已全部解锁 · 可自由点击任意步骤复习，或去「② 多解法演示」</span>
+        <button class="btn btn-sm btn-success" id="btnGoMethodsNow">看多种解法演示 →</button>`;
+      fb.querySelector("#btnGoMethodsNow").onclick = () => switchTab("methods");
+      container.appendChild(fb);
+    }
 
-      const head = document.createElement("div");
-      head.className = "step-head";
-      head.innerHTML = `
-        <div class="step-head-left">
-          <span class="step-num">${isDone && !isActive ? "✓" : (unlocked ? idx : "🔒")}</span>
-          <span class="step-title">${escapeHtml(step.title)}</span>
-        </div>
-        ${unlocked ? `<button class="btn btn-sm btn-ghost step-speak-btn" data-idx="${idx}" title="朗读这一步">🔊</button>` : `<span style="font-size:12px;color:var(--ui-muted);">待解锁</span>`}
-      `;
-      head.addEventListener("click", (e) => {
-        if (e.target.closest(".step-speak-btn")) {
-          e.stopPropagation();
-          voiceEngine.speakText(step.narration || step.prompt, step.audioDataUri);
-          return;
-        }
-        if (unlocked) {
-          state.activeStep = idx;
-          renderStepsTab();
-          updateProgressUI();
-          if (engineInstance) engineInstance.render();
-        } else if (idx === state.unlockedStep + 1) {
-          if (confirm("先完成上一步的思考效果更好哦！确定现在解锁这一步吗？")) {
-            unlockStep(idx);
-          }
-        }
-      });
-      card.appendChild(head);
-
-      if (unlocked && isActive) {
-        const body = document.createElement("div");
-        body.className = "step-body";
-
-        if (step.prompt) {
-          const pBox = document.createElement("div");
-          pBox.className = "prompt-box";
-          pBox.innerHTML = `<strong>🤔 引导思考：</strong>${renderMath(step.prompt)}`;
-          body.appendChild(pBox);
-        }
-
-        // Checkpoint interactive question
-        if (step.checkpoint && step.checkpoint.options) {
-          const cp = document.createElement("div");
-          cp.className = "checkpoint-box";
-          cp.innerHTML = `<div class="checkpoint-q">🧩 ${renderMath(step.checkpoint.question)}</div>`;
-          const fb = document.createElement("div");
-          fb.className = "feedback-box";
-
-          step.checkpoint.options.forEach((opt, oIdx) => {
-            const ob = document.createElement("button");
-            ob.className = "opt-btn";
-            ob.innerHTML = renderMath(opt.label);
-            ob.addEventListener("click", () => {
-              cp.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
-              ob.classList.add(opt.correct ? "correct" : "wrong");
-              fb.className = "feedback-box show " + (opt.correct ? "ok" : "err");
-              fb.innerHTML = (opt.correct ? "✅ " : "💡 ") + renderMath(opt.feedback);
-              if (opt.correct) {
-                state.solvedCheckpoints[step.id] = true;
-                const rev = body.querySelector(".reveal-box");
-                if (rev) rev.style.display = "block";
-              }
-            });
-            cp.appendChild(ob);
-          });
-          cp.appendChild(fb);
-          body.appendChild(cp);
-        }
-
-        // Hint Box
-        if (step.hint) {
-          const hBox = document.createElement("div");
-          hBox.className = "hint-box" + (state.hintsShown[step.id] ? " show" : "");
-          hBox.innerHTML = `<strong>💡 锦囊提示：</strong>${renderMath(step.hint)}`;
-          body.appendChild(hBox);
-        }
-
-        // Reveal summary (shown once checkpoint solved or if step already passed)
-        if (step.revealText) {
-          const rBox = document.createElement("div");
-          rBox.className = "reveal-box";
-          const showRev = !step.checkpoint || state.solvedCheckpoints[step.id] || idx < state.unlockedStep;
-          rBox.style.display = showRev ? "block" : "none";
-          rBox.innerHTML = `<strong>📌 本步发现：</strong>${renderMath(step.revealText)}`;
-          body.appendChild(rBox);
-        }
-
-        // Footer Actions
-        const footer = document.createElement("div");
-        footer.className = "step-footer";
-        const leftBtns = document.createElement("div");
-        leftBtns.style.display = "flex"; leftBtns.style.gap = "6px";
-        if (step.hint) {
-          const hb = document.createElement("button");
-          hb.className = "btn btn-sm";
-          hb.textContent = state.hintsShown[step.id] ? "收起提示" : "💡 看一点提示";
-          hb.onclick = () => {
-            state.hintsShown[step.id] = !state.hintsShown[step.id];
-            renderStepsTab();
-          };
-          leftBtns.appendChild(hb);
-        }
-        const sb = document.createElement("button");
-        sb.className = "btn btn-sm";
-        sb.textContent = "🔊 听本步语音";
-        sb.onclick = () => voiceEngine.speakText(step.narration || step.prompt, step.audioDataUri);
-        leftBtns.appendChild(sb);
-        footer.appendChild(leftBtns);
-
-        if (idx < totalSteps - 1) {
-          const nb = document.createElement("button");
-          nb.className = "btn btn-sm btn-primary";
-          nb.textContent = "我懂了，解锁下一步 →";
-          nb.onclick = () => unlockStep(idx + 1);
-          footer.appendChild(nb);
-        } else {
-          const fb = document.createElement("button");
-          fb.className = "btn btn-sm btn-success";
-          fb.textContent = "🎉 完成！查看多种解法对比 →";
-          fb.onclick = () => {
-            state.methodsUnlocked = true;
-            switchTab("methods");
-          };
-          footer.appendChild(fb);
-        }
-        body.appendChild(footer);
-        card.appendChild(body);
-      }
-
-      container.appendChild(card);
+    // Horizontal Step Pill Bar
+    const pillRow = document.createElement("div");
+    pillRow.className = "step-pills-row";
+    (LESSON.steps || []).forEach((s, idx) => {
+      const unlocked = state.methodsUnlocked || idx <= state.unlockedStep;
+      const isDone = state.methodsUnlocked || idx < state.unlockedStep || state.solvedCheckpoints[s.id];
+      const pb = document.createElement("button");
+      pb.className = "step-pill" + (idx === state.activeStep ? " active" : "") + (isDone ? " done" : "") + (!unlocked ? " locked" : "");
+      pb.textContent = unlocked ? `第 ${idx + 1} 步` : `🔒 第 ${idx + 1} 步`;
+      pb.disabled = !unlocked;
+      pb.onclick = () => {
+        state.activeStep = idx;
+        renderStepsTab();
+        updateProgressUI();
+        if (engineInstance) engineInstance.render();
+      };
+      pillRow.appendChild(pb);
     });
+    container.appendChild(pillRow);
+
+    // Single-Focus Active Step Card
+    const step = (LESSON.steps || [])[state.activeStep];
+    if (!step) return;
+    const card = document.createElement("div");
+    card.className = "active-step-card";
+    card.innerHTML = `<div class="active-step-title">
+      <span>第 ${state.activeStep + 1} 步：${escapeHtml(step.title)}</span>
+      <button class="btn btn-sm" id="btnStepVoiceInline">🔊 听本步</button>
+    </div>`;
+    card.querySelector("#btnStepVoiceInline").onclick = () => voiceEngine.speakText(step.narration || step.prompt, step.audioDataUri);
+
+    if (step.prompt) {
+      const pBox = document.createElement("div");
+      pBox.className = "prompt-box";
+      pBox.innerHTML = renderMath(step.prompt);
+      card.appendChild(pBox);
+    }
+
+    if (step.checkpoint && step.checkpoint.options) {
+      const cp = document.createElement("div");
+      cp.className = "checkpoint-box";
+      cp.innerHTML = `<div class="checkpoint-q">🧩 ${renderMath(step.checkpoint.question)}</div>`;
+      const fb = document.createElement("div");
+      fb.className = "feedback-box";
+      step.checkpoint.options.forEach(opt => {
+        const ob = document.createElement("button");
+        ob.className = "opt-btn";
+        ob.innerHTML = renderMath(opt.label);
+        ob.onclick = () => {
+          cp.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
+          ob.classList.add(opt.correct ? "correct" : "wrong");
+          fb.className = "feedback-box show " + (opt.correct ? "ok" : "err");
+          fb.innerHTML = (opt.correct ? "✅ " : "💡 ") + renderMath(opt.feedback);
+          if (opt.correct) {
+            state.solvedCheckpoints[step.id] = true;
+            const rev = card.querySelector(".reveal-box");
+            if (rev) rev.style.display = "block";
+          }
+        };
+        cp.appendChild(ob);
+      });
+      cp.appendChild(fb);
+      card.appendChild(cp);
+    }
+
+    if (step.hint) {
+      const hBox = document.createElement("div");
+      hBox.className = "hint-box" + (state.hintsShown[step.id] ? " show" : "");
+      hBox.innerHTML = `<strong>💡 锦囊提示：</strong>${renderMath(step.hint)}`;
+      card.appendChild(hBox);
+    }
+
+    if (step.revealText) {
+      const rBox = document.createElement("div");
+      rBox.className = "reveal-box";
+      const showRev = state.methodsUnlocked || !step.checkpoint || state.solvedCheckpoints[step.id] || state.activeStep < state.unlockedStep;
+      rBox.style.display = showRev ? "block" : "none";
+      rBox.innerHTML = `<strong>📌 本步发现：</strong>${renderMath(step.revealText)}`;
+      card.appendChild(rBox);
+    }
+
+    const footer = document.createElement("div");
+    footer.className = "step-footer";
+    const leftBtns = document.createElement("div");
+    leftBtns.style.display = "flex"; leftBtns.style.gap = "6px";
+    if (state.activeStep > 0) {
+      const prevB = document.createElement("button");
+      prevB.className = "btn btn-sm"; prevB.textContent = "◀ 上一步";
+      prevB.onclick = () => {
+        state.activeStep--; renderStepsTab(); updateProgressUI();
+        if (engineInstance) engineInstance.render();
+      };
+      leftBtns.appendChild(prevB);
+    }
+    if (step.hint) {
+      const hb = document.createElement("button");
+      hb.className = "btn btn-sm"; hb.textContent = state.hintsShown[step.id] ? "收起提示" : "💡 看提示";
+      hb.onclick = () => { state.hintsShown[step.id] = !state.hintsShown[step.id]; renderStepsTab(); };
+      leftBtns.appendChild(hb);
+    }
+    footer.appendChild(leftBtns);
+
+    if (state.activeStep < totalSteps - 1) {
+      const nb = document.createElement("button");
+      nb.className = "btn btn-sm btn-primary";
+      nb.textContent = "我懂了，下一步 →";
+      nb.onclick = () => {
+        state.unlockedStep = Math.max(state.unlockedStep, state.activeStep + 1);
+        state.activeStep++;
+        updateProgressUI(); renderStepsTab(); renderMethodsTab(); renderTakeawayTab();
+        if (engineInstance) engineInstance.render();
+      };
+      footer.appendChild(nb);
+    } else {
+      const fb = document.createElement("button");
+      fb.className = "btn btn-sm btn-success";
+      fb.textContent = "🎉 解题成功！看多种解法演示 →";
+      fb.onclick = () => unlockAllFreePace("methods");
+      footer.appendChild(fb);
+    }
+    card.appendChild(footer);
+    container.appendChild(card);
+
+    if (!state.methodsUnlocked) {
+      const du = document.createElement("div");
+      du.className = "direct-unlock-row";
+      du.innerHTML = `<button class="link-btn" id="btnDirectUnlock">已经想通了？直接解锁全部步骤与多种解法 →</button>`;
+      du.querySelector("#btnDirectUnlock").onclick = () => unlockAllFreePace("methods");
+      container.appendChild(du);
+    }
   }
 
-  function unlockStep(idx) {
-    state.unlockedStep = Math.max(state.unlockedStep, idx);
-    state.activeStep = idx;
-    updateProgressUI();
-    renderStepsTab();
-    renderMethodsTab();
-    renderTakeawayTab();
-    if (engineInstance) engineInstance.render();
+  function applyCurrentMethodVisual() {
+    updateStageOverlays();
+    if (!engineInstance) return;
+    const activeM = getActiveMethod();
+    const steps = normalizeMethodSteps(activeM);
+    const cur = state.activeMethodStep < steps.length ? steps[state.activeMethodStep] : null;
+    if (engineInstance.applyMethodStep) engineInstance.applyMethodStep(cur);
+    else engineInstance.render();
   }
 
   function renderMethodsTab() {
@@ -2302,25 +2309,26 @@
     container.innerHTML = "";
     const methods = LESSON.methods || [];
     if (!methods.length) {
-      container.innerHTML = `<div class="lock-overlay">本知识点以直觉理解与图谱建构为主，无需多解法矩阵。</div>`;
+      container.innerHTML = `<div class="lock-overlay">本知识点以概念探索为主，无需多解法对比。</div>`;
       return;
     }
     if (!state.methodsUnlocked) {
       container.innerHTML = `<div class="lock-overlay">
         <div style="font-size:28px;">🔒</div>
-        <strong>先走完「循序渐进引导」再对比多种解法哦！</strong>
-        <div style="font-size:12.5px;color:var(--ui-muted);">自己先动手推完一遍，再看「最易理解法 vs 考场最优解」收获翻倍！</div>
-        <button class="btn btn-sm" id="btnForceUnlockMethods">我已做完，直接解锁对比</button>
+        <strong>完成「① 闯关解题」后解锁多种解法动态演示！</strong>
+        <div style="font-size:13px;color:var(--ui-muted);">每一种解法都会像普通方法一样在画板上一步步动态演示，且解锁后可完全自由控制节奏。</div>
+        <button class="btn btn-sm btn-primary" id="btnForceUnlockMethods">我已经会了，立即解锁自由演示 →</button>
       </div>`;
-      container.querySelector("#btnForceUnlockMethods").onclick = () => {
-        state.unlockedStep = totalSteps - 1;
-        state.methodsUnlocked = true;
-        updateProgressUI(); renderStepsTab(); renderMethodsTab(); renderTakeawayTab();
-        if (engineInstance) engineInstance.render();
-      };
+      container.querySelector("#btnForceUnlockMethods").onclick = () => unlockAllFreePace("methods");
       return;
     }
 
+    const freeBanner = document.createElement("div");
+    freeBanner.className = "free-pace-banner";
+    freeBanner.innerHTML = `<span>🔓 已全部解锁 · 可自由点击任意解法和步骤调整学习节奏</span>`;
+    container.appendChild(freeBanner);
+
+    // Method Selector Cards
     const selRow = document.createElement("div");
     selRow.className = "method-selector";
     methods.forEach(m => {
@@ -2329,47 +2337,140 @@
       const tagCls = m.badgeColor === "indigo" ? "tag-indigo" : (m.badgeColor === "amber" ? "tag-amber" : "tag-emerald");
       btn.innerHTML = `<span class="method-tag ${tagCls}">${escapeHtml(m.tag)}</span><div style="font-weight:700;font-size:13px;">${escapeHtml(m.title)}</div>`;
       btn.onclick = () => {
+        voiceEngine.stop();
         state.activeMethodId = m.id;
+        state.activeMethodStep = 0;
         renderMethodsTab();
-        if (engineInstance) engineInstance.render();
+        applyCurrentMethodVisual();
       };
       selRow.appendChild(btn);
     });
     container.appendChild(selRow);
 
-    const activeM = methods.find(m => m.id === state.activeMethodId) || methods[0];
+    const activeM = getActiveMethod();
     if (activeM) {
-      const card = document.createElement("div");
-      card.className = "method-card";
-      card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <strong>${escapeHtml(activeM.title)}</strong>
-          <button class="btn btn-sm btn-primary" id="btnSpeakMethod">🔊 听这种解法讲解</button>
+      const steps = normalizeMethodSteps(activeM);
+      if (state.activeMethodStep > steps.length) state.activeMethodStep = 0;
+      const isOverview = state.activeMethodStep >= steps.length;
+
+      const demoBox = document.createElement("div");
+      demoBox.className = "method-demo-box";
+      demoBox.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong>${escapeHtml(activeM.tag)} · ${escapeHtml(activeM.title)}</strong>
+          <button class="btn btn-sm btn-primary" id="btnAutoPlayMethod">▶ 自动连播本解法</button>
         </div>
         <div style="font-size:13px;color:var(--ui-muted);">${renderMath(activeM.summary)}</div>
-        <ol class="method-steps">${(activeM.steps || []).map(s => `<li>${renderMath(s)}</li>`).join("")}</ol>
       `;
-      card.querySelector("#btnSpeakMethod").onclick = () => voiceEngine.speakText(activeM.narration || activeM.summary, activeM.audioDataUri);
-      container.appendChild(card);
+
+      // Free-Pace Step Pills
+      const mPills = document.createElement("div");
+      mPills.className = "method-step-pills";
+      steps.forEach((st, idx) => {
+        const b = document.createElement("button");
+        b.className = "mstep-pill" + (state.activeMethodStep === idx ? " active" : "");
+        b.textContent = `第 ${idx + 1} 步`;
+        b.onclick = () => {
+          voiceEngine.stop();
+          state.activeMethodStep = idx;
+          renderMethodsTab();
+          applyCurrentMethodVisual();
+        };
+        mPills.appendChild(b);
+      });
+      const ovBtn = document.createElement("button");
+      ovBtn.className = "mstep-pill" + (isOverview ? " active" : "");
+      ovBtn.textContent = "全图总览";
+      ovBtn.onclick = () => {
+        voiceEngine.stop();
+        state.activeMethodStep = steps.length;
+        renderMethodsTab();
+        applyCurrentMethodVisual();
+      };
+      mPills.appendChild(ovBtn);
+      demoBox.appendChild(mPills);
+
+      // Step Content Card
+      const contentCard = document.createElement("div");
+      contentCard.className = "mstep-content";
+      if (isOverview) {
+        contentCard.innerHTML = `<div style="font-weight:700;margin-bottom:6px;">📋 完整步骤总览</div>
+          <ol class="method-steps">${steps.map(s => `<li><strong>${escapeHtml(s.title)}：</strong>${renderMath(s.text)}</li>`).join("")}</ol>`;
+      } else {
+        const cur = steps[state.activeMethodStep];
+        contentCard.innerHTML = `<div style="font-weight:700;color:var(--ui-primary);margin-bottom:4px;">第 ${state.activeMethodStep + 1} / ${steps.length} 步 · ${escapeHtml(cur.title)}</div>
+          <div>${renderMath(cur.text)}</div>`;
+      }
+      demoBox.appendChild(contentCard);
+
+      // Pacing & Voice Navigation Bar
+      const navBar = document.createElement("div");
+      navBar.className = "mstep-nav-bar";
+      const prevBtn = document.createElement("button");
+      prevBtn.className = "btn btn-sm"; prevBtn.textContent = "◀ 上一步";
+      prevBtn.disabled = state.activeMethodStep === 0;
+      prevBtn.onclick = () => {
+        voiceEngine.stop();
+        state.activeMethodStep = Math.max(0, state.activeMethodStep - 1);
+        renderMethodsTab(); applyCurrentMethodVisual();
+      };
+
+      const speakBtn = document.createElement("button");
+      speakBtn.className = "btn btn-sm"; speakBtn.textContent = "🔊 听这一步";
+      speakBtn.onclick = () => {
+        if (isOverview) voiceEngine.speakText(activeM.narration || activeM.summary, activeM.audioDataUri);
+        else {
+          const cur = steps[state.activeMethodStep];
+          voiceEngine.speakText(cur.narration || cur.text, cur.audioDataUri);
+        }
+      };
+
+      const nextBtn = document.createElement("button");
+      nextBtn.className = "btn btn-sm btn-primary";
+      nextBtn.textContent = state.activeMethodStep >= steps.length - 1 ? (isOverview ? "回到第 1 步 ↺" : "全图总览 →") : "下一步 ▶";
+      nextBtn.onclick = () => {
+        voiceEngine.stop();
+        state.activeMethodStep = isOverview ? 0 : state.activeMethodStep + 1;
+        renderMethodsTab(); applyCurrentMethodVisual();
+      };
+      navBar.append(prevBtn, speakBtn, nextBtn);
+      demoBox.appendChild(navBar);
+
+      // Auto-play all steps of this method with synchronized canvas animations!
+      demoBox.querySelector("#btnAutoPlayMethod").onclick = () => {
+        const items = steps.map(s => ({ text: s.narration || s.text, audioDataUri: s.audioDataUri }));
+        voiceEngine.speakList(items, (idx) => {
+          state.activeMethodStep = idx;
+          renderMethodsTab();
+          applyCurrentMethodVisual();
+        });
+      };
+
+      container.appendChild(demoBox);
     }
 
-    // Comparison Matrix Table
-    const tblWrap = document.createElement("div");
-    tblWrap.innerHTML = `
-      <div style="font-weight:700;font-size:13px;margin:4px 0 6px;">📊 一张表看懂：什么时候用哪种方法？</div>
-      <table class="compare-table">
+    // Collapsible Comparison Table
+    const cmpWrap = document.createElement("div");
+    const cmpToggle = document.createElement("button");
+    cmpToggle.className = "btn btn-sm";
+    cmpToggle.textContent = state.showCompareTable ? "▲ 收起各解法优劣对比表" : "📊 查看各解法优劣对比表";
+    cmpToggle.onclick = () => { state.showCompareTable = !state.showCompareTable; renderMethodsTab(); };
+    cmpWrap.appendChild(cmpToggle);
+
+    if (state.showCompareTable) {
+      const tbl = document.createElement("div");
+      tbl.style.marginTop = "8px";
+      tbl.innerHTML = `<table class="compare-table">
         <thead><tr><th>解法</th><th>优点</th><th>避坑点</th><th>适用场景</th></tr></thead>
-        <tbody>
-          ${methods.map(m => `<tr>
-            <td><strong>${escapeHtml(m.tag)}</strong><br>${escapeHtml(m.title)}</td>
-            <td>${renderMath(m.pros || "")}</td>
-            <td>${renderMath(m.caution || "")}</td>
-            <td>${renderMath(m.bestFor || "")}</td>
-          </tr>`).join("")}
-        </tbody>
-      </table>
-    `;
-    container.appendChild(tblWrap);
+        <tbody>${methods.map(m => `<tr>
+          <td><strong>${escapeHtml(m.tag)}</strong><br>${escapeHtml(m.title)}</td>
+          <td>${renderMath(m.pros || "")}</td>
+          <td>${renderMath(m.caution || "")}</td>
+          <td>${renderMath(m.bestFor || "")}</td>
+        </tr>`).join("")}</tbody></table>`;
+      cmpWrap.appendChild(tbl);
+    }
+    container.appendChild(cmpWrap);
   }
 
   function renderTakeawayTab() {
@@ -2378,7 +2479,7 @@
     if (!state.methodsUnlocked) {
       container.innerHTML = `<div class="lock-overlay">
         <div style="font-size:28px;">🎯</div>
-        <strong>完成前面的思考步骤后解锁复盘卡与举一反三！</strong>
+        <strong>通关「① 闯关解题」后解锁口诀、避坑与举一反三！</strong>
       </div>`;
       return;
     }
@@ -2392,20 +2493,19 @@
     }
     if (tk.pitfalls && tk.pitfalls.length) {
       const pf = document.createElement("div");
-      pf.className = "method-card";
+      pf.className = "method-demo-box";
       pf.innerHTML = `<strong>⚠️ 高频避坑提醒</strong><ul class="pitfall-list">${tk.pitfalls.map(p => `<li>${renderMath(p)}</li>`).join("")}</ul>`;
       container.appendChild(pf);
     }
     if (tk.variantQuiz) {
       const qBox = document.createElement("div");
-      qBox.className = "method-card";
-      qBox.innerHTML = `<strong>🔁 举一反三小挑战</strong><div style="font-size:13.5px;">${renderMath(tk.variantQuiz.question)}</div>`;
+      qBox.className = "method-demo-box";
+      qBox.innerHTML = `<strong>🔁 举一反三小挑战</strong><div style="font-size:14px;">${renderMath(tk.variantQuiz.question)}</div>`;
       const fb = document.createElement("div");
       fb.className = "feedback-box";
       (tk.variantQuiz.options || []).forEach(opt => {
         const ob = document.createElement("button");
-        ob.className = "opt-btn";
-        ob.innerHTML = renderMath(opt.label);
+        ob.className = "opt-btn"; ob.innerHTML = renderMath(opt.label);
         ob.onclick = () => {
           qBox.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
           ob.classList.add(opt.correct ? "correct" : "wrong");
@@ -2418,7 +2518,6 @@
       container.appendChild(qBox);
     }
 
-    // Export Markdown Notes Button
     const copyBtn = document.createElement("button");
     copyBtn.className = "btn btn-primary";
     copyBtn.textContent = "📋 一键复制复盘笔记（Markdown）";
@@ -2427,19 +2526,16 @@
         `# ${LESSON.title}`,
         `- 学科/学段：${LESSON.subject} · ${(LESSON.grade && LESSON.grade.label) || ""}`,
         `- 题目/主题：${(LESSON.problem && LESSON.problem.statement) || ""}`,
-        ``,
-        `## 核心口诀`,
-        tk.mantra || "",
-        ``,
-        `## 易错避坑`,
-        ...(tk.pitfalls || []).map(p => `- ${p}`),
-        ``,
-        `## 多解法总结`,
-        ...(LESSON.methods || []).map(m => `### [${m.tag}] ${m.title}\n${m.summary}\n` + (m.steps || []).map((s, i) => `${i + 1}. ${s}`).join("\n"))
+        ``, `## 核心口诀`, tk.mantra || "", ``, `## 易错避坑`,
+        ...(tk.pitfalls || []).map(p => `- ${p}`), ``, `## 多解法总结`,
+        ...(LESSON.methods || []).map(m => {
+          const st = normalizeMethodSteps(m);
+          return `### [${m.tag}] ${m.title}\n${m.summary}\n` + st.map((s, i) => `${i + 1}. ${s.title}：${s.text}`).join("\n");
+        })
       ].join("\n");
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(md).then(() => {
-          copyBtn.textContent = "✅ 已复制到剪贴板，可直接粘贴到错题本！";
+          copyBtn.textContent = "✅ 已复制，可直接粘贴到错题本！";
           setTimeout(() => { copyBtn.textContent = "📋 一键复制复盘笔记（Markdown）"; }, 2200);
         });
       }
@@ -2453,21 +2549,48 @@
     document.getElementById("tabSteps").style.display = tabName === "steps" ? "flex" : "none";
     document.getElementById("tabMethods").style.display = tabName === "methods" ? "flex" : "none";
     document.getElementById("tabTakeaway").style.display = tabName === "takeaway" ? "flex" : "none";
-    if (engineInstance) engineInstance.render();
+    updateStageOverlays();
+    updateQuickstartHighlight();
+    if (tabName === "methods" && state.methodsUnlocked) applyCurrentMethodVisual();
+    else if (engineInstance) engineInstance.render();
   }
 
   /* ===================== 8. Wire Events & Boot ===================== */
+  document.getElementById("btnCloseQuickstart").addEventListener("click", () => {
+    document.getElementById("quickstartBar").style.display = "none";
+  });
+
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
 
   document.getElementById("btnSpeakCurrent").addEventListener("click", () => {
     if (voiceEngine.isPlaying()) { voiceEngine.stop(); return; }
+    if (state.activeTab === "methods" && state.methodsUnlocked) {
+      const activeM = getActiveMethod();
+      const steps = normalizeMethodSteps(activeM);
+      if (state.activeMethodStep < steps.length) {
+        const cur = steps[state.activeMethodStep];
+        voiceEngine.speakText(cur.narration || cur.text, cur.audioDataUri);
+      } else if (activeM) {
+        voiceEngine.speakText(activeM.narration || activeM.summary, activeM.audioDataUri);
+      }
+      return;
+    }
     const step = (LESSON.steps || [])[state.activeStep];
     if (step) voiceEngine.speakText(step.narration || step.prompt, step.audioDataUri);
   });
 
   document.getElementById("btnSpeakAll").addEventListener("click", () => {
+    if (state.activeTab === "methods" && state.methodsUnlocked) {
+      const activeM = getActiveMethod();
+      const steps = normalizeMethodSteps(activeM);
+      voiceEngine.speakList(
+        steps.map(s => ({ text: s.narration || s.text, audioDataUri: s.audioDataUri })),
+        (idx) => { state.activeMethodStep = idx; renderMethodsTab(); applyCurrentMethodVisual(); }
+      );
+      return;
+    }
     const items = (LESSON.steps || []).slice(0, state.unlockedStep + 1).map(s => ({
       text: s.narration || s.prompt, audioDataUri: s.audioDataUri
     }));
@@ -2476,25 +2599,15 @@
 
   document.getElementById("btnStopVoice").addEventListener("click", () => voiceEngine.stop());
 
-  document.querySelectorAll(".speed-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.speechRate = parseFloat(btn.dataset.rate);
-      document.querySelectorAll(".speed-btn").forEach(b => b.classList.toggle("active", b === btn));
-    });
+  document.getElementById("btnSpeedCycle").addEventListener("click", (e) => {
+    speedIdx = (speedIdx + 1) % speedCycle.length;
+    state.speechRate = speedCycle[speedIdx];
+    e.target.textContent = state.speechRate.toFixed(2).replace(/\.00$/, ".0") + "x";
   });
 
   // Boot chosen visual engine
   const eng = (LESSON.visual && LESSON.visual.engine) || "geometry2d";
   const engCfg = (LESSON.visual && LESSON.visual.config) || {};
-  const titleMap = {
-    geometry2d: "📐 类 GeoGebra 动态几何画板",
-    elementary_manipulative: "🧩 小学数形结合交互学具",
-    physics_sim: "⚡ 中学物理动态实验台",
-    chemistry_lab: "🧪 化学微观粒子与平衡实验室",
-    concept_map: "🧠 交互式概念图谱"
-  };
-  document.getElementById("stageTitle").textContent = titleMap[eng] || "🧭 交互探索画板";
-
   if (eng === "geometry2d") engineInstance = createGeometry2DEngine(engCfg);
   else if (eng === "elementary_manipulative") engineInstance = createElementaryEngine(engCfg);
   else if (eng === "physics_sim") engineInstance = createPhysicsEngine(engCfg);

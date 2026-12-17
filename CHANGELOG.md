@@ -10,9 +10,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Planned Roadmap
-- **`v1.1.0`**: 新增高中解析几何“双曲线渐近线与抛物线准线焦点弦”预置示例、初中几何“将军饮马与动态翻折”示例、以及可选接入豆包语音/OpenAI TTS 的可扩展语音插件接口。
-- **`v1.2.0`**: 新增本地错题本自动归档工具与多轮学情画像（按学生常错知识点自适应出变式题）。
-- **`v1.3.0`**: 新增 3D 立体几何旋转视角轻量引擎（纯 Canvas 零 CDN 投影渲染）与化学滴定 pH 曲线交互实验。
+- **`v1.2.0`**: 新增高中解析几何“双曲线渐近线与抛物线准线焦点弦”预置示例、初中几何“将军饮马与动态翻折”示例、以及可选接入豆包语音/OpenAI TTS 的可扩展语音插件接口。
+- **`v1.3.0`**: 新增本地错题本自动归档工具、3D 立体几何旋转视角轻量引擎与化学滴定 pH 曲线交互实验。
+
+---
+
+## [1.1.0] - 2026-12-17
+
+### Added & Improved
+- **Visual Clarity & Zero-Confusion Onboarding (`interactive-board-template.html`)**:
+  - Added a dismissible **3-step Quick-Start Guide Bar** (`① 左图拖一拖 ➜ ② 右侧闯关听讲解 ➜ ③ 通关后自由看多解法动态演示`) that highlights the student's current phase.
+  - Replaced the cluttered multi-card step accordion with a **Single-Focus Active Step Card** + horizontal step pill bar (`第 1 步`, `第 2 步`...) and streamlined floating canvas zoom/reset controls.
+  - Streamlined the voice bar into `🔊 听本步讲解` / `▶ 连播` / cycling speed button (`1.0x → 1.25x → 0.85x`) and added a direct unlock link (`已经想通了？直接解锁全部步骤与多种解法 →`).
+- **Free-Paced Interactive Canvas Demonstrations for Every Solution Method**:
+  - Once unlocked, the UI enters **Free-Pace Mode (`🔓 已全部解锁 · 可自由点击任意解法和步骤调整学习节奏`)** with zero step locks or confirm prompts.
+  - Added `normalizeMethodSteps()` supporting rich per-method visual step objects (`title`, `text`, `narration`, `canvasCaption`, `showElements`, `highlightElements`, `focusPoint`, `simState`) with an on-canvas demonstration banner, free step pills (`第 1 步 ... 全图总览`), and **`▶ 自动连播本解法`** (advancing steps & animating the canvas in sync with teacher voice!).
+  - Added `applyMethodStep()` visual synchronization across `geometry2d` (smooth point tweening + glowing highlights), `elementary_manipulative`, `physics_sim` (smooth slider tween + pulsing component highlight rings), `chemistry_lab` (live reaction disturbance triggers), and `concept_map`.
+- **Scripts, Examples & One-Click Skill Updaters**:
+  - Updated `validate_lesson.py` and `tts_synthesizer.py` to validate, guardrail-scan, and synthesize voice for rich dict-based `methods[*].steps`.
+  - Upgraded all 4 K12 demos (`examples/01..04`) with per-method interactive canvas step demonstrations and rebuilt `demo.html`.
+  - Added `installers/update.ps1` and `installers/update.sh` for one-click updating across WorkBuddy, Antigravity, Codex, CodeBuddy, Claude Code, and Cursor.
 
 ---
 

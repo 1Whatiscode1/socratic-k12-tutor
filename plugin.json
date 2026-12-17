@@ -1,6 +1,6 @@
 {
   "name": "socratic-k12-tutor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "苏格拉底式 K12 全科智能助学 Skill 插件：自动区分题目与知识点、严格守住学段防超纲红线、循序渐进绝不直出答案、配备类 GeoGebra 动态交互画板与混合语音讲解，支持多解法对比（最易理解法 vs 考场最优解）。",
   "author": {
     "name": "1Whatiscode1",

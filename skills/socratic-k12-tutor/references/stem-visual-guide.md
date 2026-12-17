@@ -108,11 +108,26 @@
       "caution": "解答题若用 $S=b^2\\tan\\frac{\\theta}{2}$ 需先用余弦定理与定义两行推证，不可直接甩结论",
       "bestFor": "高考综合题同时考察焦点三角形张角、离心率范围与面积",
       "steps": [
-        "由椭圆定义 $|PF_1|+|PF_2|=2a=10$ 及余弦定理可推得 $S = b^2\\tan\\frac{\\theta}{2}$。",
-        "当 $P$ 位于短轴端点 $(0,\\pm 4)$ 时，$|PF_1|=|PF_2|=a=5$，此时张角 $\\theta$ 最大。",
-        "同时满足 $|y_P|_{\\max}=b=4$，故 $S_{\\max} = bc = 4 \\times 3 = 12$（记作焦点三角形最大面积 $bc$）。"
+        {
+          "title": "写推论：建立 S 与张角 θ 的公式",
+          "text": "由定义 $|PF_1|+|PF_2|=2a$ 及余弦定理推得 $S = b^2\\tan\\frac{\\theta}{2}$。",
+          "narration": "第一步，把椭圆第一定义和余弦定理连起来，可以推出焦点三角形面积等于 b 平方乘以二分之西塔的正切。",
+          "canvasCaption": "聚焦顶角 θ = ∠F₁PF₂ 与切线几何结构",
+          "showElements": ["poly_PF1F2", "ang_P"],
+          "highlightElements": ["ang_P"],
+          "focusPoint": { "id": "P", "theta": 0.85 }
+        },
+        {
+          "title": "找极值：P 到短轴端点时张角与面积同时最大",
+          "text": "当 $P$ 移至短轴端点 $(0,\\pm 4)$ 时，$|PF_1|=|PF_2|=a$，张角 $\\theta$ 最大，故 $S_{\\max} = bc = 12$。",
+          "narration": "第二步，拖动点 P 到短轴端点，此时两边对称相等，张角达到最大，面积也同时达到最大值 b 乘 c 等于 12。",
+          "canvasCaption": "动点 P 移至短轴端点 (0, 4)，张角与面积齐达极大",
+          "showElements": ["poly_PF1F2", "ang_P", "tan_P"],
+          "highlightElements": ["P", "ang_P"],
+          "focusPoint": { "id": "P", "theta": 1.5708 }
+        }
       ],
-      "narration": "再看考场提速的通法：在焦点三角形里，面积不仅等于 b c 对应的最大高乘底的一半，还和张角有关，当点 P 在短轴端点时，张角和面积同时达到最大，最大面积就是 b 乘 c 等于 12。做选填题可以直接秒，做大题按底乘高除以二写出两步就能拿满分！"
+      "narration": "再看考场提速的通法：在焦点三角形里，面积等于 b 平方乘以二分之西塔的正切，当点 P 在短轴端点时，张角和面积同时达到最大，最大面积就是 b 乘 c 等于 12。"
     }
   ],
   "takeaway": {
@@ -171,3 +186,20 @@
 ### 5. `concept_map`（全科交互概念图谱）
 - `nodes`: `[{ "id", "label", "group", "summary", "detail", "example", "visibleFromStep", "x", "y" }]`
 - `edges`: `[{ "from", "to", "label" }]`
+
+---
+
+## 五、多解法分步画板演示字段（`v1.1` · 强烈推荐）
+
+为了让「最易理解法」「考场最优解」「稳健通法」**每一种都能像主流程一样在画板上分步演示**，`methods[*].steps` 推荐写成对象数组：
+- `title`：简短步骤名（如 `作高转化面积`）
+- `text`：本步精简说明（支持 `$...$` 数学公式）
+- `narration`：自然口语老师讲稿（不含原始 `\frac` 等代码）
+- `canvasCaption`：画板顶部同步横幅提示语
+- `showElements` / `highlightElements`（`geometry2d`）：本步要展示/高亮发光的元素或点 `id` 数组
+- `focusPoint`（`geometry2d`）：自动平滑移动动点到关键几何位置，例如 `{ "id": "P", "theta": 1.5708 }`
+- `simState`（学具/物理/化学引擎）：
+  - `elementary_manipulative`：`{ "rabbits": 5 }` / `{ "guessUnit": 12 }`
+  - `physics_sim`：`{ "sliderRatio": 0.85, "highlightComponent": "V1" }`（支持 `"R1"|"R2"|"A"|"V1"|"V2"|"U"`）
+  - `chemistry_lab`：`{ "action": "temp_up" }`（支持 `"reset"|"conc_up"|"temp_up"|"pressure_up"|"catalyst"`）
+

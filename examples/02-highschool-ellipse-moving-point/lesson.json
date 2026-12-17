@@ -42,14 +42,14 @@
         { "id": "M", "type": "midpoint", "a": "P", "b": "F2", "label": "M(PF₂中点)", "color": "#9333ea", "trace": true, "visibleFromStep": 2 }
       ],
       "elements": [
-        { "type": "polygon", "points": ["P", "F1", "F2"], "fill": "rgba(37, 99, 235, 0.13)", "stroke": "rgba(37, 99, 235, 0.4)", "visibleFromStep": 1 },
-        { "type": "segment", "from": "P", "to": "F1", "color": "#f97316", "width": 2.2, "label": "PF₁", "visibleFromStep": 0 },
-        { "type": "segment", "from": "P", "to": "F2", "color": "#f97316", "width": 2.2, "label": "PF₂", "visibleFromStep": 0 },
-        { "type": "segment", "from": "F1", "to": "F2", "color": "#dc2626", "width": 2.0, "visibleFromStep": 0 },
-        { "type": "dashed_segment", "from": "P", "to": "H", "color": "#059669", "width": 2.2, "label": "高 |y_P|", "visibleFromStep": 1, "methodIds": ["intuitive", "parametric"] },
-        { "type": "right_angle", "vertex": "H", "ref": "P", "color": "#059669", "visibleFromStep": 1, "methodIds": ["intuitive", "parametric"] },
-        { "type": "angle_arc", "a": "F1", "vertex": "P", "c": "F2", "color": "#9333ea", "visibleFromStep": 2, "methodIds": ["optimal"] },
-        { "type": "tangent_ellipse", "point": "P", "a": "a", "b": "b", "color": "#9333ea", "visibleFromStep": 2, "methodIds": ["optimal"] }
+        { "id": "poly_PF1F2", "type": "polygon", "points": ["P", "F1", "F2"], "fill": "rgba(37, 99, 235, 0.13)", "stroke": "rgba(37, 99, 235, 0.4)", "visibleFromStep": 1 },
+        { "id": "seg_PF1", "type": "segment", "from": "P", "to": "F1", "color": "#f97316", "width": 2.2, "label": "PF₁", "visibleFromStep": 0 },
+        { "id": "seg_PF2", "type": "segment", "from": "P", "to": "F2", "color": "#f97316", "width": 2.2, "label": "PF₂", "visibleFromStep": 0 },
+        { "id": "seg_F1F2", "type": "segment", "from": "F1", "to": "F2", "color": "#dc2626", "width": 2.0, "visibleFromStep": 0 },
+        { "id": "seg_PH", "type": "dashed_segment", "from": "P", "to": "H", "color": "#059669", "width": 2.2, "label": "高 |y_P|", "visibleFromStep": 1, "methodIds": ["intuitive", "parametric"] },
+        { "id": "ra_H", "type": "right_angle", "vertex": "H", "ref": "P", "color": "#059669", "visibleFromStep": 1, "methodIds": ["intuitive", "parametric"] },
+        { "id": "ang_P", "type": "angle_arc", "a": "F1", "vertex": "P", "c": "F2", "color": "#9333ea", "visibleFromStep": 2, "methodIds": ["optimal"] },
+        { "id": "tan_P", "type": "tangent_ellipse", "point": "P", "a": "a", "b": "b", "color": "#9333ea", "visibleFromStep": 2, "methodIds": ["optimal"] }
       ],
       "measurements": [
         { "label": "|PF₁|", "expr": "dist(P, F1)", "decimals": 2, "visibleFromStep": 0 },
@@ -157,10 +157,33 @@
       "caution": "须明确点出 $P$ 不能在长轴端点 $( \\pm a, 0 )$，否则构不成三角形",
       "bestFor": "所有直接求焦点三角形面积最值的选择填空与大题第一问",
       "steps": [
-        "由 $\\frac{x^2}{25}+\\frac{y^2}{16}=1$ 得 $a=5, b=4, c=\\sqrt{a^2-b^2}=3$，故 $|F_1F_2|=2c=6$。",
-        "过 $P$ 作 $PH \\perp x$ 轴，则 $S_{\\triangle PF_1F_2} = \\frac{1}{2} \\cdot |F_1F_2| \\cdot |y_P| = 3|y_P|$。",
-        "因为 $P$ 在椭圆上，所以 $0 < |y_P| \\le b = 4$，当且仅当 $P(0, \\pm 4)$ 时取等。",
-        "故 $S_{\\max} = 3 \\times 4 = 12$（即通式 $S_{\\max} = bc$）。"
+        {
+          "title": "锁定固定底边 |F₁F₂| = 2c",
+          "text": "由 $\\frac{x^2}{25}+\\frac{y^2}{16}=1$ 得 $a=5, b=4, c=\\sqrt{a^2-b^2}=3$，所以底边 $|F_1F_2|=2c=6$ 永远不变。",
+          "narration": "第一步，先盯住底边 F 1 F 2。由 a 等于 5、b 等于 4 算出 c 等于 3，所以底边长度永远固定在 6。",
+          "canvasCaption": "高亮固定底边 F₁F₂ = 2c = 6",
+          "showElements": ["seg_F1F2", "poly_PF1F2"],
+          "highlightElements": ["seg_F1F2", "F1", "F2"],
+          "focusPoint": { "id": "P", "theta": 0.72 }
+        },
+        {
+          "title": "作垂线 PH，把面积写成 3|y_P|",
+          "text": "过 $P$ 作 $PH \\perp x$ 轴，则 $S_{\\triangle PF_1F_2} = \\frac{1}{2} \\cdot |F_1F_2| \\cdot |y_P| = 3|y_P|$。",
+          "narration": "第二步，过点 P 向 x 轴作绿色垂线 P H，三角形的高就是点 P 纵坐标的绝对值，面积直接写成 3 倍 y P 绝对值。",
+          "canvasCaption": "作辅助线 PH ⊥ x 轴，高亮垂线段（即三角形的高）",
+          "showElements": ["poly_PF1F2", "seg_PH", "ra_H", "H"],
+          "highlightElements": ["seg_PH", "ra_H"],
+          "focusPoint": { "id": "P", "theta": 1.05 }
+        },
+        {
+          "title": "把 P 移至短轴端点，高达到最大 b = 4",
+          "text": "因为 $P$ 在椭圆上，$0 < |y_P| \\le b = 4$，当 $P$ 移到短轴端点 $(0, 4)$ 或 $(0, -4)$ 时，$S_{\\max} = 3 \\times 4 = 12$。",
+          "narration": "第三步，把点 P 移到正上方短轴端点 0 comma 4，此时绿色的高达到最大 b 等于 4，最大面积 3 乘 4 等于 12！",
+          "canvasCaption": "动点 P 到达短轴端点 (0, 4)，高 |y_P| = 4，面积最大 S = 12",
+          "showElements": ["poly_PF1F2", "seg_PH", "ra_H", "H"],
+          "highlightElements": ["P", "poly_PF1F2", "seg_PH"],
+          "focusPoint": { "id": "P", "theta": 1.5708 }
+        }
       ],
       "narration": "第一种最易理解法，就是底定高动法。底边 F 1 F 2 永远等于 2 c 也就是 6，高就是点 P 纵坐标绝对值。因为椭圆最高到 b 等于 4，所以最大面积直接就是二分之一乘 6 乘 4 等于 12，三行就能拿满分！"
     },
@@ -174,10 +197,33 @@
       "caution": "解答大题中不可直接甩 $S=b^2\\tan\\frac{\\theta}{2}$，必须先写两行余弦定理配平推导过程",
       "bestFor": "高考中高档综合题（同步考察焦点三角形角度、离心率范围与面积）",
       "steps": [
-        "设 $|PF_1|=r_1, |PF_2|=r_2, \\angle F_1PF_2=\\theta$，由定义 $r_1+r_2=2a$。",
-        "余弦定理：$4c^2 = r_1^2+r_2^2-2r_1r_2\\cos\\theta = (r_1+r_2)^2 - 2r_1r_2(1+\\cos\\theta)$。",
-        "化简得 $r_1r_2 = \\frac{2b^2}{1+\\cos\\theta}$，代入面积公式得 $S = \\frac{1}{2}r_1r_2\\sin\\theta = b^2\\tan\\frac{\\theta}{2}$。",
-        "由均值不等式 $r_1r_2 \\le a^2$（当且仅当 $r_1=r_2=a$ 即短轴端点取等）知 $\\cos\\theta$ 最小、$\\theta$ 最大，此时 $\\tan\\frac{\\theta}{2}=\\frac{c}{b}$，故 $S_{\\max} = bc = 12$。"
+        {
+          "title": "聚焦两焦半径与顶角 θ",
+          "text": "设 $|PF_1|=r_1, |PF_2|=r_2, \\angle F_1PF_2=\\theta$，由第一定义知 $r_1+r_2=2a=10$。",
+          "narration": "第一步，先在图上标出两条橙色焦半径 r 1 和 r 2，以及它们夹着的紫色顶角西塔。",
+          "canvasCaption": "聚焦两条焦半径 PF₁、PF₂ 与顶角 θ = ∠F₁PF₂",
+          "showElements": ["poly_PF1F2", "ang_P"],
+          "highlightElements": ["seg_PF1", "seg_PF2", "ang_P"],
+          "focusPoint": { "id": "P", "theta": 0.78 }
+        },
+        {
+          "title": "余弦定理推出面积公式 S = b²·tan(θ/2)",
+          "text": "由 $4c^2 = (r_1+r_2)^2 - 2r_1r_2(1+\\cos\\theta)$ 得 $r_1r_2 = \\frac{2b^2}{1+\\cos\\theta}$，代入面积式得 $S = b^2\\tan\\frac{\\theta}{2}$。",
+          "narration": "第二步，结合余弦定理和三角半角公式，可以直接推出焦点三角形面积 S 等于 b 平方乘以二分之西塔的正切，把面积和张角绑定在了一起！",
+          "canvasCaption": "面积与顶角 θ 单调正相关：θ 越大，面积 S 越大",
+          "showElements": ["poly_PF1F2", "ang_P"],
+          "highlightElements": ["ang_P", "poly_PF1F2"],
+          "focusPoint": { "id": "P", "theta": 1.15 }
+        },
+        {
+          "title": "P 移到短轴端点，张角与面积双双取最大",
+          "text": "由 $r_1r_2 \\le a^2$（$r_1=r_2=a$ 取等）知当 $P$ 在短轴端点 $(0,\\pm 4)$ 时，顶角 $\\theta$ 最大且 $S_{\\max} = bc = 12$。",
+          "narration": "第三步，当点 P 移动到正上方短轴端点时，两边对称相等，顶角西塔和三角形面积同时冲到最大值，S max 直接等于 b 乘 c 等于 12！",
+          "canvasCaption": "P 在短轴端点 (0, 4)：对称切线水平，∠F₁PF₂ 最大，S = bc = 12",
+          "showElements": ["poly_PF1F2", "ang_P", "tan_P"],
+          "highlightElements": ["P", "ang_P", "tan_P"],
+          "focusPoint": { "id": "P", "theta": 1.5708 }
+        }
       ],
       "narration": "第二种考场最优联动法，把定义和余弦定理结合起来，可以推导出著名的焦点三角形面积公式：S 等于 b 平方乘以二分之西塔的正切。它不仅能秒算面积最大值等于 b 乘 c，还能顺手判断是否存在直角焦点三角形，是高考圆锥曲线的核心武器！"
     },
@@ -191,9 +237,33 @@
       "caution": "记得标明 $\\sin\\varphi \\ne 0$（排除长轴端点）",
       "bestFor": "动点到任意定直线距离最值、动点坐标线性组合最值",
       "steps": [
-        "设动点参数坐标 $P(5\\cos\\varphi, 4\\sin\\varphi)$，其中 $\\varphi \\in (0, 2\\pi)$ 且 $\\varphi \\ne \\pi$。",
-        "直接代入面积式：$S = \\frac{1}{2} \\cdot 6 \\cdot |4\\sin\\varphi| = 12|\\sin\\varphi|$。",
-        "因为 $|\\sin\\varphi| \\le 1$，当 $\\varphi = \\frac{\\pi}{2}$ 或 $\\frac{3\\pi}{2}$ 即 $P(0, \\pm 4)$ 时，$S_{\\max} = 12$。"
+        {
+          "title": "用离心角 φ 参数化动点 P",
+          "text": "设椭圆上任意动点 $P(5\\cos\\varphi, 4\\sin\\varphi)$，其中 $\\varphi \\in (0, 2\\pi)$ 且 $\\varphi \\ne \\pi$。",
+          "narration": "第一步，用参数角 phi 来表示椭圆上的动点 P，横坐标 5 cos phi，纵坐标 4 sin phi。",
+          "canvasCaption": "参数坐标 P(5 cos φ, 4 sin φ) 沿椭圆光滑滑动",
+          "showElements": ["poly_PF1F2"],
+          "highlightElements": ["P"],
+          "focusPoint": { "id": "P", "theta": 0.6 }
+        },
+        {
+          "title": "代入面积式化简为 12|sin φ|",
+          "text": "将高 $|y_P| = |4\\sin\\varphi|$ 代入：$S = \\frac{1}{2} \\cdot 6 \\cdot |4\\sin\\varphi| = 12|\\sin\\varphi|$。",
+          "narration": "第二步，把纵坐标的绝对值代入面积公式，瞬间变成 12 乘 sin phi 的绝对值。",
+          "canvasCaption": "作高 PH，面积化为单变量函数 S = 12|sin φ|",
+          "showElements": ["poly_PF1F2", "seg_PH", "ra_H", "H"],
+          "highlightElements": ["seg_PH"],
+          "focusPoint": { "id": "P", "theta": 1.1 }
+        },
+        {
+          "title": "取 |sin φ| = 1 得最大面积 12",
+          "text": "当 $\\varphi = \\frac{\\pi}{2}$ 或 $\\frac{3\\pi}{2}$ 即 $P(0, \\pm 4)$ 时，$|\\sin\\varphi|_{\\max} = 1$，故 $S_{\\max} = 12$。",
+          "narration": "第三步，当 phi 等于二分之派时，sin phi 取最大值 1，点 P 正好落在 0 comma 4，最大面积 12！",
+          "canvasCaption": "φ = π/2 时 |sin φ| = 1，P 到达 (0, 4)，面积达 12",
+          "showElements": ["poly_PF1F2", "seg_PH", "ra_H", "H"],
+          "highlightElements": ["P", "poly_PF1F2"],
+          "focusPoint": { "id": "P", "theta": 1.5708 }
+        }
       ],
       "narration": "第三种是万能兜底的参数方程法：直接把点 P 写成 5 cos phi 和 4 sin phi。面积立刻化简为 12 乘 sin phi 的绝对值，最大值一眼就是 12！如果以后题目把底边换成一条斜直线，用这个方法同样轻松搞定！"
     }

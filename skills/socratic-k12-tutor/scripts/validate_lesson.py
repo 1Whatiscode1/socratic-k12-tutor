@@ -115,11 +115,34 @@ def validate_lesson_spec(lesson: Dict[str, Any]) -> Tuple[List[str], List[str]]:
             combined = " ".join(str(s.get(k) or "") for k in ("title", "prompt", "hint", "revealText", "narration"))
             texts_to_scan.append((f"steps[{idx}]", combined))
         for idx, m in enumerate(lesson.get("methods") or []):
-            # Skip explicitly isolated extension methods
+            # Validate method steps structure (either legacy string or rich v1.1 dict)
+            m_steps = m.get("steps") or []
+            step_texts: List[str] = []
+            for s_idx, ms in enumerate(m_steps):
+                if isinstance(ms, str):
+                    step_texts.append(ms)
+                elif isinstance(ms, dict):
+                    if not str(ms.get("text") or "").strip():
+                        errors.append(f"methods[{idx}].steps[{s_idx}] 为对象格式时缺少必填字段 text")
+                    ms_narr = str(ms.get("narration") or "")
+                    if "\\frac" in ms_narr or "\\sqrt" in ms_narr:
+                        warnings.append(
+                            f"methods[{idx}].steps[{s_idx}].narration 含有原始 LaTeX（如 \\frac/\\sqrt），建议改写为自然中文口语"
+                        )
+                    step_texts.append(
+                        " ".join(
+                            str(ms.get(k) or "")
+                            for k in ("title", "text", "narration", "canvasCaption")
+                        )
+                    )
+                else:
+                    errors.append(f"methods[{idx}].steps[{s_idx}] 必须是字符串或步骤对象")
+
+            # Skip explicitly isolated extension methods for guardrail scan
             tag = str(m.get("tag") or "")
             if "拓展" in tag:
                 continue
-            combined = " ".join([str(m.get("title") or ""), str(m.get("summary") or "")] + [str(x) for x in (m.get("steps") or [])])
+            combined = " ".join([str(m.get("title") or ""), str(m.get("summary") or "")] + step_texts)
             texts_to_scan.append((f"methods[{idx}]", combined))
 
         for loc, text in texts_to_scan:
@@ -127,8 +150,22 @@ def validate_lesson_spec(lesson: Dict[str, Any]) -> Tuple[List[str], List[str]]:
                 if _contains_forbidden_term(text, term):
                     errors.append(f"【防超纲告警】学段 `{grade_code}` 的 {loc} 出现了超纲方法关键词 '{term}'")
 
-    # 4. Multi-method comparison check
+    # 4. Multi-method comparison check (also validate method steps format even if grade has no forbidden terms)
     methods = lesson.get("methods") or []
+    if not forbidden:
+        for idx, m in enumerate(methods):
+            for s_idx, ms in enumerate(m.get("steps") or []):
+                if isinstance(ms, dict):
+                    if not str(ms.get("text") or "").strip():
+                        errors.append(f"methods[{idx}].steps[{s_idx}] 为对象格式时缺少必填字段 text")
+                    ms_narr = str(ms.get("narration") or "")
+                    if "\\frac" in ms_narr or "\\sqrt" in ms_narr:
+                        warnings.append(
+                            f"methods[{idx}].steps[{s_idx}].narration 含有原始 LaTeX（如 \\frac/\\sqrt），建议改写为自然中文口语"
+                        )
+                elif not isinstance(ms, str):
+                    errors.append(f"methods[{idx}].steps[{s_idx}] 必须是字符串或步骤对象")
+
     if mode == "problem":
         if len(methods) < 2:
             warnings.append("题目模式建议提供至少 2 种解法（标注「最易理解法」与「考场最优解」）")

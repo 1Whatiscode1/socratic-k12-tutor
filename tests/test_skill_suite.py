@@ -18,7 +18,7 @@ SCRIPTS_DIR = SKILL_DIR / "scripts"
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 from build_interactive_lesson import build_lesson_html  # noqa: E402
-from tts_synthesizer import clean_narration_text, recommend_voice  # noqa: E402
+from tts_synthesizer import clean_narration_text, enrich_lesson_with_tts, recommend_voice  # noqa: E402
 from validate_lesson import validate_lesson_spec, validate_rendered_html  # noqa: E402
 
 
@@ -49,6 +49,8 @@ class TestSkillStructure(unittest.TestCase):
             REPO_ROOT / "adapters" / "workbuddy" / "README.md",
             REPO_ROOT / "installers" / "install.ps1",
             REPO_ROOT / "installers" / "install.sh",
+            REPO_ROOT / "installers" / "update.ps1",
+            REPO_ROOT / "installers" / "update.sh",
         ]
         for path in required:
             self.assertTrue(path.exists(), f"Missing required file: {path}")
@@ -109,6 +111,39 @@ class TestPedagogicalGuardrails(unittest.TestCase):
         errs, _ = validate_lesson_spec(lesson)
         self.assertTrue(any("至少需要 2 步" in e for e in errs))
 
+    def test_rich_method_step_validation_and_guardrail(self) -> None:
+        lesson = self._base_lesson()
+        lesson["methods"][0]["steps"] = [
+            {
+                "title": "画图数脚",
+                "text": "先画 8 个圆圈，每只画 2 条腿。",
+                "narration": "先画 8 个圆圈，每只画 2 条腿。",
+                "canvasCaption": "假设全是小鸡",
+                "simState": {"rabbits": 0},
+            }
+        ]
+        errs, warns = validate_lesson_spec(lesson)
+        self.assertEqual(errs, [])
+        self.assertEqual(warns, [])
+
+        # Missing text must fail
+        lesson_missing_text = self._base_lesson()
+        lesson_missing_text["methods"][0]["steps"] = [{"title": "空步骤"}]
+        errs_missing, _ = validate_lesson_spec(lesson_missing_text)
+        self.assertTrue(any("缺少必填字段 text" in e for e in errs_missing))
+
+        # Forbidden term inside dict method step must be caught by guardrail scanner
+        lesson_overreach = self._base_lesson()
+        lesson_overreach["methods"][0]["steps"] = [
+            {
+                "title": "用方程解",
+                "text": "设未知数 x，列一元一次方程求解。",
+                "narration": "直接设未知数解方程。",
+            }
+        ]
+        errs_over, _ = validate_lesson_spec(lesson_overreach)
+        self.assertTrue(any("防超纲告警" in e for e in errs_over))
+
 
 class TestTTSAndBuilder(unittest.TestCase):
     def test_voice_recommendation_and_cleanup(self) -> None:
@@ -143,6 +178,36 @@ class TestTTSAndBuilder(unittest.TestCase):
         self.assertEqual(report["template"], "concept-lab-template.html")
         errs, _ = validate_rendered_html(html_out)
         self.assertEqual(errs, [])
+
+    def test_tts_enrichment_on_dict_method_steps(self) -> None:
+        spec = {
+            "title": "测试语音多步骤",
+            "mode": "problem",
+            "subject": "数学",
+            "grade": {"code": "primary_mid", "label": "小学三年级"},
+            "problem": {"statement": "测试题目"},
+            "visual": {"engine": "elementary_manipulative", "config": {}},
+            "steps": [
+                {"id": "s0", "title": "步 0", "prompt": "看图", "narration": "先看图"},
+                {"id": "s1", "title": "步 1", "prompt": "计算", "narration": "再计算"},
+            ],
+            "methods": [
+                {
+                    "id": "m1",
+                    "tag": "最易理解法",
+                    "title": "画图法",
+                    "summary": "画图",
+                    "narration": "方法一总述",
+                    "steps": [
+                        {"title": "第 1 步", "text": "画图", "narration": "方法一第 1 步"},
+                        {"title": "第 2 步", "text": "算结果", "narration": "方法一第 2 步"},
+                    ],
+                }
+            ],
+        }
+        stats = enrich_lesson_with_tts(spec, mode="web")
+        # 2 main steps + 1 method summary + 2 dict method steps = 5 items
+        self.assertEqual(stats["fallbackCount"], 5)
 
 
 class TestAllExamplesAndRuntime(unittest.TestCase):

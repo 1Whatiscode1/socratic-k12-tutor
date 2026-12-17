@@ -3,7 +3,7 @@
 > **跨平台开源 Agent Skill** —— 专攻中国大陆中小学（K12 全科，数理化深度强化，兼顾大学与竞赛）的苏格拉底式启发教学技能包。  
 > **不直接甩答案 · 绝不超纲教学 · 类 GeoGebra 动态拖动 · 点击按钮听拟真老师语音讲解 · 多解法对比（最易理解法 vs 考场最优解）**
 
-![Version](https://img.shields.io/badge/version-v1.0.0-blue)
+![Version](https://img.shields.io/badge/version-v1.1.0-blue)
 ![Standard](https://img.shields.io/badge/Agent_Skills-SKILL.md-emerald)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -28,8 +28,9 @@
 5. **点击即播的混合双引擎语音讲解**
    - **引擎 1（首选）**：检测到 Python 安装 `edge-tts` 后，自动按学生学段匹配免费微软神经网络中文老师音色（小学用活泼温柔的 `XiaoyiNeural`，初高中用清晰沉稳的 `XiaoxiaoNeural` / `YunxiNeural`），Base64 MP3 内嵌进单文件 HTML，在任何沙箱 iframe 均可一键清晰播放；
    - **引擎 2（零依赖自动降级）**：未安装 `edge-tts` 或离线环境自动切换浏览器原生 `Web Speech API` + 逐句高亮同步字幕，支持 `0.85x / 1.0x / 1.25x` 倍速与单步/连播切换。
-6. **多解法对比矩阵与学习闭环**
-   - 引导讲懂后自动解锁 **多解法对比**：明确标注 **🌱 最易理解法** 与 **⚡ 考场最优解**（及稳健通法），点击不同解法实时切换画板辅助线；最后提供「一句话口诀 + 易错避坑 + 举一反三变式小测 + 一键复制 Markdown 复盘笔记」。
+6. **多解法分步动态演示与自由节奏学习（v1.1 新增）**
+   - 引导讲懂（或点击「直接解锁全部」）后立即进入**自由节奏模式**：不再强制加锁，学生可随时点击任意解法和任意步骤，或点击「▶ 自动连播本解法」让语音讲解与画板辅助线/动点/滑片同步演示！
+   - 明确标注 **🌱 最易理解法** 与 **⚡ 考场最优解**（及稳健通法），优劣对比表可按需展开/收起；最后提供「一句话口诀 + 易错避坑 + 举一反三变式小测 + 一键复制 Markdown 复盘笔记」。
 
 ---
 
@@ -66,7 +67,21 @@ bash ./installers/install.sh --target all --scope user --install-tts
 ### 2. 无文件系统对话端（如豆包网页端 / 扣子 Bot）
 直接复制 [adapters/doubao/SYSTEM_PROMPT.md](./adapters/doubao/SYSTEM_PROMPT.md) 中的指令配置到智能体系统提示词即可。
 
-### 3. 可选：单独安装免费拟真中文老师语音（`edge-tts`）
+### 3. 如何更新已安装的 Skill（WorkBuddy / 多平台一键升级）
+本地已安装的 Skill 仍可继续使用；当仓库发布新版本后，在仓库根目录运行一行更新脚本即可自动拉取并覆盖更新本机所有已安装的客户端：
+
+```powershell
+# Windows PowerShell（自动 git pull 并同步更新 WorkBuddy / Antigravity / Codex 等）
+.\installers\update.ps1
+```
+
+```bash
+# macOS / Linux
+bash ./installers/update.sh
+```
+> 更新完成后，在 WorkBuddy / Agent 中**新开一个对话窗口**即刻生效。
+
+### 4. 可选：单独安装免费拟真中文老师语音（`edge-tts`）
 ```bash
 pip install -r skills/socratic-k12-tutor/scripts/requirements-tts.txt
 ```

@@ -156,7 +156,7 @@ def enrich_lesson_with_tts(
     stats = {"modeRequested": mode, "voice": voice, "embeddedCount": 0, "fallbackCount": 0}
 
     def process_item(obj: Dict[str, Any], text_field: str = "narration") -> None:
-        raw_text = obj.get(text_field) or obj.get("prompt") or obj.get("summary") or ""
+        raw_text = obj.get(text_field) or obj.get("prompt") or obj.get("text") or obj.get("summary") or ""
         if not raw_text:
             return
         if obj.get("audioDataUri"):
@@ -173,6 +173,9 @@ def enrich_lesson_with_tts(
         process_item(step, "narration")
     for method in lesson.get("methods") or []:
         process_item(method, "narration")
+        for m_step in method.get("steps") or []:
+            if isinstance(m_step, dict):
+                process_item(m_step, "narration")
 
     visual_cfg = (lesson.get("visual") or {}).get("config") or {}
     for node in visual_cfg.get("nodes") or []:
