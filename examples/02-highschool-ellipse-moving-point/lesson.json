@@ -1,0 +1,228 @@
+{
+  "schemaVersion": "1.0",
+  "id": "highschool-ellipse-moving-point",
+  "title": "圆锥曲线动点探索：椭圆焦点三角形与轨迹最值",
+  "mode": "problem",
+  "subject": "数学",
+  "grade": {
+    "code": "high_11_12",
+    "label": "高中二年级（选择性必修）",
+    "guardrailNote": "严禁直接套用大学微积分或未证明的高等结论；解答题须立足椭圆标准方程、第一定义与几何性质规范推导。"
+  },
+  "problem": {
+    "statement": "已知椭圆 $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$ 的左右焦点分别为 $F_1, F_2$，点 $P$ 是椭圆上的任意动点（不与长轴端点重合）。① 探索 $\\triangle PF_1F_2$ 的周长规律；② 求 $\\triangle PF_1F_2$ 面积的最大值及此时点 $P$ 的位置。",
+    "given": [
+      "椭圆 $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$（默认 $a=5, b=4$，可拖动下方滑块动态变换椭圆形状）",
+      "$F_1(-c, 0), F_2(c, 0)$ 为左右焦点，$P$ 为椭圆上可拖动动点"
+    ],
+    "goal": "发现周长不变量，并求出 $\\triangle PF_1F_2$ 面积最大值"
+  },
+  "voice": {
+    "preferredVoice": "zh-CN-YunxiNeural",
+    "rate": "+0%"
+  },
+  "visual": {
+    "engine": "geometry2d",
+    "config": {
+      "viewBox": { "xMin": -7.5, "xMax": 7.5, "yMin": -5.5, "yMax": 5.5 },
+      "showGrid": true,
+      "showAxes": true,
+      "sliders": [
+        { "id": "a", "label": "半长轴 a（须 > b）", "min": 4.2, "max": 6.5, "step": 0.1, "value": 5.0 },
+        { "id": "b", "label": "半短轴 b（须 < a）", "min": 2.0, "max": 4.0, "step": 0.1, "value": 4.0 }
+      ],
+      "curves": [
+        { "id": "ellipseMain", "type": "ellipse", "cx": 0, "cy": 0, "a": "a", "b": "b", "color": "#2563eb", "width": 2.6, "visibleFromStep": 0 }
+      ],
+      "points": [
+        { "id": "F1", "type": "computed", "xExpr": "-sqrt(max(0.01, a*a - b*b))", "yExpr": "0", "label": "F₁", "color": "#dc2626", "visibleFromStep": 0 },
+        { "id": "F2", "type": "computed", "xExpr": "sqrt(max(0.01, a*a - b*b))", "yExpr": "0", "label": "F₂", "color": "#dc2626", "visibleFromStep": 0 },
+        { "id": "P", "type": "on_ellipse", "cx": 0, "cy": 0, "a": "a", "b": "b", "theta": 0.92, "label": "P(拖动我)", "color": "#f97316", "draggable": true, "showCoords": true, "visibleFromStep": 0 },
+        { "id": "H", "type": "foot_x", "from": "P", "label": "H(垂足)", "color": "#059669", "visibleFromStep": 1 },
+        { "id": "M", "type": "midpoint", "a": "P", "b": "F2", "label": "M(PF₂中点)", "color": "#9333ea", "trace": true, "visibleFromStep": 2 }
+      ],
+      "elements": [
+        { "type": "polygon", "points": ["P", "F1", "F2"], "fill": "rgba(37, 99, 235, 0.13)", "stroke": "rgba(37, 99, 235, 0.4)", "visibleFromStep": 1 },
+        { "type": "segment", "from": "P", "to": "F1", "color": "#f97316", "width": 2.2, "label": "PF₁", "visibleFromStep": 0 },
+        { "type": "segment", "from": "P", "to": "F2", "color": "#f97316", "width": 2.2, "label": "PF₂", "visibleFromStep": 0 },
+        { "type": "segment", "from": "F1", "to": "F2", "color": "#dc2626", "width": 2.0, "visibleFromStep": 0 },
+        { "type": "dashed_segment", "from": "P", "to": "H", "color": "#059669", "width": 2.2, "label": "高 |y_P|", "visibleFromStep": 1, "methodIds": ["intuitive", "parametric"] },
+        { "type": "right_angle", "vertex": "H", "ref": "P", "color": "#059669", "visibleFromStep": 1, "methodIds": ["intuitive", "parametric"] },
+        { "type": "angle_arc", "a": "F1", "vertex": "P", "c": "F2", "color": "#9333ea", "visibleFromStep": 2, "methodIds": ["optimal"] },
+        { "type": "tangent_ellipse", "point": "P", "a": "a", "b": "b", "color": "#9333ea", "visibleFromStep": 2, "methodIds": ["optimal"] }
+      ],
+      "measurements": [
+        { "label": "|PF₁|", "expr": "dist(P, F1)", "decimals": 2, "visibleFromStep": 0 },
+        { "label": "|PF₂|", "expr": "dist(P, F2)", "decimals": 2, "visibleFromStep": 0 },
+        { "label": "|PF₁| + |PF₂| (盯住它!)", "expr": "dist(P, F1) + dist(P, F2)", "decimals": 2, "highlight": true, "visibleFromStep": 0 },
+        { "label": "焦距 |F₁F₂| = 2c", "expr": "dist(F1, F2)", "decimals": 2, "visibleFromStep": 0 },
+        { "label": "高 |y_P|", "expr": "abs(P.y)", "decimals": 2, "visibleFromStep": 1 },
+        { "label": "面积 S(△PF₁F₂)", "expr": "triArea(P, F1, F2)", "decimals": 2, "highlight": true, "visibleFromStep": 1 },
+        { "label": "顶角 ∠F₁PF₂", "expr": "angleDeg(F1, P, F2)", "decimals": 1, "unit": "°", "visibleFromStep": 2 }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "step-0",
+      "phase": "explore",
+      "title": "动手拖动动点 P：寻找椭圆里的“不变量”",
+      "prompt": "用鼠标按住椭圆上的橙色动点 $P$ 沿着椭圆拖一整圈！留心看下方实时读数：$|PF_1|$ 和 $|PF_2|$ 各自一直在变，但它们的和以及 $\\triangle PF_1F_2$ 的周长有什么秘密？",
+      "hint": "由方程 $\\frac{x^2}{25}+\\frac{y^2}{16}=1$ 先读出 $a=5, b=4$，再算出半焦距 $c=\\sqrt{a^2-b^2}=3$。",
+      "checkpoint": {
+        "question": "拖动点 P 一整圈后，△PF₁F₂ 的周长 |PF₁| + |PF₂| + |F₁F₂| 等于多少？",
+        "options": [
+          {
+            "label": "随点 P 位置变化，在上下顶点处最大",
+            "correct": false,
+            "feedback": "再拖动点 P 盯住高亮卡片 `|PF₁| + |PF₂|` 看看，它其实纹丝不动哦！"
+          },
+          {
+            "label": "始终是定值 2a + 2c = 10 + 6 = 16",
+            "correct": true,
+            "feedback": "非常精准！椭圆第一定义保证 |PF₁|+|PF₂|=2a=10 恒定，底边 |F₁F₂|=2c=6 也是定值，所以周长恒为 16！"
+          },
+          {
+            "label": "始终是定值 2a = 10",
+            "correct": false,
+            "feedback": "10 只是两条焦半径的和 |PF₁|+|PF₂|，算三角形周长别忘了加上底边 |F₁F₂| = 2c = 6 哦！"
+          }
+        ]
+      },
+      "narration": "欢迎来到类 GeoGebra 圆锥曲线探索画板！先别着急列一堆复杂方程，按住画板上那个橙色的动点 P，沿着椭圆慢慢拖动一圈。你看，P F 1 和 P F 2 长度此消彼长，但它们俩的和却始终钉死在 10，也就是 2 a！再加上固定不变的焦距 2 c 等于 6，焦点三角形的周长永远是定值 16！",
+      "revealText": "由 $a=5, b=4$ 得 $c=\\sqrt{a^2-b^2}=3$。根据椭圆第一定义，$|PF_1|+|PF_2|=2a=10$ 恒定，故 $\\triangle PF_1F_2$ 的周长恒为 $2a+2c=16$。"
+    },
+    {
+      "id": "step-1",
+      "phase": "guide",
+      "title": "作高转化：把面积最值变成“看得见的高度”",
+      "prompt": "画板已解锁辅助线：过点 $P$ 向 $x$ 轴作垂线 $PH$！底边 $|F_1F_2|=6$ 是固定不变的，那拖动点 $P$ 到椭圆的什么位置时，绿色的高 $|PH|=|y_P|$ 会达到最大？",
+      "hint": "点 $P(x_0, y_0)$ 在椭圆 $\\frac{x^2}{25}+\\frac{y^2}{16}=1$ 上，想想 $y_0$ 的取值范围是多少？",
+      "checkpoint": {
+        "question": "把点 P 拖到哪个位置时，绿色垂线段 PH（即 |y_P|）最长？此时面积最大值是多少？",
+        "options": [
+          {
+            "label": "短轴端点 (0, 4) 或 (0, -4)，此时最大面积为 12",
+            "correct": true,
+            "feedback": "秒懂几何本质！底边 2c=6，最大高为 b=4，S_max = 1/2 × 6 × 4 = bc = 12！"
+          },
+          {
+            "label": "长轴端点 (5, 0) 或 (-5, 0)，此时最大面积为 15",
+            "correct": false,
+            "feedback": "试着把点 P 拖到 (5, 0) 看看，这时高变成了 0，三点共线面积直接塌成 0 啦！"
+          },
+          {
+            "label": "短轴端点 (0, 4)，此时最大面积为 24",
+            "correct": false,
+            "feedback": "位置找得完全对！算三角形面积别漏掉乘以 1/2 哦：1/2 × 6 × 4 = 12。"
+          }
+        ]
+      },
+      "narration": "现在你看画板，我们过点 P 向 x 轴作了一条绿色虚线垂线 P H。因为底边 F 1 F 2 固定在 x 轴上、长度恒为 6，所以三角形面积就完全取决于高，也就是点 P 纵坐标的绝对值。试着把 P 拖到椭圆最顶端或最底端，这时高最大取到 b 等于 4，最大面积二分之一乘 6 乘 4 等于 12！",
+      "revealText": "以焦距 $|F_1F_2|=2c=6$ 为底，高为 $|y_P| \\le b=4$，当且仅当 $P$ 位于短轴端点 $(0, \\pm 4)$ 时取得最大面积 $S_{\\max} = \\frac{1}{2} \\cdot 2c \\cdot b = bc = 12$。"
+    },
+    {
+      "id": "step-2",
+      "phase": "conclude",
+      "title": "进阶洞察：张角极值与中点轨迹（拖动看紫色轨迹！）",
+      "prompt": "最后再把点 $P$ 沿着椭圆拖一圈！画板已解锁顶角 $\\angle F_1PF_2$ 和 $PF_2$ 的中点 $M$（带紫色轨迹留痕）。观察一下：顶角 $\\angle F_1PF_2$ 也在哪里取最大？中点 $M$ 扫出的紫色轨迹是什么图形？",
+      "hint": "点 $P$ 在短轴端点时，$|PF_1|=|PF_2|=a$，张角与面积同时取极大；而 $M$ 是 $P$ 向 $F_2$ 缩半的位似图形！",
+      "checkpoint": {
+        "question": "拖动点 P 一圈观察实时角度和紫色虚线轨迹，以下哪项完全正确？",
+        "options": [
+          {
+            "label": "顶角 ∠F₁PF₂ 在短轴端点处也取最大，且 PF₂ 中点 M 的轨迹是一个更小的椭圆",
+            "correct": true,
+            "feedback": "漂亮！几何直觉满分！因为 M 与 P 满足相关点法坐标线性变换，缩放后仍是离心率相同的相似椭圆！"
+          },
+          {
+            "label": "顶角 ∠F₁PF₂ 始终是 90°，中点轨迹是一条直线",
+            "correct": false,
+            "feedback": "拖动点 P 看看下方 `顶角 ∠F₁PF₂` 读数哦，它从 0° 变化到约 73.7°，且紫色轨迹明显是闭合椭圆呢！"
+          }
+        ]
+      },
+      "narration": "再多往前看一步！现在沿着椭圆拖一圈点 P，你会看到两个惊艳的几何现象：第一，顶角 F 1 P F 2 和面积一样，都在短轴端点处达到最大值；第二，P F 2 中点 M 留下的紫色轨迹是一个缩小一半的小椭圆。你还可以调节下方的滑块 a 和 b，亲眼验证不管椭圆变胖还是变瘦，这些规律都稳稳成立！",
+      "revealText": "在短轴端点 $(0, \\pm b)$ 处，**焦点三角形面积 $S$ 与张角 $\\angle F_1PF_2$ 同步取到最大值**；$PF_2$ 中点 $M$ 的轨迹由相关点法可知也是一个椭圆。现在解锁「多解法对比」，看看 3 种主流考场解法！"
+    }
+  ],
+  "methods": [
+    {
+      "id": "intuitive",
+      "tag": "最易理解法",
+      "badgeColor": "emerald",
+      "title": "底定高动法（S = 1/2 · 2c · |y_P|）",
+      "summary": "抓住底边 $|F_1F_2|=2c$ 不变，直接把面积最值转化为纵坐标 $|y_P| \\le b$ 的几何极值。",
+      "pros": "3 行写完、几乎零计算量、最直观不易错",
+      "caution": "须明确点出 $P$ 不能在长轴端点 $( \\pm a, 0 )$，否则构不成三角形",
+      "bestFor": "所有直接求焦点三角形面积最值的选择填空与大题第一问",
+      "steps": [
+        "由 $\\frac{x^2}{25}+\\frac{y^2}{16}=1$ 得 $a=5, b=4, c=\\sqrt{a^2-b^2}=3$，故 $|F_1F_2|=2c=6$。",
+        "过 $P$ 作 $PH \\perp x$ 轴，则 $S_{\\triangle PF_1F_2} = \\frac{1}{2} \\cdot |F_1F_2| \\cdot |y_P| = 3|y_P|$。",
+        "因为 $P$ 在椭圆上，所以 $0 < |y_P| \\le b = 4$，当且仅当 $P(0, \\pm 4)$ 时取等。",
+        "故 $S_{\\max} = 3 \\times 4 = 12$（即通式 $S_{\\max} = bc$）。"
+      ],
+      "narration": "第一种最易理解法，就是底定高动法。底边 F 1 F 2 永远等于 2 c 也就是 6，高就是点 P 纵坐标绝对值。因为椭圆最高到 b 等于 4，所以最大面积直接就是二分之一乘 6 乘 4 等于 12，三行就能拿满分！"
+    },
+    {
+      "id": "optimal",
+      "tag": "考场最优解",
+      "badgeColor": "indigo",
+      "title": "焦点三角形面积公式与张角联动法",
+      "summary": "联合椭圆定义与余弦定理推出 $S = b^2 \\tan\\frac{\\theta}{2}$，一举打通“面积 + 张角 + 离心率范围”三大高频考点。",
+      "pros": "选填题秒杀神器！若题目再加问“何时张角最大”或“是否存在点 P 使 ∠F₁PF₂ = 90°”，直接一步搞定",
+      "caution": "解答大题中不可直接甩 $S=b^2\\tan\\frac{\\theta}{2}$，必须先写两行余弦定理配平推导过程",
+      "bestFor": "高考中高档综合题（同步考察焦点三角形角度、离心率范围与面积）",
+      "steps": [
+        "设 $|PF_1|=r_1, |PF_2|=r_2, \\angle F_1PF_2=\\theta$，由定义 $r_1+r_2=2a$。",
+        "余弦定理：$4c^2 = r_1^2+r_2^2-2r_1r_2\\cos\\theta = (r_1+r_2)^2 - 2r_1r_2(1+\\cos\\theta)$。",
+        "化简得 $r_1r_2 = \\frac{2b^2}{1+\\cos\\theta}$，代入面积公式得 $S = \\frac{1}{2}r_1r_2\\sin\\theta = b^2\\tan\\frac{\\theta}{2}$。",
+        "由均值不等式 $r_1r_2 \\le a^2$（当且仅当 $r_1=r_2=a$ 即短轴端点取等）知 $\\cos\\theta$ 最小、$\\theta$ 最大，此时 $\\tan\\frac{\\theta}{2}=\\frac{c}{b}$，故 $S_{\\max} = bc = 12$。"
+      ],
+      "narration": "第二种考场最优联动法，把定义和余弦定理结合起来，可以推导出著名的焦点三角形面积公式：S 等于 b 平方乘以二分之西塔的正切。它不仅能秒算面积最大值等于 b 乘 c，还能顺手判断是否存在直角焦点三角形，是高考圆锥曲线的核心武器！"
+    },
+    {
+      "id": "parametric",
+      "tag": "稳健通法",
+      "badgeColor": "amber",
+      "title": "三角参数方程代入法（遇复杂斜线距离时兜底）",
+      "summary": "令 $P(5\\cos\\varphi, 4\\sin\\varphi)$，把动点问题直接转化为熟悉的三角函数值域问题。",
+      "pros": "不仅能算到 $x$ 轴的距离，就算题目改成“求点 $P$ 到斜直线 $Ax+By+C=0$ 距离最大值”，同样一把梭！",
+      "caution": "记得标明 $\\sin\\varphi \\ne 0$（排除长轴端点）",
+      "bestFor": "动点到任意定直线距离最值、动点坐标线性组合最值",
+      "steps": [
+        "设动点参数坐标 $P(5\\cos\\varphi, 4\\sin\\varphi)$，其中 $\\varphi \\in (0, 2\\pi)$ 且 $\\varphi \\ne \\pi$。",
+        "直接代入面积式：$S = \\frac{1}{2} \\cdot 6 \\cdot |4\\sin\\varphi| = 12|\\sin\\varphi|$。",
+        "因为 $|\\sin\\varphi| \\le 1$，当 $\\varphi = \\frac{\\pi}{2}$ 或 $\\frac{3\\pi}{2}$ 即 $P(0, \\pm 4)$ 时，$S_{\\max} = 12$。"
+      ],
+      "narration": "第三种是万能兜底的参数方程法：直接把点 P 写成 5 cos phi 和 4 sin phi。面积立刻化简为 12 乘 sin phi 的绝对值，最大值一眼就是 12！如果以后题目把底边换成一条斜直线，用这个方法同样轻松搞定！"
+    }
+  ],
+  "takeaway": {
+    "mantra": "椭圆动点看定义（和为 $2a$），焦点三角算面积（底定 $2c$ 高看 $b$，短轴端点齐最值）。",
+    "pitfalls": [
+      "算半焦距 $c$ 时切记椭圆是 $c = \\sqrt{a^2 - b^2}$（减号），千万不要和双曲线的加号搞混！",
+      "漏掉三角形存在前提：点 $P$ 不能落在长轴端点 $( \\pm a, 0 )$ 处，面积必须严格大于 0。"
+    ],
+    "variantQuiz": {
+      "question": "【举一反三】若椭圆方程改为 $\\frac{x^2}{169} + \\frac{y^2}{25} = 1$，则焦点三角形 $\\triangle PF_1F_2$ 面积的最大值与周长分别是多少？",
+      "options": [
+        {
+          "label": "最大面积 60，周长恒为 50",
+          "correct": true,
+          "feedback": "完全正确！a=13, b=5 ⇒ c=12；最大面积 bc = 5×12 = 60，周长 2a+2c = 26+24 = 50！"
+        },
+        {
+          "label": "最大面积 65，周长恒为 50",
+          "correct": false,
+          "feedback": "周长算对了，但面积公式是 b×c 而不是 b×a 哦！先算 c = √(169-25) = 12，所以面积最大值是 5×12 = 60。"
+        },
+        {
+          "label": "最大面积 120，周长恒为 36",
+          "correct": false,
+          "feedback": "三角形面积别忘记乘 1/2，周长则是 2a+2c = 26+24 = 50 哦！"
+        }
+      ]
+    }
+  }
+}

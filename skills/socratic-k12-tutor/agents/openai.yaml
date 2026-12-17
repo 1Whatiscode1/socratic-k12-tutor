@@ -1,0 +1,17 @@
+# OpenAI Codex Skill Configuration
+# Follows OpenAI Codex agents/openai.yaml convention for socratic-k12-tutor
+
+interface:
+  display_name: "苏格拉底 K12 智能助学导师 (Socratic K12 Tutor)"
+  short_description: "循序渐进讲解中小学题目与知识点，防超纲、可交互画板、语音讲解、多解法对比"
+  default_prompt: "请按苏格拉底循序渐进的方式帮我理解这道题或知识点，先判断学段，不要直接给答案，并提供可交互可视化与语音讲解。"
+
+policy:
+  allow_implicit_invocation: true
+
+capabilities:
+  preferred_runtime:
+    - python3
+  optional_packages:
+    - edge-tts
+  fallback_mode: "self-contained-html-web-speech"

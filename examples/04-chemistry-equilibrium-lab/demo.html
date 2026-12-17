@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>化学平衡为什么会移动？微观粒子 × v-t 图像交互实验室 · 苏格拉底 K12 导师</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.6; }
+
+  /* Scope custom UI tokens onto .app-shell so we NEVER overwrite host :root tokens (Antigravity compliant) */
+  .app-shell {
+    --ui-bg: var(--background, #f4f7fb);
+    --ui-surface: var(--card, #ffffff);
+    --ui-surface-alt: var(--content, #f8fafc);
+    --ui-border: var(--card-border, var(--border, #dbe3ef));
+    --ui-text: var(--foreground, #0f172a);
+    --ui-muted: var(--muted-foreground, #475569);
+    --ui-primary: var(--primary, #2563eb);
+    --ui-primary-fg: var(--primary-foreground, #ffffff);
+    --ui-accent: #f97316;
+    --ui-success: var(--success, #059669);
+    --ui-warning: var(--warning, #d97706);
+    --ui-danger: var(--error, #dc2626);
+    --ui-canvas-bg: #ffffff;
+    --ui-grid: rgba(148, 163, 184, 0.22);
+    --ui-axis: #64748b;
+    --ui-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    min-height: 100vh;
+    padding: 14px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .app-shell[data-theme="dark"] {
+    --ui-bg: #0b1120;
+    --ui-surface: #111827;
+    --ui-surface-alt: #1e293b;
+    --ui-border: #334155;
+    --ui-text: #f1f5f9;
+    --ui-muted: #94a3b8;
+    --ui-primary: #3b82f6;
+    --ui-primary-fg: #ffffff;
+    --ui-canvas-bg: #0f172a;
+    --ui-grid: rgba(148, 163, 184, 0.16);
+    --ui-axis: #94a3b8;
+    --ui-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .container { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+  /* Header */
+  .header-card {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    box-shadow: var(--ui-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .header-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .title-block { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--ui-border); background: var(--ui-surface-alt); color: var(--ui-text);
+  }
+  .pill-primary { background: rgba(37, 99, 235, 0.12); border-color: rgba(37, 99, 235, 0.3); color: var(--ui-primary); }
+  .pill-guard { background: rgba(217, 119, 6, 0.12); border-color: rgba(217, 119, 6, 0.35); color: var(--ui-warning); }
+  .pill-voice { background: rgba(5, 150, 105, 0.12); border-color: rgba(5, 150, 105, 0.3); color: var(--ui-success); }
+  h1.lesson-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 13px; border-radius: 9px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--ui-border); background: var(--ui-surface-alt); color: var(--ui-text);
+    cursor: pointer; transition: all 0.15s ease; user-select: none; white-space: nowrap;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--ui-primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--ui-primary); border-color: var(--ui-primary); color: var(--ui-primary-fg); }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .btn-accent { background: var(--ui-accent); border-color: var(--ui-accent); color: #fff; }
+  .btn-success { background: var(--ui-success); border-color: var(--ui-success); color: #fff; }
+  .btn-sm { padding: 4px 10px; font-size: 12px; border-radius: 7px; }
+  .btn-ghost { background: transparent; }
+
+  .problem-box {
+    background: var(--ui-surface-alt);
+    border: 1px solid var(--ui-border);
+    border-left: 4px solid var(--ui-primary);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .problem-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; font-size: 12.5px; color: var(--ui-muted); }
+  .guardrail-tip { font-size: 12px; color: var(--ui-muted); display: flex; align-items: center; gap: 6px; }
+
+  /* Progress Bar */
+  .progress-wrap { display: flex; align-items: center; gap: 10px; }
+  .progress-track { flex: 1; height: 7px; background: var(--ui-surface-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--ui-border); }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--ui-primary), var(--ui-success)); border-radius: 999px; transition: width 0.35s ease; }
+  .progress-label { font-size: 12px; font-weight: 600; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+
+  /* Main Two-Column Grid */
+  .main-grid { display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+  @media (max-width: 960px) { .main-grid { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
+    box-shadow: var(--ui-shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-header {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--ui-border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--ui-surface-alt);
+  }
+  .panel-title { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+  /* Interactive Stage */
+  .stage-wrap { position: relative; width: 100%; background: var(--ui-canvas-bg); touch-action: none; }
+  canvas#boardCanvas { display: block; width: 100%; height: 420px; cursor: grab; }
+  canvas#boardCanvas.dragging { cursor: grabbing; }
+  canvas#boardCanvas.hover-point { cursor: pointer; }
+  .stage-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(15, 23, 42, 0.72); color: #fff;
+    padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    pointer-events: none; backdrop-filter: blur(4px);
+  }
+  .stage-hint {
+    position: absolute; bottom: 10px; right: 10px;
+    background: rgba(37, 99, 235, 0.9); color: #fff;
+    padding: 4px 10px; border-radius: 8px; font-size: 12px;
+    pointer-events: none;
+  }
+
+  /* Controls & Live Measurements */
+  .controls-section { padding: 12px 14px; border-top: 1px solid var(--ui-border); display: flex; flex-direction: column; gap: 10px; }
+  .sliders-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .slider-item { background: var(--ui-surface-alt); border: 1px solid var(--ui-border); border-radius: 10px; padding: 8px 10px; }
+  .slider-top { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+  .slider-item input[type="range"] { width: 100%; accent-color: var(--ui-primary); cursor: pointer; }
+
+  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; }
+  .metric-card {
+    background: var(--ui-surface-alt); border: 1px solid var(--ui-border); border-radius: 10px;
+    padding: 8px 10px; display: flex; flex-direction: column; gap: 2px;
+  }
+  .metric-card.highlight { border-color: var(--ui-primary); background: rgba(37, 99, 235, 0.08); }
+  .metric-label { font-size: 12px; color: var(--ui-muted); }
+  .metric-value { font-size: 16px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+
+  /* Elementary / Chemistry Extra Control Bar */
+  .extra-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  /* Voice Player */
+  .voice-bar {
+    padding: 12px 14px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(5, 150, 105, 0.08));
+    border-bottom: 1px solid var(--ui-border);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .voice-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .voice-btns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .speed-group { display: inline-flex; border: 1px solid var(--ui-border); border-radius: 8px; overflow: hidden; background: var(--ui-surface); }
+  .speed-btn { border: none; background: transparent; color: var(--ui-muted); padding: 4px 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .speed-btn.active { background: var(--ui-primary); color: #fff; }
+  .subtitle-box {
+    background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 9px;
+    padding: 8px 11px; font-size: 13px; color: var(--ui-text); min-height: 44px;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .wave-dots { display: inline-flex; gap: 3px; align-items: center; height: 18px; margin-top: 2px; flex-shrink: 0; }
+  .wave-dots span { width: 3px; height: 6px; border-radius: 2px; background: var(--ui-primary); transition: height 0.15s; }
+  .wave-dots.playing span { animation: waveBounce 0.8s infinite ease-in-out; }
+  .wave-dots.playing span:nth-child(2) { animation-delay: 0.15s; }
+  .wave-dots.playing span:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes waveBounce { 0%,100% { height: 5px; } 50% { height: 16px; } }
+  .subtitle-text .spoken-active { background: rgba(37, 99, 235, 0.18); border-radius: 4px; padding: 0 3px; font-weight: 600; }
+
+  /* Tabs inside Right Panel */
+  .tabs-bar { display: flex; border-bottom: 1px solid var(--ui-border); background: var(--ui-surface-alt); overflow-x: auto; }
+  .tab-btn {
+    flex: 1; border: none; background: transparent; color: var(--ui-muted);
+    padding: 10px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    border-bottom: 2.5px solid transparent; white-space: nowrap; transition: all 0.15s;
+  }
+  .tab-btn.active { color: var(--ui-primary); border-bottom-color: var(--ui-primary); background: var(--ui-surface); }
+  .tab-btn.locked-tab { opacity: 0.65; }
+
+  .tab-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; max-height: 620px; overflow-y: auto; }
+
+  /* Steps List */
+  .step-card {
+    border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface-alt);
+    overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .step-card.active { border-color: var(--ui-primary); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12); background: var(--ui-surface); }
+  .step-card.locked { opacity: 0.62; }
+  .step-head {
+    padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    cursor: pointer; user-select: none;
+  }
+  .step-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .step-num {
+    width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+    background: var(--ui-border); color: var(--ui-text);
+  }
+  .step-card.active .step-num { background: var(--ui-primary); color: #fff; }
+  .step-card.completed .step-num { background: var(--ui-success); color: #fff; }
+  .step-title { font-weight: 700; font-size: 13.5px; }
+  .step-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 9px; border-top: 1px solid var(--ui-border); padding-top: 10px; }
+  .prompt-box { background: rgba(37, 99, 235, 0.07); border-radius: 8px; padding: 8px 10px; font-size: 13.5px; }
+
+  /* Checkpoint Options */
+  .checkpoint-box { display: flex; flex-direction: column; gap: 6px; }
+  .checkpoint-q { font-size: 13px; font-weight: 700; }
+  .opt-btn {
+    text-align: left; width: 100%; padding: 8px 10px; border-radius: 8px;
+    border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text);
+    cursor: pointer; font-size: 13px; transition: all 0.15s;
+  }
+  .opt-btn:hover { border-color: var(--ui-primary); }
+  .opt-btn.correct { border-color: var(--ui-success); background: rgba(5, 150, 105, 0.12); font-weight: 600; }
+  .opt-btn.wrong { border-color: var(--ui-danger); background: rgba(220, 38, 38, 0.10); }
+  .feedback-box { font-size: 12.5px; padding: 7px 10px; border-radius: 8px; display: none; }
+  .feedback-box.show { display: block; }
+  .feedback-box.ok { background: rgba(5, 150, 105, 0.12); color: var(--ui-success); border: 1px solid rgba(5, 150, 105, 0.3); }
+  .feedback-box.err { background: rgba(217, 119, 6, 0.12); color: var(--ui-warning); border: 1px solid rgba(217, 119, 6, 0.3); }
+
+  .hint-box { font-size: 12.5px; padding: 8px 10px; border-radius: 8px; background: rgba(217, 119, 6, 0.1); border: 1px dashed rgba(217, 119, 6, 0.45); display: none; }
+  .hint-box.show { display: block; }
+  .reveal-box { font-size: 13px; padding: 9px 11px; border-radius: 8px; background: rgba(5, 150, 105, 0.08); border-left: 3px solid var(--ui-success); }
+  .step-footer { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-top: 2px; }
+
+  /* Methods Panel */
+  .method-selector { display: flex; flex-wrap: wrap; gap: 8px; }
+  .method-pill {
+    flex: 1; min-width: 135px; padding: 9px 11px; border-radius: 10px;
+    border: 1.5px solid var(--ui-border); background: var(--ui-surface-alt); color: var(--ui-text);
+    cursor: pointer; text-align: left; transition: all 0.15s;
+  }
+  .method-pill.active { border-color: var(--ui-primary); background: rgba(37, 99, 235, 0.09); }
+  .method-tag { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-bottom: 4px; }
+  .tag-emerald { background: rgba(5, 150, 105, 0.15); color: #059669; }
+  .tag-indigo { background: rgba(79, 70, 229, 0.15); color: #4f46e5; }
+  .tag-amber { background: rgba(217, 119, 6, 0.15); color: #d97706; }
+  .method-card { border: 1px solid var(--ui-border); border-radius: 12px; padding: 12px; background: var(--ui-surface-alt); display: flex; flex-direction: column; gap: 8px; }
+  .method-steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .compare-table th, .compare-table td { border: 1px solid var(--ui-border); padding: 6px 8px; text-align: left; vertical-align: top; }
+  .compare-table th { background: var(--ui-surface-alt); font-weight: 700; }
+
+  /* Takeaway */
+  .mantra-card {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(249, 115, 22, 0.1));
+    border: 1px solid var(--ui-border); border-radius: 12px; padding: 12px; font-weight: 700; font-size: 14px;
+  }
+  .pitfall-list { margin: 0; padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 5px; }
+  .lock-overlay {
+    text-align: center; padding: 24px 16px; border: 1px dashed var(--ui-border); border-radius: 12px;
+    background: var(--ui-surface-alt); display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+
+  /* Inline Zero-CDN Math Formatting */
+  .math-inline { font-family: "Cambria Math", "Times New Roman", Georgia, serif; font-size: 1.04em; padding: 0 1px; }
+  .math-frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; font-size: 0.88em; line-height: 1.1; }
+  .math-frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px 1px; }
+  .math-frac > span:last-child { padding: 1px 3px 0; }
+  .math-sqrt { display: inline-flex; align-items: center; }
+  .math-sqrt > span { border-top: 1px solid currentColor; padding: 0 2px; margin-left: 1px; }
+</style>
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <div class="container">
+    <!-- Header -->
+    <header class="header-card">
+      <div class="header-top">
+        <div class="title-block">
+          <div class="badge-row" id="badgeRow"></div>
+          <h1 class="lesson-title" id="lessonTitle"></h1>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-sm" id="btnTheme" title="切换深浅色主题">🌓 主题</button>
+        </div>
+      </div>
+      <div class="problem-box" id="problemBox"></div>
+      <div class="guardrail-tip" id="guardrailTip"></div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width: 10%"></div></div>
+        <span class="progress-label" id="progressLabel">探索中</span>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="main-grid">
+      <!-- Left Interactive Visual Stage -->
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title" id="stageTitle">🧭 交互探索画板</div>
+          <div class="toolbar" id="stageToolbar"></div>
+        </div>
+        <div class="stage-wrap" id="stageWrap">
+          <canvas id="boardCanvas"></canvas>
+          <div class="stage-badge" id="stageStepBadge">Step 0 · 自由探索（防剧透）</div>
+          <div class="stage-hint" id="stageDragHint" style="display:none;">👆 可直接拖动高亮动点</div>
+        </div>
+        <div class="controls-section" id="controlsSection">
+          <div class="extra-controls" id="extraControls"></div>
+          <div class="sliders-grid" id="slidersGrid"></div>
+          <div class="metrics-grid" id="metricsGrid"></div>
+        </div>
+      </section>
+
+      <!-- Right Socratic Tutor & Voice Panel -->
+      <aside class="panel">
+        <!-- Voice Controls -->
+        <div class="voice-bar">
+          <div class="voice-controls">
+            <div class="voice-btns">
+              <button class="btn btn-primary btn-sm" id="btnSpeakCurrent">🔊 听老师讲这一步</button>
+              <button class="btn btn-sm" id="btnSpeakAll">▶ 连播已解锁</button>
+              <button class="btn btn-sm btn-ghost" id="btnStopVoice">⏹ 停止</button>
+            </div>
+            <div class="speed-group" id="speedGroup" title="调节语速">
+              <button class="speed-btn" data-rate="0.85">0.85x</button>
+              <button class="speed-btn active" data-rate="1.0">1.0x</button>
+              <button class="speed-btn" data-rate="1.25">1.25x</button>
+            </div>
+          </div>
+          <div class="subtitle-box">
+            <div class="wave-dots" id="waveDots"><span></span><span></span><span></span></div>
+            <div class="subtitle-text" id="subtitleText">点击「🔊 听老师讲这一步」，跟随语音一起思考吧！</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-bar" id="tabsBar">
+          <button class="tab-btn active" data-tab="steps">🪜 循序渐进引导</button>
+          <button class="tab-btn locked-tab" data-tab="methods" id="tabBtnMethods">⚖️ 多解法对比 🔒</button>
+          <button class="tab-btn locked-tab" data-tab="takeaway" id="tabBtnTakeaway">🎯 复盘与变式 🔒</button>
+        </div>
+
+        <!-- Tab Bodies -->
+        <div class="tab-body" id="tabSteps"></div>
+        <div class="tab-body" id="tabMethods" style="display:none;"></div>
+        <div class="tab-body" id="tabTakeaway" style="display:none;"></div>
+      </aside>
+    </main>
+  </div>
+</div>
+
+<script id="lesson-data-script" type="application/json">{"schemaVersion":"1.0","id":"chemistry-equilibrium-lab","title":"化学平衡为什么会移动？微观粒子 × v-t 图像交互实验室","mode":"concept","subject":"化学","grade":{"code":"high_11_12","label":"高中二年级（化学反应原理）","guardrailNote":"紧扣高中选择性必修 1《化学反应原理》，从速率变化本质（v正 vs v逆）推导勒夏特列原理，不引入大学吉布斯自由能定量公式。"},"problem":{"statement":"以工业合成氨可逆反应 $\\text{N}_2(g) + 3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g) \\quad (\\Delta H < 0，\\text{放热})$ 为例，探索改变浓度、温度、压强与催化剂时，正逆反应速率与化学平衡如何响应。","given":["正反应：气体分子数减小（4 mol → 2 mol）且放热（$\\Delta H < 0$）","初始状态：密闭容器中 $v_{\\text{正}} = v_{\\text{逆}} > 0$，处于动态平衡"],"goal":"从速率本质理解勒夏特列原理，彻底分清“突变”与“渐变”以及催化剂的真实作用"},"voice":{"preferredVoice":"zh-CN-YunxiNeural","rate":"+0%"},"visual":{"engine":"chemistry_lab","config":{"scene":"equilibrium","reaction":"N2 + 3H2 <-> 2NH3 (ΔH < 0)"}},"steps":[{"id":"step-0","phase":"explore","title":"直觉体验：化学平衡不是“停止反应”！","prompt":"观察左边的微观密闭容器和右边的 $v$-$t$ 图像：现在蓝色曲线 $v_{\\text{正}}$ 和橙色曲线 $v_{\\text{逆}}$ 重合在一起。容器里的分子静止了吗？","hint":"看纵轴速率 $v$ 的高度：两条重合线并不在 $0$ 处，分子们正高速来回碰撞转化！","checkpoint":{"question":"处于化学平衡状态时，关于正反应速率和逆反应速率，哪项说法正确？","options":[{"label":"v(正) = v(逆) = 0，反应已经完全停止了","correct":false,"feedback":"看左边容器里的分子正欢快地碰撞转化呢！如果停了就是“静态”，化学平衡是“动态平衡”！"},{"label":"v(正) = v(逆) > 0，反应物变生成物和生成物变回反应物一样快","correct":true,"feedback":"完全正确！这就是化学平衡的“动、等、定”特征：分子一直在变，但宏观浓度保持恒定。"}]},"narration":"欢迎来到化学平衡微观实验室！先观察左侧密闭容器和右侧的速率时间图像。在平衡态下，蓝色的正反应速率线和橙色的逆反应速率线重合在一起，但并不等于零！容器里的反应物和生成物还在不停互相转化，只是生成得有多快，分解得就有多快，这就是动态平衡！","revealText":"化学平衡的本质是**动态平衡**：$v_{\\text{正}} = v_{\\text{逆}} > 0$，各组分浓度保持不变（但**不一定相等**！）。"},{"id":"step-1","phase":"guide","title":"动手做实验：点击“升温”与“加反应物”，观察曲线断点！","prompt":"依次点击画板下方的「💧 增大反应物浓度」和「🔥 升高温度」按钮！重点对比两条曲线在扰动瞬间的形状：哪次只有一条线突然跳起？哪次两条线一起往上跳？","hint":"升高温度时，正逆反应速率**都会增大**，只是吸热方向（本题逆反应）增大得更多，于是 $v_{\\text{逆}} > v_{\\text{正}}$！","checkpoint":{"question":"对于这个放热反应（ΔH < 0），点击「升高温度」的瞬间，图像发生了什么？","options":[{"label":"v(正) 变小、v(逆) 变大，所以平衡逆向移动","correct":false,"feedback":"这是高考头号易错点！再点一次「升高温度」盯住蓝色线：升温让分子动能全变大，v(正) 和 v(逆) 其实都变大了，只是 v(逆) 涨得更猛！"},{"label":"v(正) 和 v(逆) 同时突增，但吸热方向的 v(逆) 增幅更大，导致 v(逆) > v(正) 逆向移动","correct":true,"feedback":"抓到高考核心考点了！“升温全增，吸热增更多”，记住这一点再也不会被图像题骗到！"}]},"narration":"现在请亲自当一回实验员！点一下增大反应物浓度，你会发现只有正反应速率突然拔高，逆反应速率在原点连续跟上；再点一下升高温度，看！正逆两条线同时往上跳，千万别以为放热方向速率会变小——升温是让所有分子运动都变剧烈，只是吸热的逆反应涨得更猛，结果 v 逆大于 v 正，平衡才向逆方向移动！","revealText":"① **改变反应物浓度**：仅 $v_{\\text{正}}$ 突变，$v_{\\text{逆}}$ 连续（与原平衡点相连）；② **升高温度**：$v_{\\text{正}}, v_{\\text{逆}}$ **均突增**，吸热方向增幅更大，故平衡向吸热方向移动。"},{"id":"step-2","phase":"conclude","title":"易错狙击：点击「加入催化剂」，平衡到底移不移？","prompt":"点击画板上的「⚡ 加入催化剂」按钮！观察蓝线和橙线怎么跳？容器里反应物和生成物的比例有变化吗？","hint":"催化剂同等程度降低正、逆反应的活化能，所以 $v_{\\text{正}}$ 和 $v_{\\text{逆}}$ 同倍数增大，始终保持相等！","checkpoint":{"question":"工业合成氨加铁触媒（催化剂）的真正目的是什么？","options":[{"label":"让平衡正向移动，提高氨气的平衡产率","correct":false,"feedback":"仔细看图像：加催化剂后两条线同步上移并始终重合，v(正) 一直等于 v(逆)，平衡根本没移动哦！"},{"label":"同等倍数加快正逆反应速率，大大缩短达到平衡的时间，但不改变平衡状态","correct":true,"feedback":"满分理解！催化剂只管“跑得快不快”（动力学），不管“终点在哪”（热力学平衡产率）！"}]},"narration":"最后点一下绿色的加入催化剂按钮！你看，正逆两条速率线手拉手同步跳高，始终紧紧贴在一起，所以 v 正一直等于 v 逆，平衡压根不会移动！工业合成氨加催化剂，不是为了提高最终平衡转化率，而是为了让反应快点达到平衡，提高单位时间的生产效率！","revealText":"**催化剂能同等倍数改变 $v_{\\text{正}}$ 与 $v_{\\text{逆}}$**，缩短达到平衡的时间，但**不引起化学平衡移动**，不改变平衡转化率。"}],"methods":[{"id":"intuitive","tag":"最易理解法","badgeColor":"emerald","title":"勒夏特列“唱反调”口诀法（定性秒判方向）","summary":"外界改变一个条件，平衡就往“减弱这种改变”的方向移动（如升温往吸热走、加压往气体分子数少的方向走）。","pros":"极其好记，日常判断平衡移动方向几乎 2 秒出结果","caution":"记住“减弱”不等于“消除”！比如增大反应物浓度后，新平衡时该物质浓度依然比原平衡高","bestFor":"快速判断平衡移动方向与反应条件选择","steps":["看改变的是什么条件（浓度 / 温度 / 压强）。","找出“减弱”该变化的方向：加压 → 气体体积缩小方向；升温 → 吸热方向；增浓 → 消耗该物质方向。","牢记特例：加催化剂、加纯固体/纯液体、恒容充惰性气体均不移动。"],"narration":"最容易记的是勒夏特列唱反调法则：你给系统加压，它就往气体体积变小的方向躲；你给它升温，它就往吸热的方向降温。不过一定要记住，它只能减弱你的改变，永远不能完全抵消！"},{"id":"optimal","tag":"考场最优解","badgeColor":"indigo","title":"v-t 图像突变特征 + Q 与 K 比较法（高考压轴零失误）","summary":"做图像题看“断点是否相连”锁定外界条件；做复杂多条件变化题用浓度商 $Q$ 与平衡常数 $K$ 比大小，绝对严密。","pros":"彻底避开“恒容充惰气”“充入多组分气体”等勒夏特列容易误判的陷阱","caution":"牢记平衡常数 $K$ 只随**温度**变化！浓度、压强、催化剂都不改变 $K$","bestFor":"高考化学反应原理大题、复杂 v-t 图像辨析与定量判断","steps":["看图像断点：单线突变、另一线连续 ⇒ 改变浓度；双线同向突变且不重合 ⇒ 改变温度或压强；双线突变仍重合 ⇒ 催化剂或等体反应变压。","定量判断：比较 $Q$ 与 $K$ —— $Q < K$ 正向移动，$Q = K$ 平衡，$Q > K$ 逆向移动。","恒温条件下 $K$ 不变，直接算新浓度代入 $Q$ 即可 100% 精准判定。"],"narration":"高考压轴题想要零失误，一定要掌握图像断点法和 Q、K 比较法！图像里只有一条线断开了肯定是改浓度，两条线同时断开但分开走的是改温度或压强，两条线同时跳但还贴在一起的，就是加了催化剂或者等体积反应改压强！"}],"takeaway":{"mantra":"升温全增吸热猛，改浓单跳另相连；催化同倍不移动，定量最稳比 Q 与 K！","pitfalls":["误以为“放热反应升高温度，$v_{\\text{正}}$ 会减小”——错！升温永远让 $v_{\\text{正}}$ 和 $v_{\\text{逆}}$ 同时增大！","误以为“恒容密闭容器中充入不参与反应的氩气（惰性气体），压强增大所以平衡移动”——错！各反应物分压/浓度未变，速率不变，平衡不移动！"],"variantQuiz":{"question":"【举一反三】对于放热可逆反应 $\\text{N}_2(g)+3\\text{H}_2(g) \\rightleftharpoons 2\\text{NH}_3(g)$，在恒温恒容容器中再充入少量惰性气体 $\\text{He}$，化学平衡会如何移动？","options":[{"label":"正向移动，因为容器总压强增大了","correct":false,"feedback":"掉进经典陷阱啦！容器体积恒定，N₂、H₂、NH₃ 的浓度丝毫没变，有效碰撞频率没变，所以平衡不移动哦！"},{"label":"不移动，因为各反应气体的浓度（分压）均未发生改变","correct":true,"feedback":"火眼金睛！恒容充惰气不改变各组分浓度，v(正) 和 v(逆) 都不变，平衡不移动！（若是恒压充惰气导致体积膨胀，才会逆向移动哦）"},{"label":"逆向移动","correct":false,"feedback":"如果是“恒温恒压”充惰气，体积膨胀等效减压才会逆向移动；本题是“恒容”，浓度不变故不移动！"}]}}}</script>
+<script>
+(function () {
+  "use strict";
+
+  const LESSON = JSON.parse(document.getElementById("lesson-data-script").textContent);
+
+  /* ===================== 1. Zero-CDN Inline Math Formatter ===================== */
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatLatexChunk(tex) {
+    let out = escapeHtml(tex);
+    // Fractions \frac{a}{b} (non-nested)
+    for (let i = 0; i < 3; i++) {
+      out = out.replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, '<span class="math-frac"><span>$1</span><span>$2</span></span>');
+    }
+    // Sqrt \sqrt{a}
+    out = out.replace(/\\sqrt\{([^{}]+)\}/g, '<span class="math-sqrt">&radic;<span>$1</span></span>');
+    // Text \text{...}
+    out = out.replace(/\\text\{([^{}]+)\}/g, '<span>$1</span>');
+    // Common symbols
+    const map = [
+      [/\\triangle/g, "△"], [/\\angle/g, "∠"], [/\\perp/g, "⊥"], [/\\parallel/g, "∥"],
+      [/\\Rightarrow/g, "⇒"], [/\\rightarrow/g, "→"], [/\\to/g, "→"], [/\\rightleftharpoons/g, "⇌"],
+      [/\\cdot/g, "·"], [/\\times/g, "×"], [/\\div/g, "÷"], [/\\pm/g, "±"],
+      [/\\le/g, "≤"], [/\\ge/g, "≥"], [/\\ne/g, "≠"], [/\\approx/g, "≈"],
+      [/\\infty/g, "∞"], [/\\pi/g, "π"], [/\\theta/g, "θ"], [/\\alpha/g, "α"],
+      [/\\beta/g, "β"], [/\\gamma/g, "γ"], [/\\Delta/g, "Δ"], [/\\Omega/g, "Ω"],
+      [/\\rho/g, "ρ"], [/\\mu/g, "μ"], [/\\degree|\\circ/g, "°"],
+      [/\\sin/g, "sin"], [/\\cos/g, "cos"], [/\\tan/g, "tan"], [/\\max/g, "max"], [/\\min/g, "min"],
+      [/\\quad/g, "&nbsp;&nbsp;"], [/\\,/g, "&nbsp;"]
+    ];
+    for (const [re, rep] of map) out = out.replace(re, rep);
+    // Braced sup/sub then single char sup/sub
+    out = out.replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
+    out = out.replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>");
+    out = out.replace(/\^([0-9a-zA-Z+\-])/g, "<sup>$1</sup>");
+    out = out.replace(/_([0-9a-zA-Z+\-])/g, "<sub>$1</sub>");
+    return '<span class="math-inline">' + out + '</span>';
+  }
+
+  function renderMath(text) {
+    if (!text) return "";
+    const parts = String(text).split(/(\$[^$]+\$)/g);
+    return parts.map(p => {
+      if (p.startsWith("$") && p.endsWith("$") && p.length >= 2) {
+        return formatLatexChunk(p.slice(1, -1));
+      }
+      return escapeHtml(p).replace(/\n/g, "<br>");
+    }).join("");
+  }
+
+  /* ===================== 2. Theme Management ===================== */
+  const appShell = document.getElementById("appShell");
+  function detectInitialDark() {
+    if (document.documentElement.classList.contains("dark")) return true;
+    if (document.documentElement.classList.contains("light")) return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  let isDark = detectInitialDark();
+  function applyTheme(dark) {
+    isDark = dark;
+    appShell.setAttribute("data-theme", dark ? "dark" : "light");
+    if (engineInstance && engineInstance.render) engineInstance.render();
+  }
+  document.getElementById("btnTheme").addEventListener("click", () => applyTheme(!isDark));
+  window.addEventListener("themechange", () => applyTheme(detectInitialDark()));
+
+  /* ===================== 3. Global Pedagogical State ===================== */
+  const state = {
+    unlockedStep: 0,
+    activeStep: 0,
+    activeTab: "steps",
+    activeMethodId: (LESSON.methods && LESSON.methods[0]) ? LESSON.methods[0].id : null,
+    solvedCheckpoints: {},
+    hintsShown: {},
+    methodsUnlocked: false,
+    speechRate: 1.0
+  };
+
+  const totalSteps = (LESSON.steps || []).length;
+
+  /* ===================== 4. Hybrid Dual-Engine Voice Manager ===================== */
+  const voiceEngine = (() => {
+    let audioEl = null;
+    let subtitleTimer = null;
+    let queue = [];
+    let isPlaying = false;
+    const hasEmbeddedAudio = (LESSON.steps || []).some(s => !!s.audioDataUri) || (LESSON.methods || []).some(m => !!m.audioDataUri);
+    const hasWebSpeech = typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+    const engineMode = hasEmbeddedAudio ? "embedded" : (hasWebSpeech ? "webspeech" : "subtitle");
+
+    const waveDots = document.getElementById("waveDots");
+    const subtitleEl = document.getElementById("subtitleText");
+    const btnSpeakCurrent = document.getElementById("btnSpeakCurrent");
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      waveDots.classList.toggle("playing", playing);
+      btnSpeakCurrent.textContent = playing ? "⏸ 暂停讲解" : "🔊 听老师讲这一步";
+    }
+
+    function stop() {
+      queue = [];
+      if (audioEl) { audioEl.pause(); audioEl.currentTime = 0; audioEl = null; }
+      if (hasWebSpeech) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      if (subtitleTimer) { clearInterval(subtitleTimer); subtitleTimer = null; }
+      setPlayingUI(false);
+    }
+
+    function splitClauses(text) {
+      return String(text || "").split(/(?<=[。！？；!?;\n])/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function renderSubtitleClauses(clauses, activeIdx) {
+      subtitleEl.innerHTML = clauses.map((c, idx) =>
+        idx === activeIdx ? '<span class="spoken-active">' + escapeHtml(c) + '</span>' : escapeHtml(c)
+      ).join(" ");
+    }
+
+    function pickChineseVoice() {
+      if (!hasWebSpeech) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return voices.find(v => /zh-CN|cmn-Hans/i.test(v.lang) && /Xiaoxiao|Yunxi|Natural|Microsoft|Google/i.test(v.name))
+        || voices.find(v => /zh/i.test(v.lang)) || null;
+    }
+
+    function playItem(item, onDone) {
+      const clauses = splitClauses(item.text);
+      if (!clauses.length) { onDone(); return; }
+
+      // Engine 1: Embedded neural audio (edge-tts MP3 data URI)
+      if (item.audioDataUri) {
+        audioEl = new Audio(item.audioDataUri);
+        audioEl.playbackRate = state.speechRate;
+        renderSubtitleClauses(clauses, 0);
+        audioEl.addEventListener("timeupdate", () => {
+          if (!audioEl || !audioEl.duration) return;
+          const ratio = Math.min(0.999, audioEl.currentTime / audioEl.duration);
+          const idx = Math.floor(ratio * clauses.length);
+          renderSubtitleClauses(clauses, idx);
+        });
+        audioEl.addEventListener("ended", () => { audioEl = null; onDone(); });
+        audioEl.addEventListener("error", () => {
+          audioEl = null;
+          playWebSpeechOrSubtitle(clauses, onDone);
+        });
+        const p = audioEl.play();
+        if (p && p.catch) { p.catch(() => { audioEl = null; playWebSpeechOrSubtitle(clauses, onDone); }); }
+        return;
+      }
+
+      // Engine 2 & 3: Web Speech API with clause-by-clause progression (prevents Chrome 15s cutoff) or Subtitle fallback
+      playWebSpeechOrSubtitle(clauses, onDone);
+    }
+
+    function playWebSpeechOrSubtitle(clauses, onDone) {
+      if (hasWebSpeech) {
+        let idx = 0;
+        const voice = pickChineseVoice();
+        function speakNext() {
+          if (!isPlaying || idx >= clauses.length) { onDone(); return; }
+          renderSubtitleClauses(clauses, idx);
+          const u = new SpeechSynthesisUtterance(clauses[idx]);
+          u.lang = "zh-CN";
+          u.rate = state.speechRate;
+          if (voice) u.voice = voice;
+          let finished = false;
+          const finishClause = () => {
+            if (finished) return;
+            finished = true;
+            idx++;
+            speakNext();
+          };
+          u.onend = finishClause;
+          u.onerror = () => {
+            // Fallback to timed subtitle mode if sandbox blocks Web Speech
+            runSubtitleTicker(clauses, idx, onDone);
+          };
+          try { window.speechSynthesis.speak(u); } catch (e) { runSubtitleTicker(clauses, idx, onDone); }
+        }
+        speakNext();
+      } else {
+        runSubtitleTicker(clauses, 0, onDone);
+      }
+    }
+
+    function runSubtitleTicker(clauses, startIdx, onDone) {
+      let idx = startIdx;
+      renderSubtitleClauses(clauses, idx);
+      subtitleTimer = setInterval(() => {
+        idx++;
+        if (idx >= clauses.length) {
+          clearInterval(subtitleTimer); subtitleTimer = null;
+          onDone();
+        } else {
+          renderSubtitleClauses(clauses, idx);
+        }
+      }, Math.max(1500, Math.round(2400 / state.speechRate)));
+    }
+
+    function speakList(items) {
+      stop();
+      if (!items.length) return;
+      queue = items.slice();
+      setPlayingUI(true);
+      function next() {
+        if (!queue.length) { setPlayingUI(false); return; }
+        const item = queue.shift();
+        playItem(item, next);
+      }
+      next();
+    }
+
+    return {
+      engineMode,
+      isPlaying: () => isPlaying,
+      stop,
+      speakText: (text, audioDataUri) => speakList([{ text, audioDataUri }]),
+      speakList
+    };
+  })();
+
+  /* ===================== 5. CSP-Safe Math Expression Parser (Zero eval / Zero new Function) ===================== */
+  function evalExpr(expr, scope) {
+    if (typeof expr === "number") return expr;
+    if (typeof expr !== "string") return 0;
+    const funcs = {
+      sqrt: Math.sqrt, abs: Math.abs, sin: Math.sin, cos: Math.cos, tan: Math.tan,
+      asin: Math.asin, acos: Math.acos, atan: Math.atan, atan2: Math.atan2,
+      min: Math.min, max: Math.max, pow: Math.pow, hypot: Math.hypot,
+      round: Math.round, floor: Math.floor, ceil: Math.ceil, log: Math.log, exp: Math.exp,
+      dist: (A, B) => Math.hypot((A.x || 0) - (B.x || 0), (A.y || 0) - (B.y || 0)),
+      slope: (A, B) => Math.abs((B.x || 0) - (A.x || 0)) < 1e-6 ? Infinity : ((B.y || 0) - (A.y || 0)) / ((B.x || 0) - (A.x || 0)),
+      triArea: (A, B, C) => 0.5 * Math.abs((A.x * (B.y - C.y)) + (B.x * (C.y - A.y)) + (C.x * (A.y - B.y))),
+      angleDeg: (A, B, C) => {
+        const ux = A.x - B.x, uy = A.y - B.y, vx = C.x - B.x, vy = C.y - B.y;
+        const d = Math.hypot(ux, uy) * Math.hypot(vx, vy);
+        if (d < 1e-9) return 0;
+        const cosv = Math.max(-1, Math.min(1, (ux * vx + uy * vy) / d));
+        return Math.acos(cosv) * 180 / Math.PI;
+      }
+    };
+
+    // Tokenize expression cleanly
+    const tokens = [];
+    const re = /\s*(?:(\d+(?:\.\d+)?|\.\d+)|([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)|([+\-*/^(),]))/g;
+    let m;
+    while ((m = re.exec(expr)) !== null) {
+      if (m[1] !== undefined) tokens.push({ t: "num", v: parseFloat(m[1]) });
+      else if (m[2] !== undefined) tokens.push({ t: "id", v: m[2] });
+      else tokens.push({ t: "op", v: m[3] });
+    }
+    let pos = 0;
+    const peek = () => tokens[pos];
+    const next = () => tokens[pos++];
+
+    function parseAdd() {
+      let left = parseMul();
+      while (peek() && peek().t === "op" && (peek().v === "+" || peek().v === "-")) {
+        const op = next().v;
+        const right = parseMul();
+        left = op === "+" ? left + right : left - right;
+      }
+      return left;
+    }
+    function parseMul() {
+      let left = parsePow();
+      while (peek() && peek().t === "op" && (peek().v === "*" || peek().v === "/")) {
+        const op = next().v;
+        const right = parsePow();
+        left = op === "*" ? left * right : left / right;
+      }
+      return left;
+    }
+    function parsePow() {
+      let left = parseUnary();
+      if (peek() && peek().t === "op" && peek().v === "^") {
+        next();
+        return Math.pow(left, parsePow());
+      }
+      return left;
+    }
+    function parseUnary() {
+      if (peek() && peek().t === "op" && (peek().v === "-" || peek().v === "+")) {
+        const op = next().v;
+        const val = parseUnary();
+        return op === "-" ? -val : val;
+      }
+      return parsePrimary();
+    }
+    function resolveId(name) {
+      if (name === "PI" || name === "Math.PI") return Math.PI;
+      if (name.startsWith("Math.")) return funcs[name.slice(5)];
+      if (Object.prototype.hasOwnProperty.call(funcs, name)) return funcs[name];
+      const parts = name.split(".");
+      let cur = scope;
+      for (const p of parts) {
+        if (cur == null || !Object.prototype.hasOwnProperty.call(cur, p)) return undefined;
+        cur = cur[p];
+      }
+      return cur;
+    }
+    function parsePrimary() {
+      const tk = peek();
+      if (!tk) return 0;
+      if (tk.t === "num") { next(); return tk.v; }
+      if (tk.t === "op" && tk.v === "(") {
+        next();
+        const val = parseAdd();
+        if (peek() && peek().v === ")") next();
+        return val;
+      }
+      if (tk.t === "id") {
+        next();
+        const resolved = resolveId(tk.v);
+        if (peek() && peek().t === "op" && peek().v === "(") {
+          next();
+          const args = [];
+          if (!(peek() && peek().v === ")")) {
+            args.push(parseAdd());
+            while (peek() && peek().v === ",") { next(); args.push(parseAdd()); }
+          }
+          if (peek() && peek().v === ")") next();
+          return typeof resolved === "function" ? resolved.apply(null, args) : NaN;
+        }
+        return resolved !== undefined ? resolved : 0;
+      }
+      return NaN;
+    }
+
+    try {
+      return parseAdd();
+    } catch (e) {
+      return NaN;
+    }
+  }
+
+  function resolveNum(val, scope) {
+    if (typeof val === "number") return val;
+    if (typeof val === "string") {
+      if (Object.prototype.hasOwnProperty.call(scope, val)) return Number(scope[val]);
+      return Number(evalExpr(val, scope));
+    }
+    return 0;
+  }
+
+  /* ===================== 6. Multi-Engine Canvas Renderer ===================== */
+  const canvas = document.getElementById("boardCanvas");
+  const ctx = canvas.getContext("2d");
+  let engineInstance = null;
+
+  function resizeCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(300, Math.round(rect.width));
+    const h = Math.max(300, Math.round(rect.height));
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w, h };
+  }
+
+  function isVisibleForCurrentState(obj) {
+    const reqStep = obj.visibleFromStep == null ? 0 : obj.visibleFromStep;
+    if (state.unlockedStep < reqStep) return false;
+    if (obj.methodIds && obj.methodIds.length > 0 && state.methodsUnlocked && state.activeTab === "methods") {
+      return obj.methodIds.includes(state.activeMethodId);
+    }
+    if (obj.onlyInMethods && (!state.methodsUnlocked || state.activeTab !== "methods")) {
+      return false;
+    }
+    return true;
+  }
+
+  function getPalette() {
+    return isDark ? {
+      bg: "#0f172a", grid: "rgba(148,163,184,0.14)", axis: "#94a3b8", text: "#e2e8f0",
+      muted: "#94a3b8", primary: "#60a5fa", accent: "#fb923c", success: "#34d399", danger: "#f87171", panel: "#1e293b"
+    } : {
+      bg: "#ffffff", grid: "rgba(148,163,184,0.22)", axis: "#475569", text: "#0f172a",
+      muted: "#64748b", primary: "#2563eb", accent: "#f97316", success: "#059669", danger: "#dc2626", panel: "#f8fafc"
+    };
+  }
+
+  /* ---------- Engine A: GeoGebra-like 2D Geometry & Conic Sections ---------- */
+  function createGeometry2DEngine(cfg) {
+    const initialView = Object.assign({ xMin: -7, xMax: 7, yMin: -5, yMax: 5 }, cfg.viewBox || {});
+    let view = Object.assign({}, initialView);
+    const sliderVals = {};
+    (cfg.sliders || []).forEach(s => { sliderVals[s.id] = s.value; });
+
+    // Maintain mutable interactive point state
+    const pointStates = {};
+    const traces = {};
+    let traceEnabled = true;
+    (cfg.points || []).forEach(p => {
+      pointStates[p.id] = {
+        x: p.x != null ? p.x : 0,
+        y: p.y != null ? p.y : 0,
+        theta: p.theta != null ? p.theta : 0.85,
+        t: p.t != null ? p.t : 1.5,
+        branch: p.branch || 1
+      };
+      if (p.trace) traces[p.id] = [];
+    });
+
+    const hasDraggable = (cfg.points || []).some(p => p.draggable);
+    if (hasDraggable) {
+      document.getElementById("stageDragHint").style.display = "block";
+    }
+
+    // Toolbar
+    const tb = document.getElementById("stageToolbar");
+    tb.innerHTML = "";
+    const addTbBtn = (txt, fn) => {
+      const b = document.createElement("button");
+      b.className = "btn btn-sm";
+      b.textContent = txt;
+      b.addEventListener("click", fn);
+      tb.appendChild(b);
+      return b;
+    };
+    addTbBtn("＋ 放大", () => zoom(0.82));
+    addTbBtn("－ 缩小", () => zoom(1.22));
+    addTbBtn("↺ 重置", () => {
+      view = Object.assign({}, initialView);
+      Object.keys(traces).forEach(k => { traces[k] = []; });
+      render();
+    });
+    if (Object.keys(traces).length > 0) {
+      const btnTr = addTbBtn("✨ 轨迹: 开", () => {
+        traceEnabled = !traceEnabled;
+        btnTr.textContent = traceEnabled ? "✨ 轨迹: 开" : "✨ 轨迹: 关";
+        if (!traceEnabled) Object.keys(traces).forEach(k => { traces[k] = []; });
+        render();
+      });
+    }
+
+    // Sliders UI
+    const slidersGrid = document.getElementById("slidersGrid");
+    slidersGrid.innerHTML = "";
+    (cfg.sliders || []).forEach(s => {
+      const wrap = document.createElement("div");
+      wrap.className = "slider-item";
+      wrap.innerHTML = `<div class="slider-top"><span>${escapeHtml(s.label)}</span><span id="sval_${s.id}">${s.value}</span></div>
+        <input type="range" min="${s.min}" max="${s.max}" step="${s.step || 0.1}" value="${s.value}" />`;
+      const inp = wrap.querySelector("input");
+      inp.addEventListener("input", () => {
+        sliderVals[s.id] = parseFloat(inp.value);
+        wrap.querySelector(`#sval_${s.id}`).textContent = sliderVals[s.id].toFixed((String(s.step || 0.1).split(".")[1] || "").length);
+        Object.keys(traces).forEach(k => { traces[k] = []; });
+        render();
+      });
+      slidersGrid.appendChild(wrap);
+    });
+
+    function zoom(factor) {
+      const cx = (view.xMin + view.xMax) / 2;
+      const cy = (view.yMin + view.yMax) / 2;
+      const hw = ((view.xMax - view.xMin) / 2) * factor;
+      const hh = ((view.yMax - view.yMin) / 2) * factor;
+      view = { xMin: cx - hw, xMax: cx + hw, yMin: cy - hh, yMax: cy + hh };
+      render();
+    }
+
+    function makeTransforms(w, h) {
+      // Keep aspect ratio 1:1 so circles & conics are never distorted!
+      const xSpan = view.xMax - view.xMin;
+      const ySpan = view.yMax - view.yMin;
+      const scale = Math.min(w / xSpan, h / ySpan);
+      const cx = (view.xMin + view.xMax) / 2;
+      const cy = (view.yMin + view.yMax) / 2;
+      return {
+        scale,
+        toPx: (x, y) => ({ px: w / 2 + (x - cx) * scale, py: h / 2 - (y - cy) * scale }),
+        toMath: (px, py) => ({ x: cx + (px - w / 2) / scale, y: cy - (py - h / 2) / scale })
+      };
+    }
+
+    function computePoints() {
+      const scope = Object.assign({}, sliderVals);
+      const pts = {};
+      (cfg.points || []).forEach(p => {
+        const st = pointStates[p.id];
+        let x = st.x, y = st.y;
+        if (p.type === "on_ellipse") {
+          const cx = resolveNum(p.cx || 0, scope), cy = resolveNum(p.cy || 0, scope);
+          const a = resolveNum(p.a, scope), b = resolveNum(p.b, scope);
+          x = cx + a * Math.cos(st.theta);
+          y = cy + b * Math.sin(st.theta);
+        } else if (p.type === "on_circle") {
+          const cx = resolveNum(p.cx || 0, scope), cy = resolveNum(p.cy || 0, scope);
+          const r = resolveNum(p.r, scope);
+          x = cx + r * Math.cos(st.theta);
+          y = cy + r * Math.sin(st.theta);
+        } else if (p.type === "on_parabola") {
+          const pv = resolveNum(p.p || 2, scope);
+          if ((p.axis || "x") === "x") { y = st.t; x = (y * y) / (2 * pv); }
+          else { x = st.t; y = (x * x) / (2 * pv); }
+        } else if (p.type === "on_hyperbola") {
+          const a = resolveNum(p.a, scope), b = resolveNum(p.b, scope);
+          x = st.branch * a * Math.cosh(st.t);
+          y = b * Math.sinh(st.t);
+        } else if (p.type === "on_function") {
+          x = st.x;
+          y = evalExpr(p.expr, Object.assign({}, scope, { x }));
+        } else if (p.type === "computed") {
+          x = evalExpr(p.xExpr, Object.assign({}, scope, pts));
+          y = evalExpr(p.yExpr, Object.assign({}, scope, pts));
+        } else if (p.type === "foot_x") {
+          const src = pts[p.from];
+          x = src ? src.x : 0; y = 0;
+        } else if (p.type === "foot_y") {
+          const src = pts[p.from];
+          x = 0; y = src ? src.y : 0;
+        } else if (p.type === "midpoint") {
+          const A = pts[p.a], B = pts[p.b];
+          x = (A && B) ? (A.x + B.x) / 2 : 0;
+          y = (A && B) ? (A.y + B.y) / 2 : 0;
+        }
+        pts[p.id] = { x, y, def: p };
+        scope[p.id] = { x, y };
+        if (p.trace && traceEnabled && isVisibleForCurrentState(p)) {
+          const arr = traces[p.id];
+          const last = arr[arr.length - 1];
+          if (!last || Math.hypot(last.x - x, last.y - y) > 0.04) {
+            arr.push({ x, y });
+            if (arr.length > 260) arr.shift();
+          }
+        }
+      });
+      return { pts, scope };
+    }
+
+    function render() {
+      const { w, h } = resizeCanvas();
+      const pal = getPalette();
+      const { toPx, scale } = makeTransforms(w, h);
+      const { pts, scope } = computePoints();
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid & Axes
+      const xStart = Math.floor(view.xMin - 4), xEnd = Math.ceil(view.xMax + 4);
+      const yStart = Math.floor(view.yMin - 4), yEnd = Math.ceil(view.yMax + 4);
+      const step = scale < 28 ? 2 : 1;
+
+      if (cfg.showGrid !== false) {
+        ctx.strokeStyle = pal.grid;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let gx = xStart; gx <= xEnd; gx += step) {
+          const p = toPx(gx, 0).px;
+          ctx.moveTo(p, 0); ctx.lineTo(p, h);
+        }
+        for (let gy = yStart; gy <= yEnd; gy += step) {
+          const p = toPx(0, gy).py;
+          ctx.moveTo(0, p); ctx.lineTo(w, p);
+        }
+        ctx.stroke();
+      }
+
+      if (cfg.showAxes !== false) {
+        const origin = toPx(0, 0);
+        ctx.strokeStyle = pal.axis;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(0, origin.py); ctx.lineTo(w, origin.py);
+        ctx.moveTo(origin.px, 0); ctx.lineTo(origin.px, h);
+        ctx.stroke();
+
+        // Ticks & axis labels
+        ctx.fillStyle = pal.muted;
+        ctx.font = "11px sans-serif";
+        ctx.textAlign = "center";
+        for (let gx = xStart; gx <= xEnd; gx += step) {
+          if (gx === 0) continue;
+          const p = toPx(gx, 0);
+          if (p.px > 14 && p.px < w - 14) ctx.fillText(String(gx), p.px, origin.py + 14);
+        }
+        ctx.textAlign = "right";
+        for (let gy = yStart; gy <= yEnd; gy += step) {
+          if (gy === 0) continue;
+          const p = toPx(0, gy);
+          if (p.py > 14 && p.py < h - 14) ctx.fillText(String(gy), origin.px - 6, p.py + 4);
+        }
+        ctx.textAlign = "left";
+        ctx.font = "bold 12px sans-serif";
+        ctx.fillText("x", w - 16, origin.py - 6);
+        ctx.fillText("y", origin.px + 8, 16);
+        ctx.fillText("O", origin.px + 5, origin.py + 14);
+      }
+
+      // Draw Curves
+      (cfg.curves || []).forEach(c => {
+        if (!isVisibleForCurrentState(c)) return;
+        ctx.save();
+        ctx.strokeStyle = c.color || pal.primary;
+        ctx.lineWidth = c.width || 2.4;
+        if (c.dashed) ctx.setLineDash([6, 5]);
+
+        if (c.type === "ellipse") {
+          const cx = resolveNum(c.cx || 0, scope), cy = resolveNum(c.cy || 0, scope);
+          const a = resolveNum(c.a, scope), b = resolveNum(c.b, scope);
+          const ctr = toPx(cx, cy);
+          ctx.beginPath();
+          ctx.ellipse(ctr.px, ctr.py, Math.abs(a * scale), Math.abs(b * scale), 0, 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (c.type === "circle") {
+          const cx = resolveNum(c.cx || 0, scope), cy = resolveNum(c.cy || 0, scope);
+          const r = resolveNum(c.r, scope);
+          const ctr = toPx(cx, cy);
+          ctx.beginPath();
+          ctx.arc(ctr.px, ctr.py, Math.abs(r * scale), 0, Math.PI * 2);
+          ctx.stroke();
+        } else if (c.type === "parabola") {
+          const pv = resolveNum(c.p || 2, scope);
+          ctx.beginPath();
+          let started = false;
+          for (let t = -12; t <= 12; t += 0.08) {
+            const mx = (c.axis || "x") === "x" ? (t * t) / (2 * pv) : t;
+            const my = (c.axis || "x") === "x" ? t : (t * t) / (2 * pv);
+            const pt = toPx(mx, my);
+            if (!started) { ctx.moveTo(pt.px, pt.py); started = true; } else ctx.lineTo(pt.px, pt.py);
+          }
+          ctx.stroke();
+        } else if (c.type === "hyperbola") {
+          const a = resolveNum(c.a, scope), b = resolveNum(c.b, scope);
+          [-1, 1].forEach(branch => {
+            ctx.beginPath();
+            for (let t = -2.4; t <= 2.4; t += 0.06) {
+              const pt = toPx(branch * a * Math.cosh(t), b * Math.sinh(t));
+              if (t === -2.4) ctx.moveTo(pt.px, pt.py); else ctx.lineTo(pt.px, pt.py);
+            }
+            ctx.stroke();
+          });
+        } else if (c.type === "function") {
+          ctx.beginPath();
+          let started = false;
+          for (let px = 0; px <= w; px += 2) {
+            const mx = view.xMin + (px / w) * (view.xMax - view.xMin);
+            const my = evalExpr(c.expr, Object.assign({}, scope, { x: mx }));
+            if (!isFinite(my) || Math.abs(my) > 200) { started = false; continue; }
+            const pt = toPx(mx, my);
+            if (!started) { ctx.moveTo(pt.px, pt.py); started = true; } else ctx.lineTo(pt.px, pt.py);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      // Draw Traces
+      Object.keys(traces).forEach(pid => {
+        const arr = traces[pid];
+        if (!arr || arr.length < 2) return;
+        ctx.save();
+        ctx.strokeStyle = "rgba(168, 85, 247, 0.7)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        arr.forEach((pt, idx) => {
+          const px = toPx(pt.x, pt.y);
+          if (idx === 0) ctx.moveTo(px.px, px.py); else ctx.lineTo(px.px, px.py);
+        });
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Draw Geometric Elements (polygons, segments, tangents, angle arcs, labels)
+      (cfg.elements || []).forEach(el => {
+        if (!isVisibleForCurrentState(el)) return;
+        ctx.save();
+        if (el.type === "polygon") {
+          const verts = (el.points || []).map(id => pts[id]).filter(Boolean);
+          if (verts.length >= 3) {
+            ctx.fillStyle = el.fill || "rgba(37, 99, 235, 0.14)";
+            ctx.strokeStyle = el.stroke || "rgba(37, 99, 235, 0.5)";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            verts.forEach((v, idx) => {
+              const p = toPx(v.x, v.y);
+              if (idx === 0) ctx.moveTo(p.px, p.py); else ctx.lineTo(p.px, p.py);
+            });
+            ctx.closePath();
+            ctx.fill();
+            if (el.stroke) ctx.stroke();
+          }
+        } else if (el.type === "segment" || el.type === "dashed_segment") {
+          const A = pts[el.from], B = pts[el.to];
+          if (A && B) {
+            const pA = toPx(A.x, A.y), pB = toPx(B.x, B.y);
+            ctx.strokeStyle = el.color || pal.primary;
+            ctx.lineWidth = el.width || 2;
+            if (el.type === "dashed_segment" || el.dashed) ctx.setLineDash([6, 4]);
+            ctx.beginPath();
+            ctx.moveTo(pA.px, pA.py); ctx.lineTo(pB.px, pB.py);
+            ctx.stroke();
+            if (el.label) {
+              ctx.setLineDash([]);
+              ctx.fillStyle = el.color || pal.text;
+              ctx.font = "bold 12px sans-serif";
+              ctx.fillText(el.label, (pA.px + pB.px) / 2 + 6, (pA.py + pB.py) / 2 - 6);
+            }
+          }
+        } else if (el.type === "line") {
+          const A = pts[el.from], B = pts[el.to];
+          if (A && B) {
+            const dx = B.x - A.x, dy = B.y - A.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const p1 = toPx(A.x - (dx / len) * 30, A.y - (dy / len) * 30);
+            const p2 = toPx(A.x + (dx / len) * 30, A.y + (dy / len) * 30);
+            ctx.strokeStyle = el.color || pal.accent;
+            ctx.lineWidth = el.width || 1.8;
+            if (el.dashed) ctx.setLineDash([6, 4]);
+            ctx.beginPath(); ctx.moveTo(p1.px, p1.py); ctx.lineTo(p2.px, p2.py); ctx.stroke();
+          }
+        } else if (el.type === "tangent_ellipse") {
+          const P = pts[el.point];
+          const a = resolveNum(el.a, scope), b = resolveNum(el.b, scope);
+          if (P && a && b) {
+            // Tangent: (P.x/a^2)x + (P.y/b^2)y = 1 => dir = (-P.y/b^2, P.x/a^2)
+            const dx = -P.y / (b * b), dy = P.x / (a * a);
+            const len = Math.hypot(dx, dy) || 1;
+            const p1 = toPx(P.x - (dx / len) * 18, P.y - (dy / len) * 18);
+            const p2 = toPx(P.x + (dx / len) * 18, P.y + (dy / len) * 18);
+            ctx.strokeStyle = el.color || "#9333ea";
+            ctx.lineWidth = 2;
+            ctx.setLineDash([7, 4]);
+            ctx.beginPath(); ctx.moveTo(p1.px, p1.py); ctx.lineTo(p2.px, p2.py); ctx.stroke();
+          }
+        } else if (el.type === "right_angle") {
+          const P = pts[el.vertex];
+          if (P) {
+            const pv = toPx(P.x, P.y);
+            const sz = 10;
+            ctx.strokeStyle = el.color || pal.success;
+            ctx.lineWidth = 1.6;
+            const signY = (pts[el.ref] && pts[el.ref].y < 0) ? 1 : -1;
+            ctx.beginPath();
+            ctx.moveTo(pv.px + sz, pv.py);
+            ctx.lineTo(pv.px + sz, pv.py + signY * sz);
+            ctx.lineTo(pv.px, pv.py + signY * sz);
+            ctx.stroke();
+          }
+        } else if (el.type === "angle_arc") {
+          const A = pts[el.a], B = pts[el.vertex], C = pts[el.c];
+          if (A && B && C) {
+            const pA = toPx(A.x, A.y), pB = toPx(B.x, B.y), pC = toPx(C.x, C.y);
+            let a1 = Math.atan2(pA.py - pB.py, pA.px - pB.px);
+            let a2 = Math.atan2(pC.py - pB.py, pC.px - pB.px);
+            let diff = a2 - a1;
+            while (diff > Math.PI) diff -= Math.PI * 2;
+            while (diff < -Math.PI) diff += Math.PI * 2;
+            ctx.strokeStyle = el.color || pal.accent;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(pB.px, pB.py, 22, a1, a1 + diff, diff < 0);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      });
+
+      // Draw Points
+      (cfg.points || []).forEach(p => {
+        if (!isVisibleForCurrentState(p)) return;
+        const pos = pts[p.id];
+        const px = toPx(pos.x, pos.y);
+        ctx.save();
+        if (p.draggable) {
+          ctx.beginPath();
+          ctx.arc(px.px, px.py, 13, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(249, 115, 22, 0.22)";
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.arc(px.px, px.py, p.draggable ? 7 : 5, 0, Math.PI * 2);
+        ctx.fillStyle = p.color || (p.draggable ? pal.accent : pal.primary);
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        ctx.fillStyle = pal.text;
+        ctx.font = p.draggable ? "bold 13px sans-serif" : "600 12px sans-serif";
+        const coordStr = p.showCoords ? ` (${pos.x.toFixed(2)}, ${pos.y.toFixed(2)})` : "";
+        ctx.fillText((p.label || p.id) + coordStr, px.px + 10, px.py - 9);
+        ctx.restore();
+      });
+
+      // Update Live Measurements
+      updateMeasurements(scope);
+    }
+
+    function updateMeasurements(scope) {
+      const grid = document.getElementById("metricsGrid");
+      grid.innerHTML = "";
+      (cfg.measurements || []).forEach(m => {
+        if (!isVisibleForCurrentState(m)) return;
+        const val = evalExpr(m.expr, scope);
+        const formatted = isFinite(val) ? val.toFixed(m.decimals != null ? m.decimals : 2) + (m.unit || "") : "—";
+        const card = document.createElement("div");
+        card.className = "metric-card" + (m.highlight ? " highlight" : "");
+        card.innerHTML = `<span class="metric-label">${renderMath(m.label)}</span><span class="metric-value">${escapeHtml(formatted)}</span>`;
+        grid.appendChild(card);
+      });
+    }
+
+    // Mouse / Touch Drag Handling
+    let dragTarget = null;
+    let panStart = null;
+
+    function getPointerPos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return { px: clientX - rect.left, py: clientY - rect.top };
+    }
+
+    function findDraggablePoint(px, py) {
+      const rect = canvas.getBoundingClientRect();
+      const { toPx } = makeTransforms(rect.width, rect.height);
+      const { pts } = computePoints();
+      for (const p of (cfg.points || [])) {
+        if (!p.draggable || !isVisibleForCurrentState(p)) continue;
+        const pp = toPx(pts[p.id].x, pts[p.id].y);
+        if (Math.hypot(pp.px - px, pp.py - py) <= 22) return p;
+      }
+      return null;
+    }
+
+    function onDown(evt) {
+      const { px, py } = getPointerPos(evt);
+      const hit = findDraggablePoint(px, py);
+      if (hit) {
+        dragTarget = hit;
+        canvas.classList.add("dragging");
+        evt.preventDefault();
+      } else {
+        panStart = { px, py, view: Object.assign({}, view) };
+        canvas.classList.add("dragging");
+      }
+    }
+
+    function onMove(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const { px, py } = getPointerPos(evt);
+      const { toMath, scale } = makeTransforms(rect.width, rect.height);
+
+      if (dragTarget) {
+        evt.preventDefault();
+        const m = toMath(px, py);
+        const st = pointStates[dragTarget.id];
+        const scope = Object.assign({}, sliderVals);
+        if (dragTarget.type === "on_ellipse") {
+          const cx = resolveNum(dragTarget.cx || 0, scope), cy = resolveNum(dragTarget.cy || 0, scope);
+          const a = resolveNum(dragTarget.a, scope), b = resolveNum(dragTarget.b, scope);
+          st.theta = Math.atan2((m.y - cy) / (b || 1), (m.x - cx) / (a || 1));
+        } else if (dragTarget.type === "on_circle") {
+          const cx = resolveNum(dragTarget.cx || 0, scope), cy = resolveNum(dragTarget.cy || 0, scope);
+          st.theta = Math.atan2(m.y - cy, m.x - cx);
+        } else if (dragTarget.type === "on_parabola") {
+          st.t = Math.max(-8, Math.min(8, (dragTarget.axis || "x") === "x" ? m.y : m.x));
+        } else if (dragTarget.type === "on_hyperbola") {
+          const b = resolveNum(dragTarget.b, scope) || 1;
+          st.branch = m.x >= 0 ? 1 : -1;
+          st.t = Math.asinh(Math.max(-6, Math.min(6, m.y / b)));
+        } else if (dragTarget.type === "on_function") {
+          st.x = Math.max(view.xMin + 0.3, Math.min(view.xMax - 0.3, m.x));
+        } else {
+          st.x = m.x; st.y = m.y;
+        }
+        render();
+      } else if (panStart) {
+        const dx = (px - panStart.px) / scale;
+        const dy = -(py - panStart.py) / scale;
+        view = {
+          xMin: panStart.view.xMin - dx, xMax: panStart.view.xMax - dx,
+          yMin: panStart.view.yMin - dy, yMax: panStart.view.yMax - dy
+        };
+        render();
+      } else {
+        const hit = findDraggablePoint(px, py);
+        canvas.classList.toggle("hover-point", !!hit);
+      }
+    }
+
+    function onUp() {
+      dragTarget = null; panStart = null;
+      canvas.classList.remove("dragging");
+    }
+
+    canvas.addEventListener("mousedown", onDown);
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
+    canvas.addEventListener("touchstart", onDown, { passive: false });
+    window.addEventListener("touchmove", onMove, { passive: false });
+    window.addEventListener("touchend", onUp);
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      zoom(e.deltaY > 0 ? 1.12 : 0.89);
+    }, { passive: false });
+
+    return { render };
+  }
+
+  /* ---------- Engine B: Elementary Manipulative (小学数形结合学具) ---------- */
+  function createElementaryEngine(cfg) {
+    const scene = cfg.scene || "chicken_rabbit";
+    const totalHeads = cfg.totalHeads || 8;
+    const targetLegs = cfg.totalLegs || 26;
+    let rabbits = cfg.initialRabbits || 0;
+
+    document.getElementById("stageDragHint").style.display = "block";
+    document.getElementById("stageDragHint").textContent = "👆 点击下方按钮或拖动滑块，亲自把小鸡换成小兔！";
+
+    const extra = document.getElementById("extraControls");
+    const sliders = document.getElementById("slidersGrid");
+    extra.innerHTML = "";
+    sliders.innerHTML = "";
+
+    if (scene === "bar_model") {
+      // Interactive bar model (线段图：和差倍/比例)
+      const unitA = cfg.unitsA || 1;
+      const unitB = cfg.unitsB || 3;
+      const totalVal = cfg.totalValue || 48;
+      let guessUnit = cfg.initialUnitValue || 6;
+      document.getElementById("stageDragHint").textContent = "👆 拖动滑块调整「每 1 份」的大小，看看总和什么时候正好等于目标值！";
+      const sWrap = document.createElement("div");
+      sWrap.className = "slider-item";
+      sWrap.innerHTML = `<div class="slider-top"><span>📏 假设「1 份」的值</span><span id="elBarVal">${guessUnit}</span></div>
+        <input id="elBarSlider" type="range" min="1" max="${Math.max(20, Math.ceil(totalVal / Math.max(1, unitA)))}" step="1" value="${guessUnit}" />`;
+      sWrap.querySelector("input").addEventListener("input", (e) => {
+        guessUnit = parseInt(e.target.value, 10);
+        document.getElementById("elBarVal").textContent = guessUnit;
+        renderBar();
+      });
+      sliders.appendChild(sWrap);
+
+      function renderBar() {
+        const { w, h } = resizeCanvas();
+        const pal = getPalette();
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+        const unitW = Math.min(90, (w - 130) / Math.max(unitA, unitB, 1));
+        const drawRow = (y, label, count, color) => {
+          ctx.fillStyle = pal.text; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "left";
+          ctx.fillText(label, 24, y + 26);
+          for (let i = 0; i < count; i++) {
+            const bx = 90 + i * (unitW + 6);
+            ctx.fillStyle = color; ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.roundRect(bx, y, unitW, 42, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = "#fff"; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
+            ctx.fillText(String(guessUnit), bx + unitW / 2, y + 26);
+          }
+          ctx.fillStyle = pal.muted; ctx.textAlign = "left";
+          ctx.fillText(`= ${count * guessUnit}`, 96 + count * (unitW + 6), y + 26);
+        };
+        drawRow(90, cfg.labelA || "甲 (A)", unitA, "#2563eb");
+        drawRow(165, cfg.labelB || "乙 (B)", unitB, "#f97316");
+        const curSum = (unitA + unitB) * guessUnit;
+        ctx.fillStyle = curSum === totalVal ? pal.success : pal.text;
+        ctx.font = "bold 15px sans-serif"; ctx.textAlign = "left";
+        ctx.fillText(`一共 ${unitA + unitB} 份，当前总和 = ${curSum}（目标：${totalVal}）`, 24, 255);
+        document.getElementById("metricsGrid").innerHTML = `
+          <div class="metric-card"><span class="metric-label">总份数</span><span class="metric-value">${unitA + unitB} 份</span></div>
+          <div class="metric-card highlight"><span class="metric-label">当前总和</span><span class="metric-value">${curSum} / ${totalVal}</span></div>
+          <div class="metric-card"><span class="metric-label">${escapeHtml(cfg.labelA || "甲")}</span><span class="metric-value">${unitA * guessUnit}</span></div>
+          <div class="metric-card"><span class="metric-label">${escapeHtml(cfg.labelB || "乙")}</span><span class="metric-value">${unitB * guessUnit}</span></div>
+        `;
+      }
+      return { render: renderBar };
+    }
+
+    if (scene === "fraction_blocks") {
+      let denom = cfg.denominator || 6;
+      let numer = cfg.numerator || 2;
+      document.getElementById("stageDragHint").textContent = "🍕 拖动滑块改变分母和分子，直观感受分数的大小！";
+      sliders.innerHTML = `
+        <div class="slider-item"><div class="slider-top"><span>切分总份数（分母）</span><span id="frDen">${denom}</span></div>
+          <input id="frDenIn" type="range" min="2" max="12" step="1" value="${denom}" /></div>
+        <div class="slider-item"><div class="slider-top"><span>涂色份数（分子）</span><span id="frNum">${numer}</span></div>
+          <input id="frNumIn" type="range" min="0" max="${denom}" step="1" value="${numer}" /></div>`;
+      const denIn = sliders.querySelector("#frDenIn"), numIn = sliders.querySelector("#frNumIn");
+      denIn.addEventListener("input", () => {
+        denom = parseInt(denIn.value, 10);
+        numIn.max = denom;
+        if (numer > denom) { numer = denom; numIn.value = numer; }
+        sliders.querySelector("#frDen").textContent = denom;
+        sliders.querySelector("#frNum").textContent = numer;
+        renderFrac();
+      });
+      numIn.addEventListener("input", () => {
+        numer = parseInt(numIn.value, 10);
+        sliders.querySelector("#frNum").textContent = numer;
+        renderFrac();
+      });
+      function renderFrac() {
+        const { w, h } = resizeCanvas();
+        const pal = getPalette();
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+        const cx = w * 0.34, cy = h * 0.52, r = Math.min(w * 0.24, h * 0.36);
+        for (let i = 0; i < denom; i++) {
+          const a0 = -Math.PI / 2 + (i / denom) * Math.PI * 2;
+          const a1 = -Math.PI / 2 + ((i + 1) / denom) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, a0, a1); ctx.closePath();
+          ctx.fillStyle = i < numer ? "rgba(37,99,235,0.75)" : pal.panel;
+          ctx.fill(); ctx.strokeStyle = pal.axis; ctx.lineWidth = 2; ctx.stroke();
+        }
+        // Rectangular bar comparison on right
+        const bx = w * 0.62, by = h * 0.38, bw = w * 0.32, bh = 54;
+        for (let i = 0; i < denom; i++) {
+          ctx.fillStyle = i < numer ? "rgba(249,115,22,0.8)" : pal.panel;
+          ctx.fillRect(bx + (i / denom) * bw, by, bw / denom, bh);
+          ctx.strokeStyle = pal.axis; ctx.strokeRect(bx + (i / denom) * bw, by, bw / denom, bh);
+        }
+        ctx.fillStyle = pal.text; ctx.font = "bold 20px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(`${numer} / ${denom} = ${(numer / denom).toFixed(3)}`, bx + bw / 2, by + bh + 38);
+        document.getElementById("metricsGrid").innerHTML = `
+          <div class="metric-card highlight"><span class="metric-label">分数表示</span><span class="metric-value">${numer} / ${denom}</span></div>
+          <div class="metric-card"><span class="metric-label">对应小数</span><span class="metric-value">${(numer / denom).toFixed(3)}</span></div>
+          <div class="metric-card"><span class="metric-label">对应百分比</span><span class="metric-value">${((numer / denom) * 100).toFixed(1)}%</span></div>
+        `;
+      }
+      return { render: renderFrac };
+    }
+
+    if (scene === "chicken_rabbit") {
+      const btnAllC = document.createElement("button");
+      btnAllC.className = "btn btn-sm"; btnAllC.textContent = "🐥 先假设全是鸡";
+      btnAllC.onclick = () => { rabbits = 0; syncUI(); };
+
+      const btnAddR = document.createElement("button");
+      btnAddR.className = "btn btn-sm btn-primary"; btnAddR.textContent = "➕ 把 1 只鸡换成兔子（脚 +2）";
+      btnAddR.onclick = () => { if (rabbits < totalHeads) { rabbits++; syncUI(); } };
+
+      const btnSubR = document.createElement("button");
+      btnSubR.className = "btn btn-sm"; btnSubR.textContent = "➖ 换回 1 只鸡（脚 -2）";
+      btnSubR.onclick = () => { if (rabbits > 0) { rabbits--; syncUI(); } };
+
+      extra.append(btnAllC, btnAddR, btnSubR);
+
+      const sWrap = document.createElement("div");
+      sWrap.className = "slider-item";
+      sWrap.innerHTML = `<div class="slider-top"><span>🐇 兔子数量（把鸡一只只换成兔）</span><span id="elRabVal">${rabbits} 只</span></div>
+        <input id="elRabSlider" type="range" min="0" max="${totalHeads}" step="1" value="${rabbits}" />`;
+      sWrap.querySelector("input").addEventListener("input", (e) => {
+        rabbits = parseInt(e.target.value, 10);
+        syncUI();
+      });
+      sliders.appendChild(sWrap);
+    }
+
+    function syncUI() {
+      const sl = document.getElementById("elRabSlider");
+      const vl = document.getElementById("elRabVal");
+      if (sl) sl.value = rabbits;
+      if (vl) vl.textContent = rabbits + " 只";
+      render();
+    }
+
+    function drawAnimalCard(x, y, cardW, cardH, isRabbit, index, pal) {
+      ctx.save();
+      ctx.fillStyle = isRabbit ? (isDark ? "#312e81" : "#eef2ff") : (isDark ? "#3b2f13" : "#fefce8");
+      ctx.strokeStyle = isRabbit ? "#6366f1" : "#eab308";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x, y, cardW, cardH, 12);
+      ctx.fill(); ctx.stroke();
+
+      ctx.font = "28px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(isRabbit ? "🐇" : "🐥", x + cardW / 2, y + 38);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = "bold 12px sans-serif";
+      ctx.fillText(`第 ${index + 1} 只 · ${isRabbit ? "兔子" : "小鸡"}`, x + cardW / 2, y + 58);
+
+      // Draw visual legs clearly!
+      const legs = isRabbit ? 4 : 2;
+      const gap = cardW / (legs + 1);
+      ctx.strokeStyle = isRabbit ? "#6366f1" : "#d97706";
+      ctx.lineWidth = 3;
+      ctx.lineCap = "round";
+      for (let l = 1; l <= legs; l++) {
+        const lx = x + gap * l;
+        ctx.beginPath(); ctx.moveTo(lx, y + 66); ctx.lineTo(lx, y + 82); ctx.stroke();
+      }
+      ctx.fillStyle = pal.muted;
+      ctx.font = "11px sans-serif";
+      ctx.fillText(`${legs} 只脚`, x + cardW / 2, y + 96);
+      ctx.restore();
+    }
+
+    function render() {
+      const { w, h } = resizeCanvas();
+      const pal = getPalette();
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      const chickens = totalHeads - rabbits;
+      const currentLegs = chickens * 2 + rabbits * 4;
+      const diff = targetLegs - currentLegs;
+
+      // Top visual legs progress bar
+      const barX = 24, barY = 20, barW = w - 48, barH = 26;
+      const maxLegs = Math.max(targetLegs, totalHeads * 4);
+      ctx.fillStyle = pal.panel;
+      ctx.strokeStyle = pal.axis;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.roundRect(barX, barY, barW, barH, 8); ctx.fill(); ctx.stroke();
+
+      const fillW = Math.min(barW, (currentLegs / maxLegs) * barW);
+      ctx.fillStyle = diff === 0 ? pal.success : (diff > 0 ? pal.primary : pal.danger);
+      ctx.beginPath(); ctx.roundRect(barX, barY, fillW, barH, 8); ctx.fill();
+
+      // Target marker line
+      const targetX = barX + (targetLegs / maxLegs) * barW;
+      ctx.strokeStyle = pal.danger;
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(targetX, barY - 6); ctx.lineTo(targetX, barY + barH + 6); ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = pal.text;
+      ctx.font = "bold 12px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`当前总脚数：${currentLegs} 只`, barX, barY + barH + 22);
+      ctx.textAlign = "right";
+      ctx.fillStyle = diff === 0 ? pal.success : pal.danger;
+      ctx.fillText(
+        diff === 0 ? `🎉 刚好等于目标 ${targetLegs} 只脚！` :
+        (diff > 0 ? `🎯 目标 ${targetLegs} 只脚（还少 ${diff} 只脚）` : `🎯 目标 ${targetLegs} 只脚（多了 ${-diff} 只脚）`),
+        barX + barW, barY + barH + 22
+      );
+
+      // Draw animal cards grid
+      const cols = Math.min(4, Math.max(2, Math.floor((w - 32) / 128)));
+      const cardW = Math.min(136, (w - 32 - (cols - 1) * 12) / cols);
+      const cardH = 104;
+      const startX = (w - (cols * cardW + (cols - 1) * 12)) / 2;
+      const startY = 82;
+      for (let i = 0; i < totalHeads; i++) {
+        const col = i % cols, row = Math.floor(i / cols);
+        const isRabbit = i < rabbits;
+        drawAnimalCard(startX + col * (cardW + 12), startY + row * (cardH + 12), cardW, cardH, isRabbit, i, pal);
+      }
+
+      // Live Metrics
+      const grid = document.getElementById("metricsGrid");
+      grid.innerHTML = `
+        <div class="metric-card"><span class="metric-label">🐥 小鸡数量</span><span class="metric-value">${chickens} 只</span></div>
+        <div class="metric-card"><span class="metric-label">🐇 兔子数量</span><span class="metric-value">${rabbits} 只</span></div>
+        <div class="metric-card highlight"><span class="metric-label">🐾 当前总脚数</span><span class="metric-value">${currentLegs} / ${targetLegs}</span></div>
+        <div class="metric-card"><span class="metric-label">🔍 与目标脚数相差</span><span class="metric-value">${diff === 0 ? "0 (匹配!)" : (diff > 0 ? "少 " + diff + " 只" : "多 " + (-diff) + " 只")}</span></div>
+      `;
+    }
+
+    return { render };
+  }
+
+  /* ---------- Engine C: Physics Simulation (动态电路 / 斜面受力 / 凸透镜成像) ---------- */
+  function createPhysicsEngine(cfg) {
+    const scene = cfg.scene || "dc_circuit";
+
+    if (scene === "inclined_plane") {
+      let deg = cfg.angleDeg != null ? cfg.angleDeg : 30;
+      const mass = cfg.mass || 2;
+      const g = cfg.g || 10;
+      document.getElementById("stageDragHint").style.display = "block";
+      document.getElementById("stageDragHint").textContent = "📐 拖动斜面倾角滑块，观察重力沿斜面与垂直斜面的分力变化！";
+      const sliders = document.getElementById("slidersGrid");
+      sliders.innerHTML = `<div class="slider-item"><div class="slider-top"><span>斜面倾角 θ</span><span id="incAngVal">${deg}°</span></div>
+        <input id="incAngIn" type="range" min="10" max="60" step="1" value="${deg}" /></div>`;
+      sliders.querySelector("#incAngIn").addEventListener("input", (e) => {
+        deg = parseFloat(e.target.value);
+        document.getElementById("incAngVal").textContent = deg + "°";
+        renderInc();
+      });
+      function drawArrow(x1, y1, x2, y2, color, label) {
+        const pal = getPalette();
+        ctx.save(); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        const a = Math.atan2(y2 - y1, x2 - x1);
+        ctx.beginPath(); ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 9 * Math.cos(a - 0.4), y2 - 9 * Math.sin(a - 0.4));
+        ctx.lineTo(x2 - 9 * Math.cos(a + 0.4), y2 - 9 * Math.sin(a + 0.4));
+        ctx.closePath(); ctx.fill();
+        if (label) { ctx.font = "bold 12px sans-serif"; ctx.fillText(label, x2 + 6, y2 + 4); }
+        ctx.restore();
+      }
+      function renderInc() {
+        const { w, h } = resizeCanvas();
+        const pal = getPalette();
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+        const rad = deg * Math.PI / 180;
+        const baseL = Math.min(w * 0.65, 360), x0 = w * 0.18, y0 = h - 55;
+        const x1 = x0 + baseL, y1 = y0 - baseL * Math.tan(rad);
+        ctx.fillStyle = pal.panel; ctx.strokeStyle = pal.axis; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, Math.max(45, y1)); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        const bx = (x0 + x1) * 0.52, by = y0 - (bx - x0) * Math.tan(rad);
+        ctx.save(); ctx.translate(bx, by); ctx.rotate(-rad);
+        ctx.fillStyle = "rgba(37,99,235,0.22)"; ctx.strokeStyle = pal.primary; ctx.lineWidth = 2;
+        ctx.fillRect(-22, -32, 44, 32); ctx.strokeRect(-22, -32, 44, 32);
+        ctx.restore();
+
+        const cx = bx - 16 * Math.sin(rad), cy = by - 16 * Math.cos(rad);
+        const G = mass * g, G1 = G * Math.sin(rad), G2 = G * Math.cos(rad);
+        const sc = 4.2;
+        drawArrow(cx, cy, cx, cy + G * sc, "#dc2626", `G=${G.toFixed(1)}N`);
+        if (state.unlockedStep >= 1) {
+          drawArrow(cx, cy, cx - G1 * sc * Math.cos(rad), cy + G1 * sc * Math.sin(rad), "#f97316", `G₁=${G1.toFixed(1)}N`);
+          drawArrow(cx, cy, cx + G2 * sc * Math.sin(rad), cy + G2 * sc * Math.cos(rad), "#059669", `G₂=${G2.toFixed(1)}N`);
+          drawArrow(cx, cy, cx - G2 * sc * Math.sin(rad), cy - G2 * sc * Math.cos(rad), "#2563eb", `N=${G2.toFixed(1)}N`);
+        }
+        document.getElementById("metricsGrid").innerHTML = `
+          <div class="metric-card"><span class="metric-label">重力 G = mg</span><span class="metric-value">${G.toFixed(1)} N</span></div>
+          <div class="metric-card highlight"><span class="metric-label">下滑分力 G₁ = mg·sinθ</span><span class="metric-value">${G1.toFixed(2)} N</span></div>
+          <div class="metric-card"><span class="metric-label">压斜面分力 G₂ = mg·cosθ</span><span class="metric-value">${G2.toFixed(2)} N</span></div>
+        `;
+      }
+      return { render: renderInc };
+    }
+
+    if (scene === "convex_lens") {
+      const f = cfg.focalLength || 10;
+      let u = cfg.objectDistance || 24;
+      document.getElementById("stageDragHint").style.display = "block";
+      document.getElementById("stageDragHint").textContent = "🕯️ 拖动滑块改变物距 u，实时观察实像/虚像与放大缩小规律！";
+      const sliders = document.getElementById("slidersGrid");
+      sliders.innerHTML = `<div class="slider-item"><div class="slider-top"><span>物距 u（焦距 f = ${f}cm）</span><span id="lensUVal">${u} cm</span></div>
+        <input id="lensUIn" type="range" min="3" max="35" step="0.5" value="${u}" /></div>`;
+      sliders.querySelector("#lensUIn").addEventListener("input", (e) => {
+        u = parseFloat(e.target.value);
+        document.getElementById("lensUVal").textContent = u + " cm";
+        renderLens();
+      });
+      function renderLens() {
+        const { w, h } = resizeCanvas();
+        const pal = getPalette();
+        ctx.clearRect(0, 0, w, h); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+        const cx = w / 2, cy = h / 2, sc = Math.min(w / 76, 8);
+        // Principal axis & Lens
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(12, cy); ctx.lineTo(w - 12, cy); ctx.stroke();
+        ctx.strokeStyle = pal.primary; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(cx, cy - 110); ctx.lineTo(cx, cy + 110); ctx.stroke();
+        // F & 2F marks
+        [-2, -1, 1, 2].forEach(k => {
+          const x = cx + k * f * sc;
+          ctx.fillStyle = pal.danger; ctx.beginPath(); ctx.arc(x, cy, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText((Math.abs(k) === 2 ? "2F" : "F"), x, cy + 16);
+        });
+        // Object candle
+        const objH = 54, ox = cx - u * sc, oy = cy - objH;
+        ctx.strokeStyle = "#f97316"; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(ox, cy); ctx.lineTo(ox, oy); ctx.stroke();
+        // Image calculation
+        const atFocus = Math.abs(u - f) < 0.25;
+        let desc = "平行光不成像";
+        let vStr = "∞", magStr = "—";
+        if (!atFocus) {
+          const v = (u * f) / (u - f);
+          const mag = -v / u;
+          vStr = v.toFixed(1) + " cm";
+          magStr = Math.abs(mag).toFixed(2) + "x";
+          const ix = cx + v * sc, iy = cy - objH * mag;
+          // Ray 1: parallel -> through F
+          ctx.strokeStyle = "rgba(37,99,235,0.75)"; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, oy); ctx.lineTo(ix, iy); ctx.stroke();
+          // Ray 2: through optical center
+          ctx.strokeStyle = "rgba(5,150,105,0.75)";
+          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(cx, cy); ctx.lineTo(ix, iy); ctx.stroke();
+          // Image arrow
+          ctx.strokeStyle = v > 0 ? "#059669" : "#9333ea"; ctx.lineWidth = 3;
+          if (v < 0) ctx.setLineDash([5, 4]);
+          ctx.beginPath(); ctx.moveTo(ix, cy); ctx.lineTo(ix, iy); ctx.stroke();
+          ctx.setLineDash([]);
+          desc = v < 0 ? "正立、放大、虚像（放大镜）" : (Math.abs(mag) > 1.03 ? "倒立、放大、实像（投影仪）" : (Math.abs(mag) < 0.97 ? "倒立、缩小、实像（照相机）" : "倒立、等大、实像"));
+        }
+        document.getElementById("metricsGrid").innerHTML = `
+          <div class="metric-card"><span class="metric-label">物距 u / 焦距 f</span><span class="metric-value">${u} / ${f} cm</span></div>
+          <div class="metric-card"><span class="metric-label">像距 v</span><span class="metric-value">${vStr}</span></div>
+          <div class="metric-card"><span class="metric-label">放大倍数</span><span class="metric-value">${magStr}</span></div>
+          <div class="metric-card highlight"><span class="metric-label">成像性质</span><span class="metric-value" style="font-size:12px;font-family:inherit;">${desc}</span></div>
+        `;
+      }
+      return { render: renderLens };
+    }
+
+    const U = cfg.voltage || 6;
+    const R1 = cfg.rFixed || 10;
+    const R2Max = cfg.rSliderMax || 20;
+    let ratio = cfg.sliderRatio != null ? cfg.sliderRatio : 0.5;
+    let animPhase = 0;
+    let draggingSlider = false;
+    let lastMetricsSig = "";
+    let rheostatBox = { x: 0, y: 0, w: 180, h: 32 };
+
+    document.getElementById("stageDragHint").style.display = "block";
+    document.getElementById("stageDragHint").textContent = "👆 直接在电路图上左右拖动滑片 P，观察电流表和电压表示数！";
+
+    const sliders = document.getElementById("slidersGrid");
+    sliders.innerHTML = `<div class="slider-item">
+      <div class="slider-top"><span>🎚️ 滑动变阻器滑片 P 位置（向右滑动 R₂ 变大）</span><span id="phyR2Val">${(ratio * R2Max).toFixed(1)} Ω</span></div>
+      <input id="phySlider" type="range" min="0" max="1" step="0.01" value="${ratio}" />
+    </div>`;
+    const sl = sliders.querySelector("#phySlider");
+    sl.addEventListener("input", () => {
+      ratio = parseFloat(sl.value);
+      document.getElementById("phyR2Val").textContent = (ratio * R2Max).toFixed(1) + " Ω";
+      render();
+    });
+
+    function drawMeter(cx, cy, label, valueText, fraction, color, pal) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+      ctx.fillStyle = pal.bg; ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 2.4; ctx.stroke();
+      // Dial arc
+      ctx.beginPath(); ctx.arc(cx, cy + 4, 17, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.strokeStyle = pal.muted; ctx.lineWidth = 1.5; ctx.stroke();
+      // Needle
+      const ang = Math.PI * 1.15 + Math.max(0, Math.min(1, fraction)) * Math.PI * 0.7;
+      ctx.beginPath(); ctx.moveTo(cx, cy + 4); ctx.lineTo(cx + Math.cos(ang) * 16, cy + 4 + Math.sin(ang) * 16);
+      ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.fillStyle = pal.text; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(label, cx, cy + 19);
+      ctx.fillStyle = color; ctx.font = "bold 11px monospace";
+      ctx.fillText(valueText, cx, cy - 32);
+      ctx.restore();
+    }
+
+    function render() {
+      const { w, h } = resizeCanvas();
+      const pal = getPalette();
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const R2 = Math.max(0.01, ratio * R2Max);
+      const Rtot = R1 + R2;
+      const I = U / Rtot;
+      const U1 = I * R1;
+      const U2 = I * R2;
+
+      const left = Math.max(55, w * 0.14), right = Math.min(w - 55, w * 0.86);
+      const top = 115, bottom = h - 75;
+
+      // Main circuit loop wires
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(left, bottom); ctx.lineTo(left, top);
+      ctx.lineTo(right, top); ctx.lineTo(right, bottom);
+      ctx.lineTo(left, bottom); ctx.stroke();
+
+      // Animated current dots along main loop
+      const speed = I * 1.8;
+      animPhase = (animPhase + speed * 0.012) % 1;
+      const perimPts = [
+        { x: left, y: bottom }, { x: left, y: top }, { x: right, y: top }, { x: right, y: bottom }
+      ];
+      ctx.fillStyle = "#f97316";
+      for (let d = 0; d < 12; d++) {
+        const u = (d / 12 + animPhase) % 1;
+        const seg = Math.floor(u * 4);
+        const f = (u * 4) - seg;
+        const pA = perimPts[seg], pB = perimPts[(seg + 1) % 4];
+        ctx.beginPath();
+        ctx.arc(pA.x + (pB.x - pA.x) * f, pA.y + (pB.y - pA.y) * f, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Battery at bottom center
+      const bx = (left + right) / 2;
+      ctx.fillStyle = pal.bg; ctx.fillRect(bx - 22, bottom - 16, 44, 32);
+      ctx.strokeStyle = pal.danger; ctx.lineWidth = 3.5;
+      ctx.beginPath(); ctx.moveTo(bx - 7, bottom - 16); ctx.lineTo(bx - 7, bottom + 16); ctx.stroke();
+      ctx.strokeStyle = pal.primary; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(bx + 7, bottom - 9); ctx.lineTo(bx + 7, bottom + 9); ctx.stroke();
+      ctx.fillStyle = pal.text; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`电源 U = ${U}V`, bx, bottom + 34);
+
+      // Fixed Resistor R1 on top-left
+      const r1x = left + (right - left) * 0.14;
+      const r1w = Math.min(100, (right - left) * 0.24);
+      ctx.fillStyle = pal.panel; ctx.strokeStyle = pal.primary; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(r1x, top - 16, r1w, 32, 6); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = pal.text; ctx.font = "bold 13px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(`R₁ = ${R1}Ω`, r1x + r1w / 2, top + 5);
+
+      // Voltmeter V1 across R1 (always or step-controlled)
+      const v1y = top - 56;
+      ctx.strokeStyle = "#059669"; ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(r1x - 10, top); ctx.lineTo(r1x - 10, v1y); ctx.lineTo(r1x + r1w + 10, v1y); ctx.lineTo(r1x + r1w + 10, top);
+      ctx.stroke(); ctx.setLineDash([]);
+      drawMeter(r1x + r1w / 2, v1y, "V₁", U1.toFixed(2) + "V", U1 / U, "#059669", pal);
+
+      // Sliding Rheostat R2 on top-right
+      const r2x = left + (right - left) * 0.54;
+      const r2w = Math.min(170, (right - left) * 0.36);
+      rheostatBox = { x: r2x, y: top - 16, w: r2w, h: 32 };
+      ctx.fillStyle = pal.panel; ctx.strokeStyle = "#9333ea"; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(r2x, top - 16, r2w, 32, 6); ctx.fill(); ctx.stroke();
+      // Active resistance portion shading
+      ctx.fillStyle = "rgba(147, 51, 234, 0.24)";
+      ctx.fillRect(r2x + 2, top - 14, Math.max(4, ratio * (r2w - 4)), 28);
+      ctx.fillStyle = pal.text; ctx.font = "bold 12px sans-serif";
+      ctx.fillText(`R₂ = ${(ratio * R2Max).toFixed(1)}Ω`, r2x + r2w / 2, top + 34);
+
+      // Draggable slider knob P
+      const px = r2x + ratio * r2w;
+      ctx.strokeStyle = "#f97316"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(px, top - 36); ctx.lineTo(px, top - 16); ctx.stroke();
+      ctx.beginPath(); ctx.arc(px, top - 38, 11, 0, Math.PI * 2);
+      ctx.fillStyle = "#f97316"; ctx.fill();
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.font = "bold 11px sans-serif";
+      ctx.fillText("P", px, top - 34);
+
+      // Voltmeter V2 across R2
+      const v2y = top + 76;
+      ctx.strokeStyle = "#9333ea"; ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(r2x - 8, top); ctx.lineTo(r2x - 8, v2y); ctx.lineTo(r2x + r2w + 8, v2y); ctx.lineTo(r2x + r2w + 8, top);
+      ctx.stroke(); ctx.setLineDash([]);
+      drawMeter(r2x + r2w / 2, v2y, "V₂", U2.toFixed(2) + "V", U2 / U, "#9333ea", pal);
+
+      // Ammeter A on left vertical wire
+      drawMeter(left, (top + bottom) / 2, "A", I.toFixed(2) + "A", I / (U / R1), pal.primary, pal);
+
+      // Live Metrics (throttled update to avoid 60fps DOM thrash)
+      const sig = `${(ratio * R2Max).toFixed(1)}|${state.unlockedStep}`;
+      if (sig !== lastMetricsSig) {
+        lastMetricsSig = sig;
+        const grid = document.getElementById("metricsGrid");
+        const showFormulaHint = state.unlockedStep >= 1;
+        grid.innerHTML = `
+          <div class="metric-card"><span class="metric-label">接入阻值 R₂</span><span class="metric-value">${(ratio * R2Max).toFixed(1)} Ω</span></div>
+          <div class="metric-card highlight"><span class="metric-label">电流表示数 I</span><span class="metric-value">${I.toFixed(2)} A</span></div>
+          <div class="metric-card"><span class="metric-label">V₁ (R₁ 两端电压)</span><span class="metric-value">${U1.toFixed(2)} V</span></div>
+          <div class="metric-card"><span class="metric-label">V₂ (R₂ 两端电压)</span><span class="metric-value">${U2.toFixed(2)} V</span></div>
+          ${showFormulaHint ? `<div class="metric-card"><span class="metric-label">总电阻 R₁ + R₂</span><span class="metric-value">${Rtot.toFixed(1)} Ω</span></div>
+          <div class="metric-card"><span class="metric-label">电压之和 U₁ + U₂</span><span class="metric-value">${(U1 + U2).toFixed(2)} V</span></div>` : ""}
+        `;
+      }
+    }
+
+    // Direct canvas drag for slider knob P
+    function handleDrag(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const x = clientX - rect.left;
+      ratio = Math.max(0, Math.min(1, (x - rheostatBox.x) / (rheostatBox.w || 1)));
+      sl.value = ratio;
+      document.getElementById("phyR2Val").textContent = (ratio * R2Max).toFixed(1) + " Ω";
+      render();
+    }
+    canvas.addEventListener("mousedown", (e) => { draggingSlider = true; handleDrag(e); });
+    window.addEventListener("mousemove", (e) => { if (draggingSlider) handleDrag(e); });
+    window.addEventListener("mouseup", () => { draggingSlider = false; });
+    canvas.addEventListener("touchstart", (e) => { draggingSlider = true; handleDrag(e); e.preventDefault(); }, { passive: false });
+    window.addEventListener("touchmove", (e) => { if (draggingSlider) handleDrag(e); }, { passive: false });
+    window.addEventListener("touchend", () => { draggingSlider = false; });
+
+    // Gentle animation loop for current flow dots
+    function tick() {
+      render();
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    return { render };
+  }
+
+  /* ---------- Engine D: Chemistry Equilibrium & Rate Simulator ---------- */
+  function createChemistryEngine(cfg) {
+    // Reversible reaction: N2 + 3H2 <-> 2NH3 (exothermic ΔH < 0) or custom A + B <-> C
+    let concReactant = 1.0; // concentration factor
+    let temp = 450;         // Kelvin-like scale 300..650
+    let pressure = 1.0;     // 0.5..2.5
+    let catalyst = false;
+    let vFwd = 0.52, vRev = 0.52;
+    let targetEq = 0.52;
+    const historyFwd = Array(110).fill(0.52);
+    const historyRev = Array(110).fill(0.52);
+    let lastEvent = "初始平衡态：v(正) = v(逆) > 0";
+    let chemFrame = 0;
+
+    // Particles in vessel
+    const particles = [];
+    for (let i = 0; i < 36; i++) {
+      particles.push({
+        x: 20 + Math.random() * 200,
+        y: 60 + Math.random() * 250,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: (Math.random() - 0.5) * 2.2,
+        kind: i < 20 ? "reactant" : "product"
+      });
+    }
+
+    document.getElementById("stageDragHint").style.display = "block";
+    document.getElementById("stageDragHint").textContent = "🧪 点击下方实验扰动按钮，观察 v(正) 与 v(逆) 曲线如何突变再重新平衡！";
+
+    const extra = document.getElementById("extraControls");
+    extra.innerHTML = "";
+    const addChemBtn = (label, cls, fn) => {
+      const b = document.createElement("button");
+      b.className = "btn btn-sm " + cls;
+      b.textContent = label;
+      b.onclick = fn;
+      extra.appendChild(b);
+    };
+    addChemBtn("💧 增大反应物浓度", "btn-primary", () => {
+      concReactant = Math.min(2.0, concReactant + 0.35);
+      vFwd = Math.min(0.95, vFwd + 0.32); // Instant jump in vFwd, vRev continuous!
+      targetEq = Math.min(0.92, (vFwd + vRev) * 0.55);
+      lastEvent = "增大反应物浓度：v(正) 突然增大、v(逆) 原点连续 → 平衡正向移动！";
+    });
+    addChemBtn("🔥 升高温度 (放热反应)", "btn-accent", () => {
+      temp = Math.min(650, temp + 70);
+      vFwd = Math.min(0.92, vFwd + 0.14);
+      vRev = Math.min(0.97, vRev + 0.28); // Exothermic: reverse increases more!
+      targetEq = Math.min(0.94, (vFwd + vRev) * 0.52);
+      lastEvent = "升高温度：v(正)、v(逆) 均突增，但吸热方向 v(逆) 增幅更大 → 平衡逆向移动！";
+    });
+    addChemBtn("🗜️ 增大压强", "", () => {
+      pressure = Math.min(2.2, pressure + 0.4);
+      vFwd = Math.min(0.96, vFwd + 0.26); // Fewer gas moles on product side
+      vRev = Math.min(0.90, vRev + 0.14);
+      targetEq = Math.min(0.92, (vFwd + vRev) * 0.54);
+      lastEvent = "增大压强：两速率均突增，气体体积减小方向 v(正) 增幅更大 → 平衡正向移动！";
+    });
+    addChemBtn("⚡ 加入催化剂", "btn-success", () => {
+      catalyst = !catalyst;
+      const boost = catalyst ? 0.22 : -0.18;
+      vFwd = Math.max(0.2, Math.min(0.95, vFwd + boost));
+      vRev = Math.max(0.2, Math.min(0.95, vRev + boost));
+      targetEq = vFwd;
+      lastEvent = catalyst ? "加入催化剂：v(正) 与 v(逆) 同倍数增大，始终相等 → 平衡不移动！" : "移除催化剂：速率同倍数回落，平衡不移动。";
+    });
+    addChemBtn("↺ 重置平衡", "", () => {
+      concReactant = 1.0; temp = 450; pressure = 1.0; catalyst = false;
+      vFwd = 0.52; vRev = 0.52; targetEq = 0.52;
+      historyFwd.fill(0.52); historyRev.fill(0.52);
+      lastEvent = "已重置到初始动态平衡态：v(正) = v(逆)";
+    });
+
+    function render() {
+      const { w, h } = resizeCanvas();
+      const pal = getPalette();
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      // Gradually relax vFwd & vRev toward new equilibrium
+      vFwd += (targetEq - vFwd) * 0.025;
+      vRev += (targetEq - vRev) * 0.025;
+      historyFwd.push(vFwd); historyFwd.shift();
+      historyRev.push(vRev); historyRev.shift();
+
+      // Left Vessel
+      const vX = 18, vY = 52, vW = Math.max(150, w * 0.36), vH = h - 76;
+      ctx.fillStyle = pal.panel; ctx.strokeStyle = pal.axis; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(vX, vY, vW, vH, 12); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = pal.text; ctx.font = "bold 12.5px sans-serif"; ctx.textAlign = "left";
+      ctx.fillText("🔬 微观密闭容器（动态平衡）", vX, vY - 10);
+
+      const speedMult = (temp / 450) * (catalyst ? 1.35 : 1.0);
+      const targetProdRatio = Math.max(0.2, Math.min(0.8, 0.45 + (concReactant - 1) * 0.2 + (pressure - 1) * 0.18 - (temp - 450) / 700));
+      const desiredProducts = Math.round(particles.length * targetProdRatio);
+      let currentProducts = particles.filter(p => p.kind === "product").length;
+
+      particles.forEach((p, idx) => {
+        p.x += p.vx * speedMult;
+        p.y += p.vy * speedMult;
+        if (p.x < vX + 12) { p.x = vX + 12; p.vx *= -1; }
+        if (p.x > vX + vW - 12) { p.x = vX + vW - 12; p.vx *= -1; }
+        if (p.y < vY + 12) { p.y = vY + 12; p.vy *= -1; }
+        if (p.y > vY + vH - 12) { p.y = vY + vH - 12; p.vy *= -1; }
+        if (Math.random() < 0.02) {
+          if (currentProducts < desiredProducts && p.kind === "reactant") { p.kind = "product"; currentProducts++; }
+          else if (currentProducts > desiredProducts && p.kind === "product") { p.kind = "reactant"; currentProducts--; }
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.kind === "product" ? 7 : 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = p.kind === "product" ? "#f97316" : "#2563eb";
+        ctx.fill();
+      });
+
+      // Legend inside vessel bottom
+      ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif";
+      ctx.fillText("● 蓝: 反应物   ● 橙: 生成物", vX + 10, vY + vH - 10);
+
+      // Right v-t Graph
+      const gX = vX + vW + 34, gY = 52, gW = w - gX - 20, gH = h - 76;
+      ctx.fillStyle = pal.panel; ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+      ctx.fillRect(gX, gY, gW, gH);
+      // Axes
+      ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(gX, gY); ctx.lineTo(gX, gY + gH); ctx.lineTo(gX + gW, gY + gH); ctx.stroke();
+      ctx.fillStyle = pal.text; ctx.font = "bold 12.5px sans-serif";
+      ctx.fillText("📈 速率-时间图像 (v - t)", gX, gY - 10);
+      ctx.font = "11px sans-serif"; ctx.fillStyle = pal.muted;
+      ctx.fillText("速率 v", gX + 6, gY + 14);
+      ctx.fillText("时间 t →", gX + gW - 50, gY + gH - 8);
+
+      const drawCurve = (arr, color) => {
+        ctx.strokeStyle = color; ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        arr.forEach((val, i) => {
+          const px = gX + (i / (arr.length - 1)) * gW;
+          const py = gY + gH - val * (gH - 22) - 10;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+      };
+      drawCurve(historyFwd, "#2563eb");
+      drawCurve(historyRev, "#f97316");
+
+      // Curve labels
+      ctx.fillStyle = "#2563eb"; ctx.font = "bold 12px sans-serif";
+      ctx.fillText("— v(正)", gX + gW - 120, gY + 18);
+      ctx.fillStyle = "#f97316";
+      ctx.fillText("— v(逆)", gX + gW - 58, gY + 18);
+
+      // Metrics (throttled every 10 frames to keep DOM smooth)
+      chemFrame++;
+      if (chemFrame === 1 || chemFrame % 10 === 0) {
+        const status = Math.abs(vFwd - vRev) < 0.015 ? "⚖️ 动态平衡" : (vFwd > vRev ? "➡️ 正向移动" : "⬅️ 逆向移动");
+        const grid = document.getElementById("metricsGrid");
+        grid.innerHTML = `
+          <div class="metric-card highlight"><span class="metric-label">当前状态</span><span class="metric-value" style="font-size:14px;">${status}</span></div>
+          <div class="metric-card"><span class="metric-label">正反应速率 v(正)</span><span class="metric-value">${(vFwd * 100).toFixed(0)}</span></div>
+          <div class="metric-card"><span class="metric-label">逆反应速率 v(逆)</span><span class="metric-value">${(vRev * 100).toFixed(0)}</span></div>
+          <div class="metric-card"><span class="metric-label">实验观察</span><span class="metric-value" style="font-size:11.5px;font-family:inherit;">${escapeHtml(lastEvent)}</span></div>
+        `;
+      }
+    }
+
+    function tick() { render(); requestAnimationFrame(tick); }
+    requestAnimationFrame(tick);
+    return { render };
+  }
+
+  /* ---------- Engine E: Concept Map ---------- */
+  function createConceptMapEngine(cfg) {
+    let selectedId = (cfg.nodes && cfg.nodes[0]) ? cfg.nodes[0].id : null;
+    document.getElementById("stageDragHint").style.display = "block";
+    document.getElementById("stageDragHint").textContent = "👆 点击概念节点查看详解与关联";
+
+    function render() {
+      const { w, h } = resizeCanvas();
+      const pal = getPalette();
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, w, h);
+
+      const nodePos = {};
+      (cfg.nodes || []).forEach(n => {
+        nodePos[n.id] = { x: (n.x || 0.5) * w, y: (n.y || 0.5) * h, n };
+      });
+
+      // Edges
+      (cfg.edges || []).forEach(e => {
+        const A = nodePos[e.from], B = nodePos[e.to];
+        if (!A || !B || !isVisibleForCurrentState(A.n) || !isVisibleForCurrentState(B.n)) return;
+        ctx.strokeStyle = pal.axis; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+        if (e.label) {
+          ctx.fillStyle = pal.muted; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(e.label, (A.x + B.x) / 2, (A.y + B.y) / 2 - 6);
+        }
+      });
+
+      // Nodes
+      (cfg.nodes || []).forEach(n => {
+        if (!isVisibleForCurrentState(n)) return;
+        const pos = nodePos[n.id];
+        const isSel = n.id === selectedId;
+        const nw = 132, nh = 44;
+        ctx.fillStyle = isSel ? pal.primary : pal.panel;
+        ctx.strokeStyle = isSel ? pal.primary : pal.axis;
+        ctx.lineWidth = isSel ? 2.5 : 1.5;
+        ctx.beginPath(); ctx.roundRect(pos.x - nw / 2, pos.y - nh / 2, nw, nh, 10); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = isSel ? "#ffffff" : pal.text;
+        ctx.font = "bold 12.5px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(n.label, pos.x, pos.y + 5);
+      });
+
+      // Selected detail card in metrics area
+      const selNode = (cfg.nodes || []).find(n => n.id === selectedId);
+      const grid = document.getElementById("metricsGrid");
+      if (selNode) {
+        grid.innerHTML = `<div class="metric-card highlight" style="grid-column: 1 / -1;">
+          <span class="metric-label">📌 当前聚焦知识点：${escapeHtml(selNode.label)}</span>
+          <div style="font-size:13.5px;margin-top:4px;">${renderMath(selNode.detail || selNode.summary || "")}</div>
+        </div>`;
+      }
+    }
+
+    canvas.addEventListener("click", (evt) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = evt.clientX - rect.left, y = evt.clientY - rect.top;
+      for (const n of (cfg.nodes || [])) {
+        if (!isVisibleForCurrentState(n)) continue;
+        const nx = (n.x || 0.5) * rect.width, ny = (n.y || 0.5) * rect.height;
+        if (Math.abs(x - nx) <= 68 && Math.abs(y - ny) <= 24) {
+          selectedId = n.id;
+          render();
+          if (n.narration) voiceEngine.speakText(n.narration, n.audioDataUri);
+          break;
+        }
+      }
+    });
+
+    return { render };
+  }
+
+  /* ===================== 7. Render Pedagogical UI ===================== */
+  function renderHeader() {
+    document.getElementById("lessonTitle").textContent = LESSON.title || "苏格拉底交互助学画板";
+    const modeLabel = LESSON.mode === "concept" ? "💡 知识点交互探索" : "🎯 循序渐进解题";
+    const voiceBadge = voiceEngine.engineMode === "embedded"
+      ? "🎙️ AI 拟真老师语音"
+      : (voiceEngine.engineMode === "webspeech" ? "🔊 浏览器语音讲解" : "📝 同步字幕引导");
+    document.getElementById("badgeRow").innerHTML = `
+      <span class="pill pill-primary">${modeLabel}</span>
+      <span class="pill">📚 ${escapeHtml(LESSON.subject || "全科")} · ${escapeHtml((LESSON.grade && LESSON.grade.label) || "K12")}</span>
+      <span class="pill pill-guard">🛡️ 防超纲保护</span>
+      <span class="pill pill-voice">${voiceBadge}</span>
+    `;
+
+    const prob = LESSON.problem || {};
+    let probHtml = `<div><strong>${LESSON.mode === "concept" ? "核心主题" : "题目"}：</strong>${renderMath(prob.statement || "")}</div>`;
+    if ((prob.given && prob.given.length) || prob.goal) {
+      probHtml += `<div class="problem-meta">`;
+      if (prob.given && prob.given.length) {
+        probHtml += `<span><strong>已知：</strong>${prob.given.map(renderMath).join("；")}</span>`;
+      }
+      if (prob.goal) {
+        probHtml += `<span><strong>目标：</strong>${renderMath(prob.goal)}</span>`;
+      }
+      probHtml += `</div>`;
+    }
+    document.getElementById("problemBox").innerHTML = probHtml;
+    document.getElementById("guardrailTip").innerHTML =
+      `<span>🛡️ <strong>当前学段红线：</strong>${escapeHtml((LESSON.grade && LESSON.grade.guardrailNote) || "严格匹配当前年级课标方法，绝不超纲。")}</span>`;
+  }
+
+  function updateProgressUI() {
+    const pct = totalSteps ? Math.round(((state.unlockedStep + 1) / totalSteps) * 100) : 100;
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressLabel").textContent = `已解锁 ${state.unlockedStep + 1} / ${totalSteps} 步`;
+
+    const stepObj = (LESSON.steps || [])[state.activeStep];
+    document.getElementById("stageStepBadge").textContent =
+      `Step ${state.activeStep} · ${stepObj ? stepObj.title : "探索中"}${state.unlockedStep < totalSteps - 1 ? "（防剧透）" : "（全部解锁）"}`;
+
+    if (state.unlockedStep >= totalSteps - 1) {
+      state.methodsUnlocked = true;
+    }
+    const mBtn = document.getElementById("tabBtnMethods");
+    const tBtn = document.getElementById("tabBtnTakeaway");
+    mBtn.textContent = state.methodsUnlocked ? "⚖️ 多解法对比 ✨" : "⚖️ 多解法对比 🔒";
+    mBtn.classList.toggle("locked-tab", !state.methodsUnlocked);
+    tBtn.textContent = state.methodsUnlocked ? "🎯 复盘与变式 ✨" : "🎯 复盘与变式 🔒";
+    tBtn.classList.toggle("locked-tab", !state.methodsUnlocked);
+  }
+
+  function renderStepsTab() {
+    const container = document.getElementById("tabSteps");
+    container.innerHTML = "";
+    (LESSON.steps || []).forEach((step, idx) => {
+      const unlocked = idx <= state.unlockedStep;
+      const isActive = idx === state.activeStep;
+      const isDone = idx < state.unlockedStep || state.solvedCheckpoints[step.id];
+
+      const card = document.createElement("div");
+      card.className = "step-card" + (isActive ? " active" : "") + (!unlocked ? " locked" : "") + (isDone ? " completed" : "");
+
+      const head = document.createElement("div");
+      head.className = "step-head";
+      head.innerHTML = `
+        <div class="step-head-left">
+          <span class="step-num">${isDone && !isActive ? "✓" : (unlocked ? idx : "🔒")}</span>
+          <span class="step-title">${escapeHtml(step.title)}</span>
+        </div>
+        ${unlocked ? `<button class="btn btn-sm btn-ghost step-speak-btn" data-idx="${idx}" title="朗读这一步">🔊</button>` : `<span style="font-size:12px;color:var(--ui-muted);">待解锁</span>`}
+      `;
+      head.addEventListener("click", (e) => {
+        if (e.target.closest(".step-speak-btn")) {
+          e.stopPropagation();
+          voiceEngine.speakText(step.narration || step.prompt, step.audioDataUri);
+          return;
+        }
+        if (unlocked) {
+          state.activeStep = idx;
+          renderStepsTab();
+          updateProgressUI();
+          if (engineInstance) engineInstance.render();
+        } else if (idx === state.unlockedStep + 1) {
+          if (confirm("先完成上一步的思考效果更好哦！确定现在解锁这一步吗？")) {
+            unlockStep(idx);
+          }
+        }
+      });
+      card.appendChild(head);
+
+      if (unlocked && isActive) {
+        const body = document.createElement("div");
+        body.className = "step-body";
+
+        if (step.prompt) {
+          const pBox = document.createElement("div");
+          pBox.className = "prompt-box";
+          pBox.innerHTML = `<strong>🤔 引导思考：</strong>${renderMath(step.prompt)}`;
+          body.appendChild(pBox);
+        }
+
+        // Checkpoint interactive question
+        if (step.checkpoint && step.checkpoint.options) {
+          const cp = document.createElement("div");
+          cp.className = "checkpoint-box";
+          cp.innerHTML = `<div class="checkpoint-q">🧩 ${renderMath(step.checkpoint.question)}</div>`;
+          const fb = document.createElement("div");
+          fb.className = "feedback-box";
+
+          step.checkpoint.options.forEach((opt, oIdx) => {
+            const ob = document.createElement("button");
+            ob.className = "opt-btn";
+            ob.innerHTML = renderMath(opt.label);
+            ob.addEventListener("click", () => {
+              cp.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
+              ob.classList.add(opt.correct ? "correct" : "wrong");
+              fb.className = "feedback-box show " + (opt.correct ? "ok" : "err");
+              fb.innerHTML = (opt.correct ? "✅ " : "💡 ") + renderMath(opt.feedback);
+              if (opt.correct) {
+                state.solvedCheckpoints[step.id] = true;
+                const rev = body.querySelector(".reveal-box");
+                if (rev) rev.style.display = "block";
+              }
+            });
+            cp.appendChild(ob);
+          });
+          cp.appendChild(fb);
+          body.appendChild(cp);
+        }
+
+        // Hint Box
+        if (step.hint) {
+          const hBox = document.createElement("div");
+          hBox.className = "hint-box" + (state.hintsShown[step.id] ? " show" : "");
+          hBox.innerHTML = `<strong>💡 锦囊提示：</strong>${renderMath(step.hint)}`;
+          body.appendChild(hBox);
+        }
+
+        // Reveal summary (shown once checkpoint solved or if step already passed)
+        if (step.revealText) {
+          const rBox = document.createElement("div");
+          rBox.className = "reveal-box";
+          const showRev = !step.checkpoint || state.solvedCheckpoints[step.id] || idx < state.unlockedStep;
+          rBox.style.display = showRev ? "block" : "none";
+          rBox.innerHTML = `<strong>📌 本步发现：</strong>${renderMath(step.revealText)}`;
+          body.appendChild(rBox);
+        }
+
+        // Footer Actions
+        const footer = document.createElement("div");
+        footer.className = "step-footer";
+        const leftBtns = document.createElement("div");
+        leftBtns.style.display = "flex"; leftBtns.style.gap = "6px";
+        if (step.hint) {
+          const hb = document.createElement("button");
+          hb.className = "btn btn-sm";
+          hb.textContent = state.hintsShown[step.id] ? "收起提示" : "💡 看一点提示";
+          hb.onclick = () => {
+            state.hintsShown[step.id] = !state.hintsShown[step.id];
+            renderStepsTab();
+          };
+          leftBtns.appendChild(hb);
+        }
+        const sb = document.createElement("button");
+        sb.className = "btn btn-sm";
+        sb.textContent = "🔊 听本步语音";
+        sb.onclick = () => voiceEngine.speakText(step.narration || step.prompt, step.audioDataUri);
+        leftBtns.appendChild(sb);
+        footer.appendChild(leftBtns);
+
+        if (idx < totalSteps - 1) {
+          const nb = document.createElement("button");
+          nb.className = "btn btn-sm btn-primary";
+          nb.textContent = "我懂了，解锁下一步 →";
+          nb.onclick = () => unlockStep(idx + 1);
+          footer.appendChild(nb);
+        } else {
+          const fb = document.createElement("button");
+          fb.className = "btn btn-sm btn-success";
+          fb.textContent = "🎉 完成！查看多种解法对比 →";
+          fb.onclick = () => {
+            state.methodsUnlocked = true;
+            switchTab("methods");
+          };
+          footer.appendChild(fb);
+        }
+        body.appendChild(footer);
+        card.appendChild(body);
+      }
+
+      container.appendChild(card);
+    });
+  }
+
+  function unlockStep(idx) {
+    state.unlockedStep = Math.max(state.unlockedStep, idx);
+    state.activeStep = idx;
+    updateProgressUI();
+    renderStepsTab();
+    renderMethodsTab();
+    renderTakeawayTab();
+    if (engineInstance) engineInstance.render();
+  }
+
+  function renderMethodsTab() {
+    const container = document.getElementById("tabMethods");
+    container.innerHTML = "";
+    const methods = LESSON.methods || [];
+    if (!methods.length) {
+      container.innerHTML = `<div class="lock-overlay">本知识点以直觉理解与图谱建构为主，无需多解法矩阵。</div>`;
+      return;
+    }
+    if (!state.methodsUnlocked) {
+      container.innerHTML = `<div class="lock-overlay">
+        <div style="font-size:28px;">🔒</div>
+        <strong>先走完「循序渐进引导」再对比多种解法哦！</strong>
+        <div style="font-size:12.5px;color:var(--ui-muted);">自己先动手推完一遍，再看「最易理解法 vs 考场最优解」收获翻倍！</div>
+        <button class="btn btn-sm" id="btnForceUnlockMethods">我已做完，直接解锁对比</button>
+      </div>`;
+      container.querySelector("#btnForceUnlockMethods").onclick = () => {
+        state.unlockedStep = totalSteps - 1;
+        state.methodsUnlocked = true;
+        updateProgressUI(); renderStepsTab(); renderMethodsTab(); renderTakeawayTab();
+        if (engineInstance) engineInstance.render();
+      };
+      return;
+    }
+
+    const selRow = document.createElement("div");
+    selRow.className = "method-selector";
+    methods.forEach(m => {
+      const btn = document.createElement("button");
+      btn.className = "method-pill" + (m.id === state.activeMethodId ? " active" : "");
+      const tagCls = m.badgeColor === "indigo" ? "tag-indigo" : (m.badgeColor === "amber" ? "tag-amber" : "tag-emerald");
+      btn.innerHTML = `<span class="method-tag ${tagCls}">${escapeHtml(m.tag)}</span><div style="font-weight:700;font-size:13px;">${escapeHtml(m.title)}</div>`;
+      btn.onclick = () => {
+        state.activeMethodId = m.id;
+        renderMethodsTab();
+        if (engineInstance) engineInstance.render();
+      };
+      selRow.appendChild(btn);
+    });
+    container.appendChild(selRow);
+
+    const activeM = methods.find(m => m.id === state.activeMethodId) || methods[0];
+    if (activeM) {
+      const card = document.createElement("div");
+      card.className = "method-card";
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <strong>${escapeHtml(activeM.title)}</strong>
+          <button class="btn btn-sm btn-primary" id="btnSpeakMethod">🔊 听这种解法讲解</button>
+        </div>
+        <div style="font-size:13px;color:var(--ui-muted);">${renderMath(activeM.summary)}</div>
+        <ol class="method-steps">${(activeM.steps || []).map(s => `<li>${renderMath(s)}</li>`).join("")}</ol>
+      `;
+      card.querySelector("#btnSpeakMethod").onclick = () => voiceEngine.speakText(activeM.narration || activeM.summary, activeM.audioDataUri);
+      container.appendChild(card);
+    }
+
+    // Comparison Matrix Table
+    const tblWrap = document.createElement("div");
+    tblWrap.innerHTML = `
+      <div style="font-weight:700;font-size:13px;margin:4px 0 6px;">📊 一张表看懂：什么时候用哪种方法？</div>
+      <table class="compare-table">
+        <thead><tr><th>解法</th><th>优点</th><th>避坑点</th><th>适用场景</th></tr></thead>
+        <tbody>
+          ${methods.map(m => `<tr>
+            <td><strong>${escapeHtml(m.tag)}</strong><br>${escapeHtml(m.title)}</td>
+            <td>${renderMath(m.pros || "")}</td>
+            <td>${renderMath(m.caution || "")}</td>
+            <td>${renderMath(m.bestFor || "")}</td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+    `;
+    container.appendChild(tblWrap);
+  }
+
+  function renderTakeawayTab() {
+    const container = document.getElementById("tabTakeaway");
+    container.innerHTML = "";
+    if (!state.methodsUnlocked) {
+      container.innerHTML = `<div class="lock-overlay">
+        <div style="font-size:28px;">🎯</div>
+        <strong>完成前面的思考步骤后解锁复盘卡与举一反三！</strong>
+      </div>`;
+      return;
+    }
+
+    const tk = LESSON.takeaway || {};
+    if (tk.mantra) {
+      const mc = document.createElement("div");
+      mc.className = "mantra-card";
+      mc.innerHTML = `📌 一句话模型口诀：<div style="margin-top:4px;font-weight:600;">${renderMath(tk.mantra)}</div>`;
+      container.appendChild(mc);
+    }
+    if (tk.pitfalls && tk.pitfalls.length) {
+      const pf = document.createElement("div");
+      pf.className = "method-card";
+      pf.innerHTML = `<strong>⚠️ 高频避坑提醒</strong><ul class="pitfall-list">${tk.pitfalls.map(p => `<li>${renderMath(p)}</li>`).join("")}</ul>`;
+      container.appendChild(pf);
+    }
+    if (tk.variantQuiz) {
+      const qBox = document.createElement("div");
+      qBox.className = "method-card";
+      qBox.innerHTML = `<strong>🔁 举一反三小挑战</strong><div style="font-size:13.5px;">${renderMath(tk.variantQuiz.question)}</div>`;
+      const fb = document.createElement("div");
+      fb.className = "feedback-box";
+      (tk.variantQuiz.options || []).forEach(opt => {
+        const ob = document.createElement("button");
+        ob.className = "opt-btn";
+        ob.innerHTML = renderMath(opt.label);
+        ob.onclick = () => {
+          qBox.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("correct", "wrong"));
+          ob.classList.add(opt.correct ? "correct" : "wrong");
+          fb.className = "feedback-box show " + (opt.correct ? "ok" : "err");
+          fb.innerHTML = (opt.correct ? "🎉 " : "💡 ") + renderMath(opt.feedback);
+        };
+        qBox.appendChild(ob);
+      });
+      qBox.appendChild(fb);
+      container.appendChild(qBox);
+    }
+
+    // Export Markdown Notes Button
+    const copyBtn = document.createElement("button");
+    copyBtn.className = "btn btn-primary";
+    copyBtn.textContent = "📋 一键复制复盘笔记（Markdown）";
+    copyBtn.onclick = () => {
+      const md = [
+        `# ${LESSON.title}`,
+        `- 学科/学段：${LESSON.subject} · ${(LESSON.grade && LESSON.grade.label) || ""}`,
+        `- 题目/主题：${(LESSON.problem && LESSON.problem.statement) || ""}`,
+        ``,
+        `## 核心口诀`,
+        tk.mantra || "",
+        ``,
+        `## 易错避坑`,
+        ...(tk.pitfalls || []).map(p => `- ${p}`),
+        ``,
+        `## 多解法总结`,
+        ...(LESSON.methods || []).map(m => `### [${m.tag}] ${m.title}\n${m.summary}\n` + (m.steps || []).map((s, i) => `${i + 1}. ${s}`).join("\n"))
+      ].join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(md).then(() => {
+          copyBtn.textContent = "✅ 已复制到剪贴板，可直接粘贴到错题本！";
+          setTimeout(() => { copyBtn.textContent = "📋 一键复制复盘笔记（Markdown）"; }, 2200);
+        });
+      }
+    };
+    container.appendChild(copyBtn);
+  }
+
+  function switchTab(tabName) {
+    state.activeTab = tabName;
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+    document.getElementById("tabSteps").style.display = tabName === "steps" ? "flex" : "none";
+    document.getElementById("tabMethods").style.display = tabName === "methods" ? "flex" : "none";
+    document.getElementById("tabTakeaway").style.display = tabName === "takeaway" ? "flex" : "none";
+    if (engineInstance) engineInstance.render();
+  }
+
+  /* ===================== 8. Wire Events & Boot ===================== */
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  document.getElementById("btnSpeakCurrent").addEventListener("click", () => {
+    if (voiceEngine.isPlaying()) { voiceEngine.stop(); return; }
+    const step = (LESSON.steps || [])[state.activeStep];
+    if (step) voiceEngine.speakText(step.narration || step.prompt, step.audioDataUri);
+  });
+
+  document.getElementById("btnSpeakAll").addEventListener("click", () => {
+    const items = (LESSON.steps || []).slice(0, state.unlockedStep + 1).map(s => ({
+      text: s.narration || s.prompt, audioDataUri: s.audioDataUri
+    }));
+    voiceEngine.speakList(items);
+  });
+
+  document.getElementById("btnStopVoice").addEventListener("click", () => voiceEngine.stop());
+
+  document.querySelectorAll(".speed-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.speechRate = parseFloat(btn.dataset.rate);
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.toggle("active", b === btn));
+    });
+  });
+
+  // Boot chosen visual engine
+  const eng = (LESSON.visual && LESSON.visual.engine) || "geometry2d";
+  const engCfg = (LESSON.visual && LESSON.visual.config) || {};
+  const titleMap = {
+    geometry2d: "📐 类 GeoGebra 动态几何画板",
+    elementary_manipulative: "🧩 小学数形结合交互学具",
+    physics_sim: "⚡ 中学物理动态实验台",
+    chemistry_lab: "🧪 化学微观粒子与平衡实验室",
+    concept_map: "🧠 交互式概念图谱"
+  };
+  document.getElementById("stageTitle").textContent = titleMap[eng] || "🧭 交互探索画板";
+
+  if (eng === "geometry2d") engineInstance = createGeometry2DEngine(engCfg);
+  else if (eng === "elementary_manipulative") engineInstance = createElementaryEngine(engCfg);
+  else if (eng === "physics_sim") engineInstance = createPhysicsEngine(engCfg);
+  else if (eng === "chemistry_lab") engineInstance = createChemistryEngine(engCfg);
+  else engineInstance = createConceptMapEngine(engCfg);
+
+  renderHeader();
+  updateProgressUI();
+  renderStepsTab();
+  renderMethodsTab();
+  renderTakeawayTab();
+  applyTheme(isDark);
+
+  window.addEventListener("resize", () => { if (engineInstance) engineInstance.render(); });
+})();
+</script>
+</body>
+</html>

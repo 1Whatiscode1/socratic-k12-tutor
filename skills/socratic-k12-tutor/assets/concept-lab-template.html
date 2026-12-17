@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>__PAGE_TITLE__</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 14px; line-height: 1.65; }
+  .app-shell {
+    --ui-bg: var(--background, #f6f8fc);
+    --ui-surface: var(--card, #ffffff);
+    --ui-surface-alt: var(--content, #f8fafc);
+    --ui-border: var(--card-border, var(--border, #dbe3ef));
+    --ui-text: var(--foreground, #0f172a);
+    --ui-muted: var(--muted-foreground, #475569);
+    --ui-primary: var(--primary, #2563eb);
+    --ui-success: var(--success, #059669);
+    --ui-warning: var(--warning, #d97706);
+    background: var(--ui-bg); color: var(--ui-text); min-height: 100vh; padding: 16px;
+  }
+  .app-shell[data-theme="dark"] {
+    --ui-bg: #0b1120; --ui-surface: #111827; --ui-surface-alt: #1e293b;
+    --ui-border: #334155; --ui-text: #f1f5f9; --ui-muted: #94a3b8; --ui-primary: #3b82f6;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .card { background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: 14px; padding: 16px; }
+  .pill { display: inline-flex; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(37,99,235,0.12); color: var(--ui-primary); margin-right: 6px; }
+  .btn { padding: 7px 13px; border-radius: 9px; border: 1px solid var(--ui-border); background: var(--ui-surface-alt); color: var(--ui-text); font-weight: 600; cursor: pointer; font-size: 13px; }
+  .btn-primary { background: var(--ui-primary); color: #fff; border-color: var(--ui-primary); }
+  .nodes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .node-card {
+    border: 1.5px solid var(--ui-border); border-radius: 12px; padding: 12px; background: var(--ui-surface-alt);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .node-card.active { border-color: var(--ui-primary); background: rgba(37,99,235,0.08); }
+  .detail-box { margin-top: 12px; padding: 12px; border-radius: 10px; background: var(--ui-surface-alt); border-left: 4px solid var(--ui-primary); }
+  .opt-btn { display: block; width: 100%; text-align: left; margin-top: 6px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-text); cursor: pointer; }
+  .opt-btn.ok { border-color: var(--ui-success); background: rgba(5,150,105,0.12); }
+  .opt-btn.err { border-color: var(--ui-warning); background: rgba(217,119,6,0.12); }
+</style>
+</head>
+<body>
+<div class="app-shell" id="shell">
+  <div class="wrap">
+    <div class="card">
+      <div id="badges"></div>
+      <h1 id="title" style="margin:8px 0 4px;font-size:20px;"></h1>
+      <p id="summary" style="margin:0;color:var(--ui-muted);"></p>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btnSpeak">🔊 听老师语音讲解本节</button>
+        <button class="btn" id="btnStop">⏹ 停止</button>
+        <button class="btn" id="btnTheme">🌓 切换主题</button>
+      </div>
+      <div id="subtitle" style="margin-top:8px;font-size:13px;color:var(--ui-muted);"></div>
+    </div>
+
+    <div class="card">
+      <strong>🧠 知识结构拆解（点击卡片逐块掌握）</strong>
+      <div class="nodes-grid" id="nodesGrid"></div>
+      <div class="detail-box" id="detailBox"></div>
+    </div>
+
+    <div class="card" id="quizCard" style="display:none;">
+      <strong>🎯 30 秒微测检验</strong>
+      <div id="quizBody" style="margin-top:8px;"></div>
+    </div>
+  </div>
+</div>
+
+<script id="lesson-data-script" type="application/json">__LESSON_DATA_JSON__</script>
+<script>
+(function () {
+  const L = JSON.parse(document.getElementById("lesson-data-script").textContent);
+  const shell = document.getElementById("shell");
+  let dark = document.documentElement.classList.contains("dark") || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const apply = (d) => { dark = d; shell.setAttribute("data-theme", d ? "dark" : "light"); };
+  apply(dark);
+  document.getElementById("btnTheme").onclick = () => apply(!dark);
+
+  document.getElementById("badges").innerHTML = `<span class="pill">💡 知识点精讲</span><span class="pill">${L.subject || "全科"} · ${(L.grade && L.grade.label) || "K12"}</span>`;
+  document.getElementById("title").textContent = L.title || "知识点探索";
+  document.getElementById("summary").textContent = (L.problem && L.problem.statement) || "";
+
+  let audio = null;
+  function stopSpeak() {
+    if (audio) { audio.pause(); audio = null; }
+    if ("speechSynthesis" in window) try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function speak(text, uri) {
+    stopSpeak();
+    document.getElementById("subtitle").textContent = "🎙️ " + (text || "");
+    if (uri) {
+      audio = new Audio(uri);
+      audio.play().catch(() => fallbackWeb(text));
+    } else fallbackWeb(text);
+  }
+  function fallbackWeb(text) {
+    if ("speechSynthesis" in window && text) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "zh-CN";
+      window.speechSynthesis.speak(u);
+    }
+  }
+  document.getElementById("btnStop").onclick = stopSpeak;
+
+  const nodes = (L.visual && L.visual.config && L.visual.config.nodes) || (L.steps || []).map((s, i) => ({
+    id: s.id || "n" + i, label: s.title, summary: s.prompt, detail: s.revealText || s.prompt, narration: s.narration, audioDataUri: s.audioDataUri
+  }));
+  let active = 0;
+  function renderNodes() {
+    const g = document.getElementById("nodesGrid");
+    g.innerHTML = "";
+    nodes.forEach((n, idx) => {
+      const c = document.createElement("div");
+      c.className = "node-card" + (idx === active ? " active" : "");
+      c.innerHTML = `<strong>${idx + 1}. ${n.label}</strong><div style="font-size:12.5px;color:var(--ui-muted);margin-top:4px;">${n.summary || ""}</div>`;
+      c.onclick = () => { active = idx; renderNodes(); };
+      g.appendChild(c);
+    });
+    const cur = nodes[active] || {};
+    document.getElementById("detailBox").innerHTML = `<strong>${cur.label || ""}</strong><p style="margin:6px 0 0;">${cur.detail || ""}</p>`;
+    document.getElementById("btnSpeak").onclick = () => speak(cur.narration || cur.detail, cur.audioDataUri);
+  }
+  renderNodes();
+
+  const q = L.takeaway && L.takeaway.variantQuiz;
+  if (q) {
+    document.getElementById("quizCard").style.display = "block";
+    const qb = document.getElementById("quizBody");
+    qb.innerHTML = `<div>${q.question}</div><div id="qfb" style="margin-top:8px;font-size:13px;"></div>`;
+    (q.options || []).forEach(opt => {
+      const b = document.createElement("button");
+      b.className = "opt-btn";
+      b.textContent = opt.label;
+      b.onclick = () => {
+        b.classList.add(opt.correct ? "ok" : "err");
+        document.getElementById("qfb").textContent = (opt.correct ? "✅ " : "💡 ") + opt.feedback;
+      };
+      qb.insertBefore(b, document.getElementById("qfb"));
+    });
+  }
+})();
+</script>
+</body>
+</html>
